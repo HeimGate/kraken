@@ -1,0 +1,37 @@
+/* Asgard · Silver / 은빛
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-05-silver.html */
+:root {
+  color-scheme: light;
+  --canvas: #E9ECF1;
+  --surface: #FFFFFF;
+  --raised: #F2F4F8;
+  --sidebar: #F9FAFC;
+  --ink: #272D39;
+  --muted: #5F6A7D;
+  --line: #DCE2EA;
+  --control: #8893A5;
+  --accent: #4F668D;
+  --soft: #E7EDF7;
+  --cta: #35465F;
+  --on-cta: #F6F9FF;
+  --selection: #EDF1F8;
+  --font-ui: 'Pretendard Variable', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 16px;
+  --radius-control: 9px;
+  --navigation-width: 72px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

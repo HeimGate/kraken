@@ -1,0 +1,22 @@
+flowchart TD
+    BROWSER["사용자 브라우저"] --> CF["Cloudflare"]
+    subgraph EDGE[".edge"]
+        TUNNEL["cloudflared"] --> TRAEFIK["공개용 Traefik"]
+        TRAEFIK --> EDP["edge-dp · Envoy"]
+    end
+    subgraph SVC[".svc-a"]
+        SDP["공유 svc-a-dp · Inbound와 Outbound"]
+        APP["서비스 App"]
+        SDP -->|"Inbound · 앱 요청"| APP
+        APP -->|"Outbound · DB 요청"| SDP
+    end
+    subgraph DATABASE[".database"]
+        DDP["database-dp"] --> DB["업무 DB"]
+    end
+    subgraph AUTH[".auth-secret"]
+        ADP["auth-dp"] --> KC["Keycloak · 로그인 엔드포인트"]
+    end
+    CF --> TUNNEL
+    EDP -->|"앱 경로"| SDP
+    EDP -->|"로그인 경로"| ADP
+    SDP -->|"DB Outbound 경로"| DDP

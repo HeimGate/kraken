@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>11-job-lifecycle · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/11-job-lifecycle.mmd?raw=1" download="11-job-lifecycle.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 11-job-lifecycle.mmd</div>
+      
+      <div class="document-prose"><h1>11-job-lifecycle</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>sequenceDiagram
+    participant C as CLI 또는 Web
+    participant A as 서버 API
+    participant S as 영구 상태
+    participant E as Job 실행기
+    participant P as 실제 제공자
+    C-&gt;&gt;A: Spec과 기준 Revision으로 Plan 요청
+    A-&gt;&gt;S: 현재 Revision과 관측 상태 조회
+    S--&gt;&gt;A: 기준 상태
+    A-&gt;&gt;S: 부작용 없는 Plan 저장
+    A--&gt;&gt;C: 변경 계획
+    C-&gt;&gt;A: Plan 적용과 요청 ID
+    A-&gt;&gt;S: Revision 검사와 Job 생성
+    A--&gt;&gt;C: 202와 Job ID
+    E-&gt;&gt;S: Job 인수와 체크포인트 조회
+    loop 작업 단계
+        E-&gt;&gt;P: 관측 후 필요한 작업 실행
+        P--&gt;&gt;E: 실행 결과
+        E-&gt;&gt;S: 상태와 이벤트 저장
+    end
+    Note over C,E: 클라이언트 연결이 끊겨도 서버 작업은 계속됨
+    C-&gt;&gt;A: Job 조회 또는 SSE 재연결
+    A-&gt;&gt;S: 상태와 이후 이벤트 조회
+    S--&gt;&gt;A: 작업 기록
+    A--&gt;&gt;C: 진행 상황과 최종 결과
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

@@ -1,0 +1,3030 @@
+{
+  "scope": "offline-explanatory-walkthrough",
+  "groups": {
+    "outside": [
+      "브라우저·외부",
+      "인프라 외부",
+      "external"
+    ],
+    "bastion": [
+      ".bastion",
+      "머신 A · ops",
+      "ops"
+    ],
+    "mgmt": [
+      ".mgmt",
+      "머신 A · ops",
+      "ops"
+    ],
+    "host": [
+      "호스트 서비스",
+      "머신 A · Overlay 밖",
+      "ops"
+    ],
+    "edge": [
+      ".edge",
+      "머신 B · platform",
+      "platform"
+    ],
+    "auth": [
+      ".auth-secret",
+      "머신 B · platform",
+      "platform"
+    ],
+    "database": [
+      ".database",
+      "머신 B · platform",
+      "platform"
+    ],
+    "mesh": [
+      ".mesh-control",
+      "머신 B · platform",
+      "platform"
+    ],
+    "agg": [
+      ".agg",
+      "머신 B · platform",
+      "platform"
+    ],
+    "service": [
+      ".svc-a",
+      "머신 C · workloads",
+      "workloads"
+    ]
+  },
+  "nodes": {
+    "user": {
+      "name": "사용자 브라우저",
+      "group": "outside",
+      "description": "서비스 화면",
+      "ui": false
+    },
+    "admin": {
+      "name": "관리자 브라우저",
+      "group": "outside",
+      "description": "VPN을 사용하는 관리 PC",
+      "ui": false
+    },
+    "cli": {
+      "name": "관리자 터미널",
+      "group": "outside",
+      "description": "설치·복구 CLI",
+      "ui": false
+    },
+    "cloudflare": {
+      "name": "Cloudflare",
+      "group": "outside",
+      "description": "공개 진입 서비스",
+      "ui": false
+    },
+    "wireguard": {
+      "name": "WireGuard",
+      "group": "bastion",
+      "description": "관리자 VPN 진입",
+      "ui": false
+    },
+    "tunnel": {
+      "name": "cloudflared",
+      "group": "edge",
+      "description": "Cloudflare Tunnel 연결",
+      "ui": false
+    },
+    "public-traefik": {
+      "name": "공개 Traefik",
+      "group": "edge",
+      "description": "공개 서비스·로그인 라우팅",
+      "ui": false
+    },
+    "edge-dp": {
+      "name": "edge-dp",
+      "group": "edge",
+      "description": "공유 Envoy · DP",
+      "ui": false
+    },
+    "svc-dp": {
+      "name": "svc-a-dp",
+      "group": "service",
+      "description": "같은 DP의 Inbound/Outbound",
+      "ui": false
+    },
+    "app": {
+      "name": "서비스 A",
+      "group": "service",
+      "description": "화면·앱 API · 예시",
+      "ui": true
+    },
+    "database-dp": {
+      "name": "database-dp",
+      "group": "database",
+      "description": "공유 Envoy · DP",
+      "ui": false
+    },
+    "postgres": {
+      "name": "업무 PostgreSQL",
+      "group": "database",
+      "description": "서비스 A의 원본 데이터",
+      "ui": false
+    },
+    "redis": {
+      "name": "Redis",
+      "group": "database",
+      "description": "원본 캐시·데이터",
+      "ui": false
+    },
+    "rustfs": {
+      "name": "RustFS",
+      "group": "database",
+      "description": "내장 Console / API",
+      "ui": true
+    },
+    "rabbitmq": {
+      "name": "RabbitMQ",
+      "group": "database",
+      "description": "내장 관리 UI / API",
+      "ui": true
+    },
+    "auth-dp": {
+      "name": "auth-dp",
+      "group": "auth",
+      "description": "공유 Envoy · DP",
+      "ui": false
+    },
+    "keycloak": {
+      "name": "Keycloak",
+      "group": "auth",
+      "description": "로그인·Admin UI / API",
+      "ui": true
+    },
+    "vault": {
+      "name": "Vault",
+      "group": "auth",
+      "description": "내장 UI / API",
+      "ui": true
+    },
+    "mgmt-traefik": {
+      "name": "관리 Traefik",
+      "group": "mgmt",
+      "description": "관리 UI·API 라우팅",
+      "ui": false
+    },
+    "mgmt-dp": {
+      "name": "mgmt-dp",
+      "group": "mgmt",
+      "description": "공유 Envoy · DP",
+      "ui": false
+    },
+    "pgadmin": {
+      "name": "pgAdmin",
+      "group": "mgmt",
+      "description": "별도 관리 앱 · PostgreSQL",
+      "ui": true
+    },
+    "redisinsight": {
+      "name": "Redis Insight",
+      "group": "mgmt",
+      "description": "별도 관리 앱 · Redis",
+      "ui": true
+    },
+    "mongoexpress": {
+      "name": "mongo-express",
+      "group": "mgmt",
+      "description": "별도 관리 앱 · MongoDB",
+      "ui": true
+    },
+    "grafana": {
+      "name": "Grafana",
+      "group": "mgmt",
+      "description": "서버 관측 UI",
+      "ui": true
+    },
+    "hyperdx": {
+      "name": "HyperDX",
+      "group": "mgmt",
+      "description": "브라우저 Replay 조회 UI",
+      "ui": true
+    },
+    "jenkins": {
+      "name": "Jenkins",
+      "group": "mgmt",
+      "description": "내장 작업·빌드 UI",
+      "ui": true
+    },
+    "agg-dp": {
+      "name": "agg-dp",
+      "group": "agg",
+      "description": "공유 Envoy · DP",
+      "ui": false
+    },
+    "prometheus": {
+      "name": "Prometheus",
+      "group": "agg",
+      "description": "서버 메트릭 저장·조회",
+      "ui": false
+    },
+    "clickhouse": {
+      "name": "ClickHouse",
+      "group": "agg",
+      "description": "Replay·관측 데이터",
+      "ui": false
+    },
+    "mongodb": {
+      "name": "MongoDB",
+      "group": "agg",
+      "description": "HyperDX 앱 상태 등",
+      "ui": false
+    },
+    "kraken": {
+      "name": "Kraken UI / API",
+      "group": "host",
+      "description": "Infra Server · 정적 UI 제공 예시",
+      "ui": true
+    },
+    "sqlite": {
+      "name": "SQLite",
+      "group": "host",
+      "description": "서버 내부 저장소 · 별도 서비스 아님",
+      "ui": false
+    },
+    "manager": {
+      "name": "Swarm Manager",
+      "group": "host",
+      "description": "Docker Engine의 배포 API",
+      "ui": false
+    },
+    "ssh": {
+      "name": "호스트 SSH",
+      "group": "host",
+      "description": "VPN·Keycloak 정상화 전 복구",
+      "ui": false
+    },
+    "socket": {
+      "name": "Unix Socket",
+      "group": "host",
+      "description": "Infra Server 로컬 API",
+      "ui": false
+    },
+    "kuma": {
+      "name": "Kuma CP",
+      "group": "mesh",
+      "description": "내장 GUI / 관리 API",
+      "ui": true
+    }
+  },
+  "scenarios": [
+    {
+      "id": "orders",
+      "title": "사용자 · 주문 상세 조회",
+      "category": "서비스 사용자",
+      "intro": "화면의 클릭이 공개 진입점과 서비스 앱, 업무 DB를 거쳐 응답으로 돌아오는 예시입니다.",
+      "nodes": [
+        "user",
+        "cloudflare",
+        "tunnel",
+        "public-traefik",
+        "edge-dp",
+        "svc-dp",
+        "app",
+        "database-dp",
+        "postgres"
+      ],
+      "steps": [
+        {
+          "source": "user",
+          "target": "user",
+          "title": "사용자가 ‘주문 상세 보기’ 클릭",
+          "detail": "서비스 A의 업무 예시입니다. 이미 열린 서비스 화면에서 주문 데이터를 요청하는 상황을 따라갑니다.",
+          "screen": "서비스 A · 주문 목록",
+          "payload": "주문 조회 요청 · 예시",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        },
+        {
+          "source": "user",
+          "target": "cloudflare",
+          "title": "Cloudflare에 전달",
+          "detail": "사용자 브라우저가 Cloudflare로 주문 조회 HTTP 요청을 전달합니다. Cloudflare의 위치는 브라우저·외부입니다.",
+          "screen": "서비스 A · 주문 상세 로딩",
+          "payload": "주문 조회 HTTP 요청",
+          "phase": "요청",
+          "protocol": "브라우저·외부 · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "cloudflare",
+          "target": "tunnel",
+          "title": "cloudflared에 전달",
+          "detail": "Cloudflare가 cloudflared로 주문 조회 HTTP 요청을 전달합니다. cloudflared의 위치는 .edge입니다.",
+          "screen": "서비스 A · 주문 상세 로딩",
+          "payload": "주문 조회 HTTP 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "tunnel",
+          "target": "public-traefik",
+          "title": "공개 Traefik에 전달",
+          "detail": "cloudflared가 공개 Traefik로 주문 조회 HTTP 요청을 전달합니다. 공개 Traefik의 위치는 .edge입니다.",
+          "screen": "서비스 A · 주문 상세 로딩",
+          "payload": "주문 조회 HTTP 요청",
+          "phase": "요청",
+          "protocol": ".edge · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "public-traefik",
+          "target": "edge-dp",
+          "title": "edge-dp에 전달",
+          "detail": "공개 Traefik가 edge-dp로 주문 조회 HTTP 요청을 전달합니다. edge-dp의 위치는 .edge입니다.",
+          "screen": "서비스 A · 주문 상세 로딩",
+          "payload": "주문 조회 HTTP 요청",
+          "phase": "요청",
+          "protocol": ".edge · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "edge-dp",
+          "target": "svc-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "edge-dp와 svc-a-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "서비스 A · 주문 상세 로딩",
+          "payload": "주문 조회 HTTP 요청",
+          "phase": "요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "svc-dp",
+          "target": "app",
+          "title": "서비스 A의 앱 코드가 요청 처리",
+          "detail": "svc-a-dp의 Inbound가 .svc-a의 앱에 요청을 넘깁니다. 앱의 사용자 권한 검사와 비즈니스 로직은 앱이 담당합니다.",
+          "screen": "서비스 A · 주문 상세 로딩",
+          "payload": "주문 조회 HTTP 요청",
+          "phase": "요청",
+          "protocol": ".svc-a · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "app",
+          "target": "svc-dp",
+          "title": "앱이 같은 svc-dp의 DB Outbound 사용",
+          "detail": "앱은 PostgreSQL 드라이버로 명시적인 DP Listener에 접속합니다. 들어올 때 사용한 것과 같은 svc-a-dp이며 별도 프록시를 더 만들지 않습니다.",
+          "screen": "서비스 A · DB 응답 대기",
+          "payload": "주문 데이터 조회",
+          "phase": "요청",
+          "protocol": "PostgreSQL 접속 프로토콜"
+        },
+        {
+          "source": "svc-dp",
+          "target": "database-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "svc-a-dp와 database-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "서비스 A · DB 응답 대기",
+          "payload": "주문 데이터 조회",
+          "phase": "요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "database-dp",
+          "target": "postgres",
+          "title": "원본 업무 PostgreSQL가 요청 처리",
+          "detail": "마지막 DP가 자기 영역 안의 업무 PostgreSQL에 연결합니다. 원본 데이터는 이 제품에 있으며 관리 UI 컨테이너에 옮겨지는 것이 아닙니다.",
+          "screen": "서비스 A · DB 응답 대기",
+          "payload": "주문 데이터 조회",
+          "phase": "요청",
+          "protocol": "PostgreSQL 접속 프로토콜"
+        },
+        {
+          "source": "postgres",
+          "target": "database-dp",
+          "title": "database-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 앱에서 응답 구성",
+          "payload": "주문 조회 결과",
+          "phase": "응답",
+          "protocol": "PostgreSQL 접속 프로토콜"
+        },
+        {
+          "source": "database-dp",
+          "target": "svc-dp",
+          "title": "svc-a-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 앱에서 응답 구성",
+          "payload": "주문 조회 결과",
+          "phase": "응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "svc-dp",
+          "target": "app",
+          "title": "서비스 A로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 앱에서 응답 구성",
+          "payload": "주문 조회 결과",
+          "phase": "응답",
+          "protocol": "PostgreSQL 접속 프로토콜"
+        },
+        {
+          "source": "app",
+          "target": "svc-dp",
+          "title": "svc-a-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 응답 수신 중",
+          "payload": "앱 API 응답",
+          "phase": "응답",
+          "protocol": ".svc-a · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "svc-dp",
+          "target": "edge-dp",
+          "title": "edge-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 응답 수신 중",
+          "payload": "앱 API 응답",
+          "phase": "응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "edge-dp",
+          "target": "public-traefik",
+          "title": "공개 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 응답 수신 중",
+          "payload": "앱 API 응답",
+          "phase": "응답",
+          "protocol": ".edge · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "public-traefik",
+          "target": "tunnel",
+          "title": "cloudflared로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 응답 수신 중",
+          "payload": "앱 API 응답",
+          "phase": "응답",
+          "protocol": ".edge · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "tunnel",
+          "target": "cloudflare",
+          "title": "Cloudflare로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 응답 수신 중",
+          "payload": "앱 API 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "cloudflare",
+          "target": "user",
+          "title": "사용자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "서비스 A · 응답 수신 중",
+          "payload": "앱 API 응답",
+          "phase": "응답",
+          "protocol": "브라우저·외부 · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "user",
+          "target": "user",
+          "title": "주문 상세가 화면에 표시",
+          "detail": "브라우저가 앱 응답으로 주문 상세 화면을 갱신합니다. Infra Server는 이 요청 경로에 참여하지 않습니다.",
+          "screen": "서비스 A · 주문 상세 표시",
+          "payload": "화면 갱신",
+          "phase": "화면 표시",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "서비스 A가 업무 PostgreSQL을 사용하는 자체 호스팅 예시입니다.",
+      "note": "",
+      "refs": [
+        "R-04",
+        "R-41",
+        "R-45",
+        "D-06"
+      ],
+      "ui": [],
+      "diagram": "flow-orders"
+    },
+    {
+      "id": "login",
+      "title": "사용자 · Keycloak 로그인",
+      "category": "서비스 사용자",
+      "intro": "공개 로그인 경로는 .edge를 통해 .auth-secret의 같은 Keycloak으로 들어갑니다.",
+      "nodes": [
+        "user",
+        "cloudflare",
+        "tunnel",
+        "public-traefik",
+        "edge-dp",
+        "auth-dp",
+        "keycloak"
+      ],
+      "steps": [
+        {
+          "source": "user",
+          "target": "cloudflare",
+          "title": "Cloudflare에 전달",
+          "detail": "사용자 브라우저가 Cloudflare로 공개 로그인 화면 요청을 전달합니다. Cloudflare의 위치는 브라우저·외부입니다.",
+          "screen": "Keycloak 로그인 화면 로딩",
+          "payload": "공개 로그인 화면 요청",
+          "phase": "요청",
+          "protocol": "브라우저·외부 · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "cloudflare",
+          "target": "tunnel",
+          "title": "cloudflared에 전달",
+          "detail": "Cloudflare가 cloudflared로 공개 로그인 화면 요청을 전달합니다. cloudflared의 위치는 .edge입니다.",
+          "screen": "Keycloak 로그인 화면 로딩",
+          "payload": "공개 로그인 화면 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "tunnel",
+          "target": "public-traefik",
+          "title": "공개 Traefik에 전달",
+          "detail": "cloudflared가 공개 Traefik로 공개 로그인 화면 요청을 전달합니다. 공개 Traefik의 위치는 .edge입니다.",
+          "screen": "Keycloak 로그인 화면 로딩",
+          "payload": "공개 로그인 화면 요청",
+          "phase": "요청",
+          "protocol": ".edge · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "public-traefik",
+          "target": "edge-dp",
+          "title": "edge-dp에 전달",
+          "detail": "공개 Traefik가 edge-dp로 공개 로그인 화면 요청을 전달합니다. edge-dp의 위치는 .edge입니다.",
+          "screen": "Keycloak 로그인 화면 로딩",
+          "payload": "공개 로그인 화면 요청",
+          "phase": "요청",
+          "protocol": ".edge · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "edge-dp",
+          "target": "auth-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "edge-dp와 auth-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "Keycloak 로그인 화면 로딩",
+          "payload": "공개 로그인 화면 요청",
+          "phase": "요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "auth-dp",
+          "target": "keycloak",
+          "title": "Keycloak의 내장 화면·API에 도착",
+          "detail": "Keycloak의 UI/API는 원래 제품에 포함됩니다. .mgmt에 복제 UI 컨테이너를 만드는 것이 아니라 .auth-secret의 실제 제품으로 요청을 전달합니다.",
+          "screen": "Keycloak 로그인 화면 로딩",
+          "payload": "공개 로그인 화면 요청",
+          "phase": "요청",
+          "protocol": ".auth-secret · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "keycloak",
+          "target": "auth-dp",
+          "title": "auth-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "브라우저 · Keycloak 로그인 화면",
+          "payload": "로그인 화면 응답",
+          "phase": "응답",
+          "protocol": ".auth-secret · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "auth-dp",
+          "target": "edge-dp",
+          "title": "edge-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "브라우저 · Keycloak 로그인 화면",
+          "payload": "로그인 화면 응답",
+          "phase": "응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "edge-dp",
+          "target": "public-traefik",
+          "title": "공개 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "브라우저 · Keycloak 로그인 화면",
+          "payload": "로그인 화면 응답",
+          "phase": "응답",
+          "protocol": ".edge · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "public-traefik",
+          "target": "tunnel",
+          "title": "cloudflared로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "브라우저 · Keycloak 로그인 화면",
+          "payload": "로그인 화면 응답",
+          "phase": "응답",
+          "protocol": ".edge · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "tunnel",
+          "target": "cloudflare",
+          "title": "Cloudflare로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "브라우저 · Keycloak 로그인 화면",
+          "payload": "로그인 화면 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "cloudflare",
+          "target": "user",
+          "title": "사용자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "브라우저 · Keycloak 로그인 화면",
+          "payload": "로그인 화면 응답",
+          "phase": "응답",
+          "protocol": "브라우저·외부 · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "user",
+          "target": "user",
+          "title": "Keycloak에서 사용자 인증",
+          "detail": "여러 서비스가 하나의 Keycloak 배포를 공유할 수 있습니다. 이후 앱으로 돌아오는 로그인 흐름과 앱의 권한 검사는 각 서비스의 인증 구현에서 처리합니다.",
+          "screen": "Keycloak 로그인 → 서비스 복귀",
+          "payload": "인증 교환·콜백은 앱별 구현",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "",
+      "note": "로그인 프로토콜·콜백·세션의 세부 구현과 공개 경로의 Admin API 차단은 별도 검증 대상입니다.",
+      "refs": [
+        "R-90",
+        "R-91",
+        "R-92",
+        "D-06"
+      ],
+      "ui": [],
+      "diagram": "flow-login"
+    },
+    {
+      "id": "kraken",
+      "title": "관리자 · Kraken Console 접속",
+      "category": "관리 화면 접속",
+      "intro": "VPN으로 관리 경로에 진입한 뒤 A 호스트의 Infra Server가 제공하는 Console을 엽니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "kraken"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Kraken Console 로딩",
+          "payload": "Kraken 화면·API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "kraken",
+          "title": "호스트의 Kraken UI/API에 도착",
+          "detail": "관리 Traefik에서 A 호스트의 Infra Server로 연결합니다. 이 가이드에서는 같은 서버가 Web 정적 파일도 제공한다고 가정합니다. 호스트 프로세스가 Overlay에 자동 가입하는 것은 아닙니다.",
+          "screen": "Kraken Console 로딩",
+          "payload": "Kraken 화면·API 요청",
+          "phase": "요청",
+          "protocol": "관리 프록시 ↔ 호스트 API · 명시적 경로 필요"
+        },
+        {
+          "source": "kraken",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kraken Console · 자원·작업 목록",
+          "payload": "Web 화면·관리 API 응답",
+          "phase": "응답",
+          "protocol": "관리 프록시 ↔ 호스트 API · 명시적 경로 필요"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kraken Console · 자원·작업 목록",
+          "payload": "Web 화면·관리 API 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kraken Console · 자원·작업 목록",
+          "payload": "Web 화면·관리 API 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "Kraken에서 관리 대상 선택",
+          "detail": "Kraken이 등록된 자원의 관리 목록을 제공합니다. 사용자가 pgAdmin·Vault·Grafana 등을 선택하면 각 제품의 관리 경로로 이동합니다. 제품 상세 UI 자체는 해당 제품이 제공합니다.",
+          "screen": "Kraken Console · 동적 관리 목록",
+          "payload": "관리 UI 링크 선택",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 Traefik → 호스트 API 경로와 인증 연동은 구성·검증이 필요합니다.",
+      "refs": [
+        "R-36",
+        "R-84",
+        "R-85",
+        "D-12"
+      ],
+      "ui": [],
+      "diagram": "flow-kraken"
+    },
+    {
+      "id": "admin-login",
+      "title": "관리자 · 로그인 경로와 인증 경계",
+      "category": "관리 화면 접속",
+      "intro": "VPN 진입 뒤 필요한 관리 인증 화면이 어디에 있는지 보는 경로 예시입니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "mgmt-dp",
+        "auth-dp",
+        "keycloak"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "관리 로그인 · Keycloak 화면",
+          "payload": "관리 인증을 위한 로그인 UI 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "관리 Traefik가 mgmt-dp로 관리 인증을 위한 로그인 UI 요청을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "관리 로그인 · Keycloak 화면",
+          "payload": "관리 인증을 위한 로그인 UI 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "auth-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 auth-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "관리 로그인 · Keycloak 화면",
+          "payload": "관리 인증을 위한 로그인 UI 요청",
+          "phase": "요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "auth-dp",
+          "target": "keycloak",
+          "title": "Keycloak의 내장 화면·API에 도착",
+          "detail": "Keycloak의 UI/API는 원래 제품에 포함됩니다. .mgmt에 복제 UI 컨테이너를 만드는 것이 아니라 .auth-secret의 실제 제품으로 요청을 전달합니다.",
+          "screen": "관리 로그인 · Keycloak 화면",
+          "payload": "관리 인증을 위한 로그인 UI 요청",
+          "phase": "요청",
+          "protocol": ".auth-secret · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "keycloak",
+          "target": "auth-dp",
+          "title": "auth-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak · 관리자 로그인 화면",
+          "payload": "로그인 UI 응답",
+          "phase": "응답",
+          "protocol": ".auth-secret · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "auth-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak · 관리자 로그인 화면",
+          "payload": "로그인 UI 응답",
+          "phase": "응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak · 관리자 로그인 화면",
+          "payload": "로그인 UI 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak · 관리자 로그인 화면",
+          "payload": "로그인 UI 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak · 관리자 로그인 화면",
+          "payload": "로그인 UI 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "관리 세션 연동 후 목적 화면으로 복귀",
+          "detail": "Keycloak UI는 B의 .auth-secret에 있습니다. 관리 세션·프록시 인증·제품별 로그인 연동 방식은 어댑터에서 확정해야 하며, VPN 연결만으로 인증 완료를 뜻하지 않습니다.",
+          "screen": "관리 로그인 · 세션 연동 구성 필요",
+          "payload": "관리 세션 연동은 구현 가정",
+          "phase": "설계 경계",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "로그인 UI까지의 관리 접근 예시입니다. 인증 프록시·콜백·제품 세션 연동은 아직 확정·검증하지 않았습니다.",
+      "note": "",
+      "refs": [
+        "R-85",
+        "R-90",
+        "R-91",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-admin-login"
+    },
+    {
+      "id": "postgres",
+      "title": "관리자 · pgAdmin으로 업무 PostgreSQL 조회",
+      "category": "관리 UI와 원본 DB",
+      "intro": "UI를 여는 연결과 관리 앱 서버가 DB를 조회하는 연결을 나눠 따라갑니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "pgadmin",
+        "mgmt-dp",
+        "database-dp",
+        "postgres"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "pgAdmin 화면 로딩",
+          "payload": "관리 화면 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "pgadmin",
+          "title": "pgAdmin 화면 서버에 도착",
+          "detail": "pgAdmin는 A의 .mgmt에 실행되는 별도 관리 앱입니다. 브라우저가 이 UI를 보는 것과, 이 앱이 원본 DB에 접속하는 것은 다른 연결입니다.",
+          "screen": "pgAdmin 화면 로딩",
+          "payload": "관리 화면 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "pgadmin",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "pgAdmin에서 대상과 조회 작업 선택",
+          "detail": "관리자는 pgAdmin의 화면을 조작합니다. 브라우저의 관리 API 요청이 같은 관리 경로로 UI 서버에 도착한 뒤, pgAdmin 서버가 원본 DB에 접속합니다.",
+          "screen": "pgAdmin · PostgreSQL 데이터 조회",
+          "payload": "PostgreSQL 데이터 조회",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        },
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "이미 연결된 VPN으로 관리 API 요청",
+          "detail": "화면에서 보낸 후속 API 요청도 기존 VPN 경로를 사용합니다. WireGuard 터널을 새로 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "pgAdmin · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "pgadmin",
+          "title": "pgAdmin 화면 서버에 도착",
+          "detail": "pgAdmin는 A의 .mgmt에 실행되는 별도 관리 앱입니다. 브라우저가 이 UI를 보는 것과, 이 앱이 원본 DB에 접속하는 것은 다른 연결입니다.",
+          "screen": "pgAdmin · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "pgadmin",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "pgAdmin가 mgmt-dp로 PostgreSQL 데이터 조회을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "pgAdmin · 원본 DB 응답 대기",
+          "payload": "PostgreSQL 데이터 조회",
+          "phase": "서버 요청",
+          "protocol": "PostgreSQL 접속 프로토콜"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "database-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 database-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "pgAdmin · 원본 DB 응답 대기",
+          "payload": "PostgreSQL 데이터 조회",
+          "phase": "서버 요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "database-dp",
+          "target": "postgres",
+          "title": "원본 업무 PostgreSQL가 요청 처리",
+          "detail": "마지막 DP가 자기 영역 안의 업무 PostgreSQL에 연결합니다. 원본 데이터는 이 제품에 있으며 관리 UI 컨테이너에 옮겨지는 것이 아닙니다.",
+          "screen": "pgAdmin · 원본 DB 응답 대기",
+          "payload": "PostgreSQL 데이터 조회",
+          "phase": "서버 요청",
+          "protocol": "PostgreSQL 접속 프로토콜"
+        },
+        {
+          "source": "postgres",
+          "target": "database-dp",
+          "title": "database-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": "PostgreSQL 접속 프로토콜"
+        },
+        {
+          "source": "database-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "pgadmin",
+          "title": "pgAdmin로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": "PostgreSQL 접속 프로토콜"
+        },
+        {
+          "source": "pgadmin",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "pgAdmin · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "pgAdmin 화면에 결과 표시",
+          "detail": "화면 서버는 A의 .mgmt에 있고, 원본 업무 PostgreSQL는 B의 .database에 남습니다. 관리 앱을 끄는 것과 DB·데이터 삭제는 다릅니다.",
+          "screen": "pgAdmin · 조회 결과 표시",
+          "payload": "화면 갱신",
+          "phase": "화면 표시",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 앱 버전·UI/API·기준 URL·DB 접속 호환성은 실제 검증이 필요합니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-postgres"
+    },
+    {
+      "id": "redis",
+      "title": "관리자 · Redis Insight로 Redis 조회",
+      "category": "관리 UI와 원본 DB",
+      "intro": "UI를 여는 연결과 관리 앱 서버가 DB를 조회하는 연결을 나눠 따라갑니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "redisinsight",
+        "mgmt-dp",
+        "database-dp",
+        "redis"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Redis Insight 화면 로딩",
+          "payload": "관리 화면 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "redisinsight",
+          "title": "Redis Insight 화면 서버에 도착",
+          "detail": "Redis Insight는 A의 .mgmt에 실행되는 별도 관리 앱입니다. 브라우저가 이 UI를 보는 것과, 이 앱이 원본 DB에 접속하는 것은 다른 연결입니다.",
+          "screen": "Redis Insight 화면 로딩",
+          "payload": "관리 화면 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "redisinsight",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "Redis Insight에서 대상과 조회 작업 선택",
+          "detail": "관리자는 Redis Insight의 화면을 조작합니다. 브라우저의 관리 API 요청이 같은 관리 경로로 UI 서버에 도착한 뒤, Redis Insight 서버가 원본 DB에 접속합니다.",
+          "screen": "Redis Insight · Redis 키·값 조회",
+          "payload": "Redis 키·값 조회",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        },
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "이미 연결된 VPN으로 관리 API 요청",
+          "detail": "화면에서 보낸 후속 API 요청도 기존 VPN 경로를 사용합니다. WireGuard 터널을 새로 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Redis Insight · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "redisinsight",
+          "title": "Redis Insight 화면 서버에 도착",
+          "detail": "Redis Insight는 A의 .mgmt에 실행되는 별도 관리 앱입니다. 브라우저가 이 UI를 보는 것과, 이 앱이 원본 DB에 접속하는 것은 다른 연결입니다.",
+          "screen": "Redis Insight · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "redisinsight",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "Redis Insight가 mgmt-dp로 Redis 키·값 조회을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "Redis Insight · 원본 DB 응답 대기",
+          "payload": "Redis 키·값 조회",
+          "phase": "서버 요청",
+          "protocol": "Redis 접속 프로토콜"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "database-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 database-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "Redis Insight · 원본 DB 응답 대기",
+          "payload": "Redis 키·값 조회",
+          "phase": "서버 요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "database-dp",
+          "target": "redis",
+          "title": "원본 Redis가 요청 처리",
+          "detail": "마지막 DP가 자기 영역 안의 Redis에 연결합니다. 원본 데이터는 이 제품에 있으며 관리 UI 컨테이너에 옮겨지는 것이 아닙니다.",
+          "screen": "Redis Insight · 원본 DB 응답 대기",
+          "payload": "Redis 키·값 조회",
+          "phase": "서버 요청",
+          "protocol": "Redis 접속 프로토콜"
+        },
+        {
+          "source": "redis",
+          "target": "database-dp",
+          "title": "database-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": "Redis 접속 프로토콜"
+        },
+        {
+          "source": "database-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "redisinsight",
+          "title": "Redis Insight로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": "Redis 접속 프로토콜"
+        },
+        {
+          "source": "redisinsight",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Redis Insight · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "Redis Insight 화면에 결과 표시",
+          "detail": "화면 서버는 A의 .mgmt에 있고, 원본 Redis는 B의 .database에 남습니다. 관리 앱을 끄는 것과 DB·데이터 삭제는 다릅니다.",
+          "screen": "Redis Insight · 조회 결과 표시",
+          "payload": "화면 갱신",
+          "phase": "화면 표시",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 앱 버전·UI/API·기준 URL·DB 접속 호환성은 실제 검증이 필요합니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-redis"
+    },
+    {
+      "id": "mongo",
+      "title": "관리자 · mongo-express로 MongoDB 조회",
+      "category": "관리 UI와 원본 DB",
+      "intro": "UI를 여는 연결과 관리 앱 서버가 DB를 조회하는 연결을 나눠 따라갑니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "mongoexpress",
+        "mgmt-dp",
+        "agg-dp",
+        "mongodb"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "mongo-express 화면 로딩",
+          "payload": "관리 화면 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "mongoexpress",
+          "title": "mongo-express 화면 서버에 도착",
+          "detail": "mongo-express는 A의 .mgmt에 실행되는 별도 관리 앱입니다. 브라우저가 이 UI를 보는 것과, 이 앱이 원본 DB에 접속하는 것은 다른 연결입니다.",
+          "screen": "mongo-express 화면 로딩",
+          "payload": "관리 화면 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mongoexpress",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express · 대상 선택 화면",
+          "payload": "HTML·화면 API 응답",
+          "phase": "화면 표시",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "mongo-express에서 대상과 조회 작업 선택",
+          "detail": "관리자는 mongo-express의 화면을 조작합니다. 브라우저의 관리 API 요청이 같은 관리 경로로 UI 서버에 도착한 뒤, mongo-express 서버가 원본 DB에 접속합니다.",
+          "screen": "mongo-express · MongoDB 문서 조회",
+          "payload": "MongoDB 문서 조회",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        },
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "이미 연결된 VPN으로 관리 API 요청",
+          "detail": "화면에서 보낸 후속 API 요청도 기존 VPN 경로를 사용합니다. WireGuard 터널을 새로 만드는 단계가 아닙니다.",
+          "screen": "mongo-express · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "mongo-express · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "mongoexpress",
+          "title": "mongo-express 화면 서버에 도착",
+          "detail": "mongo-express는 A의 .mgmt에 실행되는 별도 관리 앱입니다. 브라우저가 이 UI를 보는 것과, 이 앱이 원본 DB에 접속하는 것은 다른 연결입니다.",
+          "screen": "mongo-express · 조회 중",
+          "payload": "관리 화면의 조회 API 요청",
+          "phase": "관리 API",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mongoexpress",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "mongo-express가 mgmt-dp로 MongoDB 문서 조회을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "mongo-express · 원본 DB 응답 대기",
+          "payload": "MongoDB 문서 조회",
+          "phase": "서버 요청",
+          "protocol": "MongoDB 접속 프로토콜"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "agg-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 agg-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "mongo-express · 원본 DB 응답 대기",
+          "payload": "MongoDB 문서 조회",
+          "phase": "서버 요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "agg-dp",
+          "target": "mongodb",
+          "title": "원본 MongoDB가 요청 처리",
+          "detail": "마지막 DP가 자기 영역 안의 MongoDB에 연결합니다. 원본 데이터는 이 제품에 있으며 관리 UI 컨테이너에 옮겨지는 것이 아닙니다.",
+          "screen": "mongo-express · 원본 DB 응답 대기",
+          "payload": "MongoDB 문서 조회",
+          "phase": "서버 요청",
+          "protocol": "MongoDB 접속 프로토콜"
+        },
+        {
+          "source": "mongodb",
+          "target": "agg-dp",
+          "title": "agg-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": "MongoDB 접속 프로토콜"
+        },
+        {
+          "source": "agg-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "mongoexpress",
+          "title": "mongo-express로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express 서버 · 결과 구성",
+          "payload": "DB 조회 결과",
+          "phase": "서버 응답",
+          "protocol": "MongoDB 접속 프로토콜"
+        },
+        {
+          "source": "mongoexpress",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "mongo-express · 조회 결과 수신",
+          "payload": "관리 UI의 조회 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "mongo-express 화면에 결과 표시",
+          "detail": "화면 서버는 A의 .mgmt에 있고, 원본 MongoDB는 B의 .agg에 남습니다. 관리 앱을 끄는 것과 DB·데이터 삭제는 다릅니다.",
+          "screen": "mongo-express · 조회 결과 표시",
+          "payload": "화면 갱신",
+          "phase": "화면 표시",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 앱 버전·UI/API·기준 URL·DB 접속 호환성은 실제 검증이 필요합니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-mongo"
+    },
+    {
+      "id": "vault",
+      "title": "관리자 · Vault 열기",
+      "category": "제품 내장 관리 화면",
+      "intro": "내장 UI는 실제 제품에 남고, .mgmt는 접근 경로를 제공합니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "mgmt-dp",
+        "auth-dp",
+        "vault"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Vault 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "관리 Traefik가 mgmt-dp로 내장 관리 UI/API 요청을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "Vault 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "auth-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 auth-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "Vault 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "auth-dp",
+          "target": "vault",
+          "title": "Vault의 내장 화면·API에 도착",
+          "detail": "Vault의 UI/API는 원래 제품에 포함됩니다. .mgmt에 복제 UI 컨테이너를 만드는 것이 아니라 .auth-secret의 실제 제품으로 요청을 전달합니다.",
+          "screen": "Vault 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".auth-secret · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "vault",
+          "target": "auth-dp",
+          "title": "auth-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Vault · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".auth-secret · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "auth-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Vault · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Vault · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Vault · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Vault · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "제품 화면에서 관리 작업 수행",
+          "detail": "Vault의 화면과 API는 .auth-secret의 원래 제품에 있습니다. 화면에서 발생하는 후속 API 요청도 이 관리 경로가 지원해야 합니다.",
+          "screen": "Vault · 관리 화면 조작",
+          "payload": "제품 UI와 API 모두 라우팅 필요",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 HTTPS와 DP 간 Mesh mTLS를 구분합니다. 제품별 UI/API·TLS·WebSocket·인증 호환성은 미검증입니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-vault"
+    },
+    {
+      "id": "keycloak",
+      "title": "관리자 · Keycloak Admin 열기",
+      "category": "제품 내장 관리 화면",
+      "intro": "내장 UI는 실제 제품에 남고, .mgmt는 접근 경로를 제공합니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "mgmt-dp",
+        "auth-dp",
+        "keycloak"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Keycloak Admin 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "관리 Traefik가 mgmt-dp로 내장 관리 UI/API 요청을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "Keycloak Admin 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "auth-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 auth-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "Keycloak Admin 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "auth-dp",
+          "target": "keycloak",
+          "title": "Keycloak의 내장 화면·API에 도착",
+          "detail": "Keycloak의 UI/API는 원래 제품에 포함됩니다. .mgmt에 복제 UI 컨테이너를 만드는 것이 아니라 .auth-secret의 실제 제품으로 요청을 전달합니다.",
+          "screen": "Keycloak Admin 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".auth-secret · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "keycloak",
+          "target": "auth-dp",
+          "title": "auth-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak Admin · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".auth-secret · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "auth-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak Admin · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak Admin · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak Admin · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Keycloak Admin · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "제품 화면에서 관리 작업 수행",
+          "detail": "Keycloak Admin의 화면과 API는 .auth-secret의 원래 제품에 있습니다. 화면에서 발생하는 후속 API 요청도 이 관리 경로가 지원해야 합니다.",
+          "screen": "Keycloak Admin · 관리 화면 조작",
+          "payload": "제품 UI와 API 모두 라우팅 필요",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 HTTPS와 DP 간 Mesh mTLS를 구분합니다. 제품별 UI/API·TLS·WebSocket·인증 호환성은 미검증입니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-keycloak"
+    },
+    {
+      "id": "rustfs",
+      "title": "관리자 · RustFS Console 열기",
+      "category": "제품 내장 관리 화면",
+      "intro": "내장 UI는 실제 제품에 남고, .mgmt는 접근 경로를 제공합니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "mgmt-dp",
+        "database-dp",
+        "rustfs"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "RustFS Console 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "관리 Traefik가 mgmt-dp로 내장 관리 UI/API 요청을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "RustFS Console 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "database-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 database-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "RustFS Console 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "database-dp",
+          "target": "rustfs",
+          "title": "RustFS의 내장 화면·API에 도착",
+          "detail": "RustFS의 UI/API는 원래 제품에 포함됩니다. .mgmt에 복제 UI 컨테이너를 만드는 것이 아니라 .database의 실제 제품으로 요청을 전달합니다.",
+          "screen": "RustFS Console 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".database · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "rustfs",
+          "target": "database-dp",
+          "title": "database-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RustFS Console · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".database · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "database-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RustFS Console · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RustFS Console · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RustFS Console · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RustFS Console · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "제품 화면에서 관리 작업 수행",
+          "detail": "RustFS Console의 화면과 API는 .database의 원래 제품에 있습니다. 화면에서 발생하는 후속 API 요청도 이 관리 경로가 지원해야 합니다.",
+          "screen": "RustFS Console · 관리 화면 조작",
+          "payload": "제품 UI와 API 모두 라우팅 필요",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 HTTPS와 DP 간 Mesh mTLS를 구분합니다. 제품별 UI/API·TLS·WebSocket·인증 호환성은 미검증입니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-rustfs"
+    },
+    {
+      "id": "rabbitmq",
+      "title": "관리자 · RabbitMQ 관리 UI 열기",
+      "category": "제품 내장 관리 화면",
+      "intro": "내장 UI는 실제 제품에 남고, .mgmt는 접근 경로를 제공합니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "mgmt-dp",
+        "database-dp",
+        "rabbitmq"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "RabbitMQ 관리 UI 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "관리 Traefik가 mgmt-dp로 내장 관리 UI/API 요청을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "RabbitMQ 관리 UI 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "database-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 database-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "RabbitMQ 관리 UI 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "database-dp",
+          "target": "rabbitmq",
+          "title": "RabbitMQ의 내장 화면·API에 도착",
+          "detail": "RabbitMQ의 UI/API는 원래 제품에 포함됩니다. .mgmt에 복제 UI 컨테이너를 만드는 것이 아니라 .database의 실제 제품으로 요청을 전달합니다.",
+          "screen": "RabbitMQ 관리 UI 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".database · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "rabbitmq",
+          "target": "database-dp",
+          "title": "database-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RabbitMQ 관리 UI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".database · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "database-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RabbitMQ 관리 UI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RabbitMQ 관리 UI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RabbitMQ 관리 UI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "RabbitMQ 관리 UI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "제품 화면에서 관리 작업 수행",
+          "detail": "RabbitMQ 관리 UI의 화면과 API는 .database의 원래 제품에 있습니다. 화면에서 발생하는 후속 API 요청도 이 관리 경로가 지원해야 합니다.",
+          "screen": "RabbitMQ 관리 UI · 관리 화면 조작",
+          "payload": "제품 UI와 API 모두 라우팅 필요",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 HTTPS와 DP 간 Mesh mTLS를 구분합니다. 제품별 UI/API·TLS·WebSocket·인증 호환성은 미검증입니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-rabbitmq"
+    },
+    {
+      "id": "kuma",
+      "title": "관리자 · Kuma GUI 열기",
+      "category": "제품 내장 관리 화면",
+      "intro": "내장 UI는 실제 제품에 남고, .mgmt는 접근 경로를 제공합니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "mgmt-dp",
+        "kuma"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Kuma GUI 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "관리 Traefik가 mgmt-dp로 내장 관리 UI/API 요청을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "Kuma GUI 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "kuma",
+          "title": "Kuma CP의 내장 관리 API로 연결",
+          "detail": "mgmt-dp가 같은 .mesh-control의 CP 관리 엔드포인트에 연결합니다. CP 앞에 가상의 DP를 추가하지 않습니다. MeshExternalService·명시적 Outbound·TLS는 버전 고정 후 검증해야 합니다.",
+          "screen": "Kuma GUI 로딩",
+          "payload": "내장 관리 UI/API 요청",
+          "phase": "요청",
+          "protocol": "관리 HTTPS · .mesh-control"
+        },
+        {
+          "source": "kuma",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kuma GUI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "관리 HTTPS · .mesh-control"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kuma GUI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kuma GUI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kuma GUI · 제품의 관리 화면",
+          "payload": "제품 UI·API 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "제품 화면에서 관리 작업 수행",
+          "detail": "Kuma GUI의 화면과 API는 .mesh-control의 원래 제품에 있습니다. 화면에서 발생하는 후속 API 요청도 이 관리 경로가 지원해야 합니다.",
+          "screen": "Kuma GUI · 관리 화면 조작",
+          "payload": "제품 UI와 API 모두 라우팅 필요",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "관리 HTTPS와 DP 간 Mesh mTLS를 구분합니다. 제품별 UI/API·TLS·WebSocket·인증 호환성은 미검증입니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-kuma"
+    },
+    {
+      "id": "grafana",
+      "title": "관리자 · Grafana에서 서버 메트릭 조회",
+      "category": "관측 화면",
+      "intro": "같은 .mgmt 안의 UI 접근과, .agg 저장소까지의 조회를 구분합니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "grafana",
+        "mgmt-dp",
+        "agg-dp",
+        "prometheus"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Grafana 로딩",
+          "payload": "관측 UI 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "grafana",
+          "title": "Grafana에 전달",
+          "detail": "관리 Traefik가 Grafana로 관측 UI 요청을 전달합니다. Grafana의 위치는 .mgmt입니다.",
+          "screen": "Grafana 로딩",
+          "payload": "관측 UI 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "grafana",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana · 조회 화면",
+          "payload": "화면 응답",
+          "phase": "화면 표시",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana · 조회 화면",
+          "payload": "화면 응답",
+          "phase": "화면 표시",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana · 조회 화면",
+          "payload": "화면 응답",
+          "phase": "화면 표시",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "Grafana에서 서버 메트릭 조회",
+          "detail": "브라우저의 화면 조작이 Grafana 서버의 데이터 조회를 시작합니다. UI는 A의 .mgmt, 데이터 저장소는 B의 .agg입니다.",
+          "screen": "Grafana · 조회 중",
+          "payload": "서버 메트릭 조회",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        },
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "이미 연결된 VPN으로 관리 API 요청",
+          "detail": "화면에서 보낸 후속 API 요청도 기존 VPN 경로를 사용합니다. WireGuard 터널을 새로 만드는 단계가 아닙니다.",
+          "screen": "Grafana · 조회 중",
+          "payload": "대시보드 조회 API 요청",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Grafana · 조회 중",
+          "payload": "대시보드 조회 API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "grafana",
+          "title": "Grafana에 전달",
+          "detail": "관리 Traefik가 Grafana로 대시보드 조회 API 요청을 전달합니다. Grafana의 위치는 .mgmt입니다.",
+          "screen": "Grafana · 조회 중",
+          "payload": "대시보드 조회 API 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "grafana",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "Grafana가 mgmt-dp로 서버 메트릭 조회을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "Grafana 서버 · 저장소 응답 대기",
+          "payload": "서버 메트릭 조회",
+          "phase": "서버 요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "agg-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 agg-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "Grafana 서버 · 저장소 응답 대기",
+          "payload": "서버 메트릭 조회",
+          "phase": "서버 요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "agg-dp",
+          "target": "prometheus",
+          "title": "Prometheus에 전달",
+          "detail": "agg-dp가 Prometheus로 서버 메트릭 조회을 전달합니다. Prometheus의 위치는 .agg입니다.",
+          "screen": "Grafana 서버 · 저장소 응답 대기",
+          "payload": "서버 메트릭 조회",
+          "phase": "서버 요청",
+          "protocol": ".agg · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "prometheus",
+          "target": "agg-dp",
+          "title": "agg-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana 서버 · 결과 구성",
+          "payload": "관측 데이터",
+          "phase": "서버 응답",
+          "protocol": ".agg · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "agg-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana 서버 · 결과 구성",
+          "payload": "관측 데이터",
+          "phase": "서버 응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "grafana",
+          "title": "Grafana로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana 서버 · 결과 구성",
+          "payload": "관측 데이터",
+          "phase": "서버 응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "grafana",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana · 조회 결과 표시",
+          "payload": "대시보드·Replay 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana · 조회 결과 표시",
+          "payload": "대시보드·Replay 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Grafana · 조회 결과 표시",
+          "payload": "대시보드·Replay 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "Grafana는 Prometheus·Loki·Tempo를 조회합니다. 이 예시는 Prometheus의 메트릭 조회 경로입니다.",
+      "refs": [
+        "R-32",
+        "R-33",
+        "D-09"
+      ],
+      "ui": [],
+      "diagram": "flow-grafana"
+    },
+    {
+      "id": "hyperdx",
+      "title": "관리자 · HyperDX에서 브라우저 Replay 조회",
+      "category": "관측 화면",
+      "intro": "같은 .mgmt 안의 UI 접근과, .agg 저장소까지의 조회를 구분합니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "hyperdx",
+        "mgmt-dp",
+        "agg-dp",
+        "clickhouse"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "HyperDX 로딩",
+          "payload": "관측 UI 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "hyperdx",
+          "title": "HyperDX에 전달",
+          "detail": "관리 Traefik가 HyperDX로 관측 UI 요청을 전달합니다. HyperDX의 위치는 .mgmt입니다.",
+          "screen": "HyperDX 로딩",
+          "payload": "관측 UI 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "hyperdx",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX · 조회 화면",
+          "payload": "화면 응답",
+          "phase": "화면 표시",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX · 조회 화면",
+          "payload": "화면 응답",
+          "phase": "화면 표시",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX · 조회 화면",
+          "payload": "화면 응답",
+          "phase": "화면 표시",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "HyperDX에서 브라우저 Replay 조회",
+          "detail": "브라우저의 화면 조작이 HyperDX 서버의 데이터 조회를 시작합니다. UI는 A의 .mgmt, 데이터 저장소는 B의 .agg입니다.",
+          "screen": "HyperDX · 조회 중",
+          "payload": "브라우저 Replay 조회",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        },
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "이미 연결된 VPN으로 관리 API 요청",
+          "detail": "화면에서 보낸 후속 API 요청도 기존 VPN 경로를 사용합니다. WireGuard 터널을 새로 만드는 단계가 아닙니다.",
+          "screen": "HyperDX · 조회 중",
+          "payload": "대시보드 조회 API 요청",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "HyperDX · 조회 중",
+          "payload": "대시보드 조회 API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "hyperdx",
+          "title": "HyperDX에 전달",
+          "detail": "관리 Traefik가 HyperDX로 대시보드 조회 API 요청을 전달합니다. HyperDX의 위치는 .mgmt입니다.",
+          "screen": "HyperDX · 조회 중",
+          "payload": "대시보드 조회 API 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "hyperdx",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp에 전달",
+          "detail": "HyperDX가 mgmt-dp로 브라우저 Replay 조회을 전달합니다. mgmt-dp의 위치는 .mgmt입니다.",
+          "screen": "HyperDX 서버 · 저장소 응답 대기",
+          "payload": "브라우저 Replay 조회",
+          "phase": "서버 요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "agg-dp",
+          "title": "공통 Overlay에서 다른 영역 DP로 전달",
+          "detail": "mgmt-dp와 agg-dp는 각자의 영역 외에 .mesh-control에도 연결됩니다. 이 구간의 데이터 연결은 DP 간 Mesh mTLS입니다.",
+          "screen": "HyperDX 서버 · 저장소 응답 대기",
+          "payload": "브라우저 Replay 조회",
+          "phase": "서버 요청",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "agg-dp",
+          "target": "clickhouse",
+          "title": "ClickHouse에 전달",
+          "detail": "agg-dp가 ClickHouse로 브라우저 Replay 조회을 전달합니다. ClickHouse의 위치는 .agg입니다.",
+          "screen": "HyperDX 서버 · 저장소 응답 대기",
+          "payload": "브라우저 Replay 조회",
+          "phase": "서버 요청",
+          "protocol": ".agg · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "clickhouse",
+          "target": "agg-dp",
+          "title": "agg-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX 서버 · 결과 구성",
+          "payload": "관측 데이터",
+          "phase": "서버 응답",
+          "protocol": ".agg · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "agg-dp",
+          "target": "mgmt-dp",
+          "title": "mgmt-dp로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX 서버 · 결과 구성",
+          "payload": "관측 데이터",
+          "phase": "서버 응답",
+          "protocol": ".mesh-control · DP 간 Mesh mTLS"
+        },
+        {
+          "source": "mgmt-dp",
+          "target": "hyperdx",
+          "title": "HyperDX로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX 서버 · 결과 구성",
+          "payload": "관측 데이터",
+          "phase": "서버 응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "hyperdx",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX · 조회 결과 표시",
+          "payload": "대시보드·Replay 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX · 조회 결과 표시",
+          "payload": "대시보드·Replay 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "HyperDX · 조회 결과 표시",
+          "payload": "대시보드·Replay 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "HyperDX의 Replay 조회 대상은 ClickHouse입니다. MongoDB는 HyperDX 사용자·대시보드 등 앱 상태 저장소이며 Replay 저장소와 구분합니다.",
+      "refs": [
+        "R-32",
+        "R-33",
+        "D-09"
+      ],
+      "ui": [],
+      "diagram": "flow-hyperdx"
+    },
+    {
+      "id": "jenkins",
+      "title": "관리자 · Jenkins UI 열기",
+      "category": "관측 화면",
+      "intro": "Jenkins UI는 A의 .mgmt에 상주하므로 같은 영역에서 관리 Traefik이 직접 전달합니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "jenkins"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Jenkins UI 로딩",
+          "payload": "화면·API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "jenkins",
+          "title": "Jenkins에 전달",
+          "detail": "관리 Traefik가 Jenkins로 화면·API 요청을 전달합니다. Jenkins의 위치는 .mgmt입니다.",
+          "screen": "Jenkins UI 로딩",
+          "payload": "화면·API 요청",
+          "phase": "요청",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "jenkins",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Jenkins · 작업 화면",
+          "payload": "Jenkins 화면·API 응답",
+          "phase": "응답",
+          "protocol": ".mgmt · 해당 제품 UI/API 연결"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Jenkins · 작업 화면",
+          "payload": "Jenkins 화면·API 응답",
+          "phase": "응답",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Jenkins · 작업 화면",
+          "payload": "Jenkins 화면·API 응답",
+          "phase": "응답",
+          "protocol": "WireGuard · VPN 경로"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "빌드 에이전트·배포 파이프라인의 상세 구현은 이 UI 접속 시나리오의 범위 밖입니다.",
+      "refs": [
+        "R-50",
+        "R-55",
+        "D-07"
+      ],
+      "ui": [],
+      "diagram": "flow-jenkins"
+    },
+    {
+      "id": "apply",
+      "title": "운영 · Redis와 관리 기능을 추가한다면",
+      "category": "운영 작업",
+      "intro": "관리자의 화면 조작이 Plan·영구 Job·실제 배포 어댑터로 이어지는 목표 워크플로우입니다.",
+      "nodes": [
+        "admin",
+        "wireguard",
+        "mgmt-traefik",
+        "kraken",
+        "sqlite",
+        "manager",
+        "redis",
+        "redisinsight"
+      ],
+      "steps": [
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Kraken Console · 자원 추가",
+          "payload": "변경 계획 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "kraken",
+          "title": "호스트의 Kraken UI/API에 도착",
+          "detail": "관리 Traefik에서 A 호스트의 Infra Server로 연결합니다. 이 가이드에서는 같은 서버가 Web 정적 파일도 제공한다고 가정합니다. 호스트 프로세스가 Overlay에 자동 가입하는 것은 아닙니다.",
+          "screen": "Kraken Console · 자원 추가",
+          "payload": "변경 계획 요청",
+          "phase": "요청",
+          "protocol": "관리 프록시 ↔ 호스트 API · 명시적 경로 필요"
+        },
+        {
+          "source": "kraken",
+          "target": "sqlite",
+          "title": "서버가 설정 Revision과 변경 계획 기록",
+          "detail": "API·Planner·Job은 하나의 Infra Server 내부 모듈입니다. Redis와 관리 앱의 의존성·배치·연결을 계획하며 이 시점에는 배포하지 않습니다.",
+          "screen": "Kraken Console · Plan Diff 검토",
+          "payload": "POST /v1/environments/{id}/plans · API 계약 초안",
+          "phase": "계획",
+          "protocol": "프로세스 내부 SQLite 읽기·쓰기"
+        },
+        {
+          "source": "sqlite",
+          "target": "kraken",
+          "title": "계획과 변경 영향을 화면에 제공",
+          "detail": "같은 API를 CLI·Web·TUI가 사용합니다. 원본 DB 삭제·데이터 이관 같은 영향도 별도로 설명해야 합니다.",
+          "screen": "Kraken Console · 적용 전 검토",
+          "payload": "기준 Revision · 생성/변경/제거 계획",
+          "phase": "계획",
+          "protocol": "프로세스 내부 SQLite 읽기·쓰기"
+        },
+        {
+          "source": "admin",
+          "target": "admin",
+          "title": "관리자가 적용 선택",
+          "detail": "계획을 확인한 관리자가 적용을 요청합니다. 이어지는 요청은 같은 VPN·관리 Traefik·호스트 API 경로를 사용합니다.",
+          "screen": "Kraken Console · 적용 요청",
+          "payload": "POST /v1/plans/{id}/apply · API 계약 초안",
+          "phase": "화면 조작",
+          "protocol": "사용자 조작 / 내부 처리"
+        },
+        {
+          "source": "admin",
+          "target": "wireguard",
+          "title": "관리 PC에서 VPN으로 진입",
+          "detail": "관리자는 WireGuard로 내부 관리 경로에 들어옵니다. 이 단계는 VPN 진입을 표현하며, 브라우저의 제품 로그인과는 별개입니다.",
+          "screen": "관리 PC · WireGuard 접속",
+          "payload": "VPN 경로 확보 · 제품 로그인은 별도",
+          "phase": "요청",
+          "protocol": "WireGuard · VPN 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "mgmt-traefik",
+          "title": "내부 관리 주소로 접속",
+          "detail": "VPN 경로에서 관리용 Traefik으로 요청합니다. 관리 Traefik이 선택한 UI/API의 목적지를 결정합니다.",
+          "screen": "Kraken Console · Job 생성 대기",
+          "payload": "Plan 적용 API 요청",
+          "phase": "요청",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "kraken",
+          "title": "호스트의 Kraken UI/API에 도착",
+          "detail": "관리 Traefik에서 A 호스트의 Infra Server로 연결합니다. 이 가이드에서는 같은 서버가 Web 정적 파일도 제공한다고 가정합니다. 호스트 프로세스가 Overlay에 자동 가입하는 것은 아닙니다.",
+          "screen": "Kraken Console · Job 생성 대기",
+          "payload": "Plan 적용 API 요청",
+          "phase": "요청",
+          "protocol": "관리 프록시 ↔ 호스트 API · 명시적 경로 필요"
+        },
+        {
+          "source": "kraken",
+          "target": "sqlite",
+          "title": "영구 Job 생성과 충돌 검사",
+          "detail": "기준 Revision을 확인하고 환경 단위 적용 잠금을 잡습니다. Job·이벤트·체크포인트를 SQLite에 기록한 뒤 실행합니다.",
+          "screen": "Kraken Console · Job 진행 화면",
+          "payload": "영구 Job · Revision 검사 · 실행 잠금",
+          "phase": "실행",
+          "protocol": "프로세스 내부 SQLite 읽기·쓰기"
+        },
+        {
+          "source": "kraken",
+          "target": "manager",
+          "title": "Swarm Manager에 배포 작업 지시",
+          "detail": "실행 어댑터가 소유권·노드 고정·로컬 영구 디렉터리를 포함한 배포 계획을 적용합니다. 브라우저는 Docker Socket에 직접 접근하지 않습니다.",
+          "screen": "Kraken Console · Redis 배포 중",
+          "payload": "Docker API · 배포 계획",
+          "phase": "실행",
+          "protocol": "Docker API · 호스트 제어 경로"
+        },
+        {
+          "source": "manager",
+          "target": "redis",
+          "title": "B의 .database에 Redis 배치",
+          "detail": "Manager가 Worker B에 원본 Redis 서비스를 배치하는 단계입니다. Swarm 배포 제어와 앱의 데이터 통신 경로는 서로 다릅니다.",
+          "screen": "Kraken Console · 원본 자원 관측",
+          "payload": "Swarm 서비스 배포",
+          "phase": "실행",
+          "protocol": "Swarm 제어 · DP 데이터 요청 아님"
+        },
+        {
+          "source": "manager",
+          "target": "redisinsight",
+          "title": "A의 .mgmt에 관리 앱 배치",
+          "detail": "Redis Insight 어댑터를 선택한 예시입니다. 별도 관리 앱·mgmt-dp 경로·원본 Redis 연결을 구성합니다. 공유 여부는 어댑터 능력에 따릅니다.",
+          "screen": "Kraken Console · 관리 기능 준비 중",
+          "payload": "Companion 배포·연결 등록",
+          "phase": "실행",
+          "protocol": "Swarm 제어 · DP 데이터 요청 아님"
+        },
+        {
+          "source": "kraken",
+          "target": "mgmt-traefik",
+          "title": "관리 라우트와 인증 설정 반영",
+          "detail": "서버가 관리 라우트와 연결 계획을 구성합니다. 라우트 등록만으로 사용 가능 상태를 선언하지 않고 제품·연결 상태를 관측해야 합니다.",
+          "screen": "Kraken Console · 연결 검증 대기",
+          "payload": "관리 라우팅 설정 · 제품별 어댑터",
+          "phase": "실행",
+          "protocol": "설정 제어 경로 · 구현 시 검증"
+        },
+        {
+          "source": "kraken",
+          "target": "sqlite",
+          "title": "관측·연결 검증 결과를 Job에 기록",
+          "detail": "실제 관측과 어댑터 연결 검사가 통과해야 관리 항목을 준비됨으로 표시할 수 있습니다. 실패·미지원이면 그 상태와 원인을 남깁니다.",
+          "screen": "Kraken Console · 검증 결과에 따른 상태",
+          "payload": "JobEvent · 관측 결과",
+          "phase": "검증",
+          "protocol": "프로세스 내부 SQLite 읽기·쓰기"
+        },
+        {
+          "source": "kraken",
+          "target": "mgmt-traefik",
+          "title": "관리 Traefik로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kraken Console · Job 이벤트·관리 목록 갱신",
+          "payload": "Job/Event · SSE 또는 조회 API",
+          "phase": "화면 갱신",
+          "protocol": "관리 프록시 ↔ 호스트 API · 명시적 경로 필요"
+        },
+        {
+          "source": "mgmt-traefik",
+          "target": "wireguard",
+          "title": "WireGuard로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kraken Console · Job 이벤트·관리 목록 갱신",
+          "payload": "Job/Event · SSE 또는 조회 API",
+          "phase": "화면 갱신",
+          "protocol": "HTTP(S) · 표시된 진입·라우팅 경로"
+        },
+        {
+          "source": "wireguard",
+          "target": "admin",
+          "title": "관리자 브라우저로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "Kraken Console · Job 이벤트·관리 목록 갱신",
+          "payload": "Job/Event · SSE 또는 조회 API",
+          "phase": "화면 갱신",
+          "protocol": "WireGuard · VPN 경로"
+        }
+      ],
+      "condition": "WireGuard 접근 권한과 정상 관리 인증·접근 정책이 구성된 상황입니다. VPN 접속만으로 제품 로그인·권한 검사가 완료되지는 않습니다.",
+      "note": "실제 서버·영구 Job·배포 어댑터는 미구현입니다. 이 흐름은 성공 실행 결과가 아니라 계약 설명입니다. 브라우저가 닫혀도 서버 Job이 계속되는 것이 목표입니다.",
+      "refs": [
+        "R-50",
+        "R-80",
+        "R-81",
+        "R-82",
+        "D-11",
+        "D-12"
+      ],
+      "ui": [],
+      "diagram": "flow-apply"
+    },
+    {
+      "id": "recovery",
+      "title": "운영 · 정상 관리 경로가 없을 때 복구",
+      "category": "운영 작업",
+      "intro": "설치·복구는 호스트 SSH와 Unix Socket으로 들어가며 정상 관리 UI의 준비를 선행 조건으로 삼지 않습니다.",
+      "nodes": [
+        "cli",
+        "ssh",
+        "socket",
+        "kraken"
+      ],
+      "steps": [
+        {
+          "source": "cli",
+          "target": "ssh",
+          "title": "호스트 SSH에 전달",
+          "detail": "관리자 터미널가 호스트 SSH로 초기 설치·복구 API 요청을 전달합니다. 호스트 SSH의 위치는 호스트 서비스입니다.",
+          "screen": "터미널 · Infra Server 상태 조회",
+          "payload": "초기 설치·복구 API 요청",
+          "phase": "요청",
+          "protocol": "SSH · 호스트 접속"
+        },
+        {
+          "source": "ssh",
+          "target": "socket",
+          "title": "Unix Socket에 전달",
+          "detail": "호스트 SSH가 Unix Socket로 초기 설치·복구 API 요청을 전달합니다. Unix Socket의 위치는 호스트 서비스입니다.",
+          "screen": "터미널 · Infra Server 상태 조회",
+          "payload": "초기 설치·복구 API 요청",
+          "phase": "요청",
+          "protocol": "SSH · 호스트 접속"
+        },
+        {
+          "source": "socket",
+          "target": "kraken",
+          "title": "호스트의 Kraken UI/API에 도착",
+          "detail": "관리 Traefik에서 A 호스트의 Infra Server로 연결합니다. 이 가이드에서는 같은 서버가 Web 정적 파일도 제공한다고 가정합니다. 호스트 프로세스가 Overlay에 자동 가입하는 것은 아닙니다.",
+          "screen": "터미널 · Infra Server 상태 조회",
+          "payload": "초기 설치·복구 API 요청",
+          "phase": "요청",
+          "protocol": "Unix Socket · 로컬 API"
+        },
+        {
+          "source": "kraken",
+          "target": "socket",
+          "title": "Unix Socket로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "터미널 · 서버 상태·복구 결과",
+          "payload": "로컬 API 응답",
+          "phase": "응답",
+          "protocol": "Unix Socket · 로컬 API"
+        },
+        {
+          "source": "socket",
+          "target": "ssh",
+          "title": "호스트 SSH로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "터미널 · 서버 상태·복구 결과",
+          "payload": "로컬 API 응답",
+          "phase": "응답",
+          "protocol": "SSH · 호스트 접속"
+        },
+        {
+          "source": "ssh",
+          "target": "cli",
+          "title": "관리자 터미널로 응답 반환",
+          "detail": "응답은 앞서 맺은 연결을 따라 반대 방향으로 돌아옵니다. 새 공개 진입 경로를 만드는 단계가 아닙니다.",
+          "screen": "터미널 · 서버 상태·복구 결과",
+          "payload": "로컬 API 응답",
+          "phase": "응답",
+          "protocol": "SSH · 호스트 접속"
+        }
+      ],
+      "condition": "실제 호스트 SSH 접근 권한과 Infra Server 로컬 접근 수단이 필요합니다.",
+      "note": "SSH는 호스트 서비스입니다. .bastion의 별도 SSH 컨테이너나 새로운 Node Agent를 추가한 설계가 아닙니다.",
+      "refs": [
+        "R-84",
+        "D-12"
+      ],
+      "ui": [],
+      "diagram": "flow-recovery"
+    }
+  ]
+}

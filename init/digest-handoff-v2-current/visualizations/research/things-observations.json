@@ -1,0 +1,122 @@
+{
+  "title": "Things - To-Do List App for Mac & iOS",
+  "url": "https://culturedcode.com/things/",
+  "capturedAt": "2026-10-30T07:27:24.942Z",
+  "fonts": [
+    [
+      "ui-sans-serif, -apple-system, \"system-ui\", Roboto, sans-serif",
+      439
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(48, 51, 54)",
+      199
+    ],
+    [
+      "rgba(0, 15, 36, 0.46)",
+      65
+    ],
+    [
+      "rgb(142, 145, 150)",
+      40
+    ],
+    [
+      "rgb(37, 118, 235)",
+      32
+    ],
+    [
+      "rgb(85, 96, 110)",
+      32
+    ],
+    [
+      "rgb(92, 156, 245)",
+      17
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgb(242, 245, 247)",
+      22
+    ],
+    [
+      "rgb(255, 255, 255)",
+      11
+    ],
+    [
+      "rgb(236, 238, 240)",
+      2
+    ],
+    [
+      "rgb(251, 252, 254)",
+      1
+    ],
+    [
+      "rgb(79, 145, 251)",
+      1
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Things",
+      "font": "ui-sans-serif, -apple-system, \"system-ui\", Roboto, sans-serif",
+      "size": "23.994px"
+    },
+    {
+      "text": " Simply Powerful",
+      "font": "ui-sans-serif, -apple-system, \"system-ui\", Roboto, sans-serif",
+      "size": "36px"
+    },
+    {
+      "text": " Get Things, Get Done",
+      "font": "ui-sans-serif, -apple-system, \"system-ui\", Roboto, sans-serif",
+      "size": "36px"
+    },
+    {
+      "text": " What People Are Saying",
+      "font": "ui-sans-serif, -apple-system, \"system-ui\", Roboto, sans-serif",
+      "size": "36px"
+    },
+    {
+      "text": " Read All About It",
+      "font": "ui-sans-serif, -apple-system, \"system-ui\", Roboto, sans-serif",
+      "size": "36px"
+    },
+    {
+      "text": " Things Newsletter",
+      "font": "ui-sans-serif, -apple-system, \"system-ui\", Roboto, sans-serif",
+      "size": "36px"
+    },
+    {
+      "text": "Footer",
+      "font": "ui-sans-serif, -apple-system, \"system-ui\", Roboto, sans-serif",
+      "size": "15.3px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "Meet the all-new Things",
+      "src": "https://static.culturedcode.com/things/videos/2026-06-25-meet-things-remastered-2/meettheallnewthings-poster-e.jpg",
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "alt": "Meet Things",
+      "src": "https://culturedcode.com/things/2024-01-20/images/meettheallnewthings2-io75.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "alt": "Screenshots of Things running on Mac, iPhone, iPad, and Apple Watch",
+      "src": "https://culturedcode.com/things/2024-01-20/images/whatsnew-collage-io60.png",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "alt": "Things - Apple Design Award Winner",
+      "src": "https://culturedcode.com/things/2024-01-20/images/appledesignaward-graphic-new-io70.png",
+      "width": 1620,
+      "height": 922
+    }
+  ]
+}

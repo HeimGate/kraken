@@ -1,0 +1,145 @@
+{
+  "title": "Apple Vision Pro - Apple",
+  "url": "https://www.apple.com/apple-vision-pro/",
+  "capturedAt": "2026-10-30T07:27:34.134Z",
+  "fonts": [
+    [
+      "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      1571
+    ],
+    [
+      "\"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      242
+    ],
+    [
+      "\"SF Pro Text\", \"Myriad Set Pro\", \"SF Pro Icons\", \"Apple Legacy Chevron\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      234
+    ],
+    [
+      "\"SF Pro KR\", \"SF Pro Text\", \"Yoon Gothic\", \"Myriad Set Pro\", system-ui, -apple-system, \"system-ui\", \"Segoe UI\", \"SF Pro Icons\", \"Apple Legacy Icons\", \"Apple Gothic\", \"HY Gulim\", MalgunGothic, \"HY Dotum\", \"Lexi Gulim\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      14
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(29, 29, 31)",
+      1066
+    ],
+    [
+      "rgb(51, 51, 54)",
+      247
+    ],
+    [
+      "rgba(0, 0, 0, 0.56)",
+      176
+    ],
+    [
+      "rgb(134, 134, 139)",
+      175
+    ],
+    [
+      "rgba(0, 0, 0, 0.8)",
+      136
+    ],
+    [
+      "rgba(0, 0, 0, 0.72)",
+      79
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgba(210, 210, 215, 0.64)",
+      16
+    ],
+    [
+      "rgb(245, 245, 247)",
+      5
+    ],
+    [
+      "rgb(250, 250, 252)",
+      2
+    ],
+    [
+      "rgb(29, 29, 31)",
+      2
+    ],
+    [
+      "rgba(66, 66, 69, 0.72)",
+      2
+    ],
+    [
+      "rgba(232, 232, 237, 0.4)",
+      1
+    ]
+  ],
+  "headings": [
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    },
+    {
+      "text": "",
+      "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "size": "12px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "Person wearing Apple Vision Pro, assembled with Dual Knit Band",
+      "src": "https://www.apple.com/v/apple-vision-pro/l/images/overview/hero/hero__cvgr5aj1ttsi_large.jpg",
+      "width": 1366,
+      "height": 1366
+    }
+  ]
+}

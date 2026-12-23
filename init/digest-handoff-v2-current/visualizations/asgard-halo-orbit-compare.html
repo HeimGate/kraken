@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+  <title>Asgard · 달무리와 궤도 나란히 비교</title>
+  <style>
+    @font-face{font-family:Pretendard;src:url('research/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+    *{box-sizing:border-box}body{margin:0;padding:32px;background:#F1F4FA;color:#2C3951;font-family:Pretendard,sans-serif;-webkit-font-smoothing:antialiased}button,select{font:inherit;color:inherit}button,a,select:focus-visible{outline-offset:4px}a{color:inherit;text-decoration:none}header{display:flex;align-items:center;justify-content:space-between;gap:25px;margin:0 auto 30px;max-width:1920px}h1{font-size:24px;letter-spacing:-.6px;font-weight:600;margin:0}header p{font-size:12px;color:#65738A;line-height:1.8;margin:8px 0 0}nav{display:flex;gap:22px;align-items:center;font-size:12px}select{padding:9px 12px;background:#FFF;border:1px solid #CCD6E6;border-radius:7px;font-size:12px}main{max-width:1920px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px}section{min-width:0}.section-title{display:flex;align-items:center;gap:9px;margin-bottom:13px;font-size:14px}h2{font:inherit;font-weight:550;margin:0}.section-title>span{font-size:11px;color:#6C7B92}.mode-dot{width:8px;height:8px;border-radius:50%;background:#BAD0F1}.dark-dot{background:#15243B}.frame-box{overflow:hidden;border:1px solid #CAD5E7;border-radius:12px;background:#D5E0F1}.dark-frame{background:#070C16;border-color:#34445D}.frame-viewport{position:relative;overflow:hidden;width:100%;height:800px}iframe{position:absolute;inset:0;border:0;transform-origin:top left;width:1280px;height:800px}.comparison-note{max-width:1920px;margin:20px auto 0;font-size:11px;line-height:1.8;color:#64758E}.comparison-note a{text-decoration:underline;text-underline-offset:4px}@media(max-width:950px){body{padding:25px}header{align-items:flex-start}main{grid-template-columns:1fr;gap:26px}h1{font-size:22px}}@media(max-width:600px){body{padding:25px 16px}header{display:block;margin-bottom:25px}h1{font-size:21px}header p{font-size:11px}nav{margin-top:18px;justify-content:space-between;font-size:11px}select{font-size:11px}.section-title{font-size:13px}.section-title>span{font-size:10px}.comparison-note{font-size:10px}.frame-box{border-radius:8px}}
+  </style>
+  <script src="assets/unified/compare.js" defer></script>
+</head>
+<body>
+  <header><div><h1>달무리와 궤도, 같은 화면에서.</h1><p>같은 메뉴와 간격에 두 가지 색과 질감을 적용했습니다.</p></div><nav><label>화면 <select id="view" aria-label="비교할 화면"><option value="services">서비스</option><option value="map">연결 지도</option><option value="servers">서버</option><option value="jobs">작업 기록</option></select></label><a href="asgard-halo-orbit.html" id="back">직접 사용해보기 ↗</a></nav></header>
+  <main><section><div class="section-title"><i class="mode-dot"></i><h2>달무리</h2><span>라이트 모드</span></div><div class="frame-box"><div class="frame-viewport"><iframe id="light" title="달무리 라이트 모드"></iframe></div></div></section><section><div class="section-title"><i class="mode-dot dark-dot"></i><h2>궤도</h2><span>다크 모드</span></div><div class="frame-box dark-frame"><div class="frame-viewport"><iframe id="dark" title="궤도 다크 모드"></iframe></div></div></section></main>
+  <p class="comparison-note">각 화면의 메뉴를 누르면 두 모드가 함께 바뀝니다. 실제 크기로 살펴보려면 <a href="asgard-halo-orbit.html">통합 시안</a>을 열어주세요.</p>
+</body>
+</html>

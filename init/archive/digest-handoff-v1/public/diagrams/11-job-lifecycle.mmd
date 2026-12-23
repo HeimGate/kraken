@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant C as CLI 또는 Web
+    participant A as 서버 API
+    participant S as 영구 상태
+    participant E as Job 실행기
+    participant P as 실제 제공자
+    C->>A: Spec과 기준 Revision으로 Plan 요청
+    A->>S: 현재 Revision과 관측 상태 조회
+    S-->>A: 기준 상태
+    A->>S: 부작용 없는 Plan 저장
+    A-->>C: 변경 계획
+    C->>A: Plan 적용과 요청 ID
+    A->>S: Revision 검사와 Job 생성
+    A-->>C: 202와 Job ID
+    E->>S: Job 인수와 체크포인트 조회
+    loop 작업 단계
+        E->>P: 관측 후 필요한 작업 실행
+        P-->>E: 실행 결과
+        E->>S: 상태와 이벤트 저장
+    end
+    Note over C,E: 클라이언트 연결이 끊겨도 서버 작업은 계속됨
+    C->>A: Job 조회 또는 SSE 재연결
+    A->>S: 상태와 이후 이벤트 조회
+    S-->>A: 작업 기록
+    A-->>C: 진행 상황과 최종 결과

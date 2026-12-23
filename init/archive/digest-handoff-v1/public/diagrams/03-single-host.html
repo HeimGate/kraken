@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>03-single-host · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/03-single-host.mmd?raw=1" download="03-single-host.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 03-single-host.mmd</div>
+      
+      <div class="document-prose"><h1>03-single-host</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    ADMIN[&quot;관리자&quot;] --&gt; VPN[&quot;WireGuard 접속&quot;]
+    USER[&quot;서비스 사용자&quot;] --&gt; CF[&quot;Cloudflare Tunnel&quot;]
+    subgraph HOST[&quot;머신 1대 · Single Host&quot;]
+        SERVER[&quot;호스트 서비스 · Infra Server · 로컬 SQLite&quot;]
+        MANAGER[&quot;Docker Engine · Swarm Manager&quot;]
+        OPS[&quot;ops · .bastion · .mgmt&quot;]
+        PLATFORM[&quot;platform · 공통 인프라 영역&quot;]
+        WORK[&quot;workloads · .svc-* · 서비스 App&quot;]
+        SERVER -.-&gt;|&quot;배포 제어&quot;| MANAGER
+        MANAGER -.-&gt; OPS
+        MANAGER -.-&gt; PLATFORM
+        MANAGER -.-&gt; WORK
+        OPS --&gt;|&quot;정상 관리 경로&quot;| SERVER
+        OPS --&gt;|&quot;제품 관리 경로&quot;| PLATFORM
+        PLATFORM --&gt;|&quot;공개 게이트웨이 요청&quot;| WORK
+        WORK --&gt;|&quot;인증 · DB · 수집&quot;| PLATFORM
+    end
+    VPN --&gt; OPS
+    CF --&gt; PLATFORM
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

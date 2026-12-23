@@ -1,0 +1,52 @@
+/* 비프로스트 스튜디오 / Bifröst Studio */
+:root {
+  color-scheme: light;
+  --canvas: #F2EFF8;
+  --surface: #FCFAFE;
+  --surface-raised: #E6DFF1;
+  --ink: #342747;
+  --ink-muted: #6A587B;
+  --line: #D5CADD;
+  --line-control: #857295;
+  --accent: #4B376B;
+  --accent-hover: #3F2D5D;
+  --accent-active: #33234E;
+  --on-accent: #FFF9FF;
+  --accent-soft: #CEBCE8;
+  --success: #3C6C53;
+  --warning: #80591F;
+  --danger: #AA3E56;
+  --focus: #71509C;
+  --font-display: Syne,system-ui,sans-serif;
+  --font-body: SUIT,system-ui,sans-serif;
+  --weight-display: 800;
+  --weight-heading: 700;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-title: 2rem;
+  --text-display: 4.5rem;
+  --leading-body: 1.7;
+  --leading-heading: 1.3;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 56px;
+  --radius-control: 12px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+  --control-height: 44px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --shadow-float: 0 14px 36px rgb(65 41 92 / 0.07);
+  --duration-fast: 160ms;
+  --duration-normal: 280ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-normal: 0ms; }
+}

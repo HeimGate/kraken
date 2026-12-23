@@ -1,0 +1,665 @@
+[
+  {
+    "schemaVersion": "1.0",
+    "id": "S-01:0001",
+    "scenarioId": "S-01",
+    "sequence": 1,
+    "virtualTimeMs": 400,
+    "kind": "placement.planned",
+    "correlationId": "example-s-01-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "infra-server",
+      "svc-a"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "placement.planned",
+    "messageArgs": {},
+    "title": "tiered → single-host",
+    "message": "역할 그룹과 실제 머신의 연결을 다시 계산합니다. 논리 자원 ID와 Overlay 소속은 유지합니다.",
+    "requirementRefs": [
+      "R-10",
+      "R-11",
+      "R-14",
+      "R-24"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "placementDiff": [
+        {
+          "kind": "moved",
+          "id": "cloudflared",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "cloudflared: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "public-traefik",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "공개 Traefik: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "edge-dp",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "edge-dp: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "kuma-cp",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "Kuma CP: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "kuma-postgres",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "kuma-postgres: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "kuma-postgres",
+          "before": {
+            "id": "data-kuma-postgres",
+            "componentId": "kuma-postgres",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/kuma-postgres",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-kuma-postgres",
+            "componentId": "kuma-postgres",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/kuma-postgres",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "kuma-postgres: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "auth-dp",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "auth-dp: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "keycloak",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "Keycloak: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "keycloak-postgres",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "keycloak-postgres: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "keycloak-postgres",
+          "before": {
+            "id": "data-keycloak-postgres",
+            "componentId": "keycloak-postgres",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/keycloak-postgres",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-keycloak-postgres",
+            "componentId": "keycloak-postgres",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/keycloak-postgres",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "keycloak-postgres: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "vault",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "Vault: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "vault",
+          "before": {
+            "id": "data-vault",
+            "componentId": "vault",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/vault",
+            "mode": "file",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-vault",
+            "componentId": "vault",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/vault",
+            "mode": "file",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "Vault: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "database-dp",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "database-dp: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "app-postgres",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "app-postgres: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "app-postgres",
+          "before": {
+            "id": "data-app-postgres",
+            "componentId": "app-postgres",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/app-postgres",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-app-postgres",
+            "componentId": "app-postgres",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/app-postgres",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "app-postgres: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "redis",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "Redis: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "redis",
+          "before": {
+            "id": "data-redis",
+            "componentId": "redis",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/redis",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-redis",
+            "componentId": "redis",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/redis",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "Redis: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "rabbitmq",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "RabbitMQ: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "rabbitmq",
+          "before": {
+            "id": "data-rabbitmq",
+            "componentId": "rabbitmq",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/rabbitmq",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-rabbitmq",
+            "componentId": "rabbitmq",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/rabbitmq",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "RabbitMQ: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "rustfs",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "RustFS: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "rustfs",
+          "before": {
+            "id": "data-rustfs",
+            "componentId": "rustfs",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/rustfs",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-rustfs",
+            "componentId": "rustfs",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/rustfs",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "RustFS: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "agent-dp",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "agent-dp: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "server-collector",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "Server OTel Collector: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "clickstack-collector",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "ClickStack Collector: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "agg-dp",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "agg-dp: machine-b → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "prometheus",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "Prometheus: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "prometheus",
+          "before": {
+            "id": "data-prometheus",
+            "componentId": "prometheus",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/prometheus",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-prometheus",
+            "componentId": "prometheus",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/prometheus",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "Prometheus: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "loki",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "Loki: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "loki",
+          "before": {
+            "id": "data-loki",
+            "componentId": "loki",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/loki",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-loki",
+            "componentId": "loki",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/loki",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "Loki: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "tempo",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "Tempo: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "tempo",
+          "before": {
+            "id": "data-tempo",
+            "componentId": "tempo",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/tempo",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-tempo",
+            "componentId": "tempo",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/tempo",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "Tempo: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "clickhouse",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "ClickHouse: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "clickhouse",
+          "before": {
+            "id": "data-clickhouse",
+            "componentId": "clickhouse",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/clickhouse",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-clickhouse",
+            "componentId": "clickhouse",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/clickhouse",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "ClickHouse: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "mongodb",
+          "before": "machine-b",
+          "after": "machine-a",
+          "message": "MongoDB: machine-b → machine-a"
+        },
+        {
+          "kind": "migration-required",
+          "id": "mongodb",
+          "before": {
+            "id": "data-mongodb",
+            "componentId": "mongodb",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/mongodb",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요"
+          },
+          "after": {
+            "id": "data-mongodb",
+            "componentId": "mongodb",
+            "hostId": "machine-b",
+            "path": "/srv/homeinfra/mongodb",
+            "mode": "host-local",
+            "migrationCondition": "다른 호스트 또는 Provider로 이동하면 명시적인 일관성 있는 이관 필요",
+            "desiredHostId": "machine-a",
+            "migrationStatus": "required"
+          },
+          "message": "MongoDB: 원본 데이터 보존 · 별도 이관 필요"
+        },
+        {
+          "kind": "moved",
+          "id": "svc-a-dp",
+          "before": "machine-c",
+          "after": "machine-a",
+          "message": "svc-a-dp: machine-c → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "svc-a",
+          "before": "machine-c",
+          "after": "machine-a",
+          "message": "서비스 A: machine-c → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "svc-b-dp",
+          "before": "machine-c",
+          "after": "machine-a",
+          "message": "svc-b-dp: machine-c → machine-a"
+        },
+        {
+          "kind": "moved",
+          "id": "svc-b",
+          "before": "machine-c",
+          "after": "machine-a",
+          "message": "서비스 B: machine-c → machine-a"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-01:0002",
+    "scenarioId": "S-01",
+    "sequence": 2,
+    "virtualTimeMs": 800,
+    "kind": "placement.changed",
+    "correlationId": "example-s-01-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "swarm-manager",
+      "svc-a",
+      "kuma-cp"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "placement.changed",
+    "messageArgs": {},
+    "title": "역할은 유지하고 배치를 변경",
+    "message": "1개 머신에 ops/platform/workloads를 배치합니다. Manager는 머신 A의 active 상태를 유지합니다.",
+    "requirementRefs": [
+      "R-10",
+      "R-11",
+      "R-14",
+      "R-24"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "configuration": {
+        "topology": "single-host",
+        "hybrid": false,
+        "bindings": {
+          "svc-a": "local-postgres",
+          "svc-b": "local-postgres"
+        },
+        "externalObjectStorage": false,
+        "externalWebRuntime": false,
+        "hostTelemetry": false,
+        "dataOrigins": {
+          "kuma-postgres": "machine-b",
+          "keycloak-postgres": "machine-b",
+          "vault": "machine-b",
+          "app-postgres": "machine-b",
+          "redis": "machine-b",
+          "rabbitmq": "machine-b",
+          "rustfs": "machine-b",
+          "prometheus": "machine-b",
+          "loki": "machine-b",
+          "tempo": "machine-b",
+          "clickhouse": "machine-b",
+          "mongodb": "machine-b"
+        },
+        "managementDisabled": [],
+        "additions": [],
+        "plugins": [],
+        "placements": {},
+        "disabledConnections": [],
+        "detachedMemberships": []
+      },
+      "dataOrigins": {
+        "infra-server": "machine-a",
+        "jenkins": "machine-a",
+        "kuma-postgres": "machine-b",
+        "keycloak-postgres": "machine-b",
+        "vault": "machine-b",
+        "app-postgres": "machine-b",
+        "redis": "machine-b",
+        "rabbitmq": "machine-b",
+        "rustfs": "machine-b",
+        "prometheus": "machine-b",
+        "loki": "machine-b",
+        "tempo": "machine-b",
+        "clickhouse": "machine-b",
+        "mongodb": "machine-b",
+        "admin-pgadmin": "machine-a",
+        "admin-redisinsight": "machine-a",
+        "admin-mongodb": "machine-a"
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-01:0003",
+    "scenarioId": "S-01",
+    "sequence": 3,
+    "virtualTimeMs": 1200,
+    "kind": "collectors.recomputed",
+    "correlationId": "example-s-01-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "collectors.recomputed",
+    "messageArgs": {},
+    "title": "호스트 수집은 미선택",
+    "message": "R-24는 호스트 로그·자원 지표를 수집할 때의 조건입니다. 수집기를 선택하지 않았으므로 새 Agent를 자동 생성하지 않습니다.",
+    "requirementRefs": [
+      "R-10",
+      "R-11",
+      "R-14",
+      "R-24"
+    ],
+    "assumptionRefs": [],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-01:0004",
+    "scenarioId": "S-01",
+    "sequence": 4,
+    "virtualTimeMs": 1600,
+    "kind": "data.migration-required",
+    "correlationId": "example-s-01-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "kuma-postgres",
+      "keycloak-postgres",
+      "vault",
+      "app-postgres",
+      "redis",
+      "rabbitmq",
+      "rustfs",
+      "prometheus",
+      "loki",
+      "tempo",
+      "clickhouse",
+      "mongodb"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "data.migration-required",
+    "messageArgs": {},
+    "title": "로컬 데이터는 자동 이동하지 않습니다",
+    "message": "12개 상태 자원의 호스트 변경을 검출했습니다. 새 경로는 원하는 위치이며, 실제 파일이 옮겨졌다는 뜻이 아닙니다.",
+    "requirementRefs": [
+      "R-10",
+      "R-11",
+      "R-14",
+      "R-24"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "migration": "required"
+    }
+  }
+]

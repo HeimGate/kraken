@@ -1,0 +1,52 @@
+/* 세계수 공방 / Ironwood Workshop */
+:root {
+  color-scheme: light;
+  --canvas: #E8E9DF;
+  --surface: #F4F3EA;
+  --surface-raised: #DBDECC;
+  --ink: #263E32;
+  --ink-muted: #53654D;
+  --line: #C4CBBA;
+  --line-control: #6F8068;
+  --accent: #2D5B42;
+  --accent-hover: #234B36;
+  --accent-active: #1B3D2B;
+  --on-accent: #F7F3E3;
+  --accent-soft: #BFC89B;
+  --success: #2D6243;
+  --warning: #7E5C25;
+  --danger: #A44838;
+  --focus: #2D5B42;
+  --font-display: 'Barlow Condensed',Impact,sans-serif;
+  --font-body: 'IBM Plex Sans KR',system-ui,sans-serif;
+  --weight-display: 600;
+  --weight-heading: 600;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-title: 2rem;
+  --text-display: 4.5rem;
+  --leading-body: 1.7;
+  --leading-heading: 1.3;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+  --space-7: 56px;
+  --radius-control: 3px;
+  --radius-panel: 6px;
+  --radius-pill: 999px;
+  --control-height: 44px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --shadow-float: 0 12px 32px rgb(32 63 45 / 0.09);
+  --duration-fast: 100ms;
+  --duration-normal: 180ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-normal: 0ms; }
+}

@@ -1,0 +1,137 @@
+{
+  "title": "Spline - 3D Design tool in the browser with real-time collaboration",
+  "url": "https://spline.design/",
+  "capturedAt": "2026-10-30T07:27:28.278Z",
+  "fonts": [
+    [
+      "\"Spline Sans\", system-ui, -apple-system, sans-serif",
+      663
+    ],
+    [
+      "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      620
+    ],
+    [
+      "\"Geist Mono\", \"Geist Mono Fallback\", ui-monospace, \"SF Mono\", Menlo, monospace",
+      47
+    ],
+    [
+      "\"Spline Sans\", system-ui, -apple-system, \"system-ui\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      2
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(238, 238, 238)",
+      424
+    ],
+    [
+      "rgba(255, 255, 255, 0.95)",
+      302
+    ],
+    [
+      "rgba(255, 255, 255, 0.6)",
+      211
+    ],
+    [
+      "rgb(138, 138, 138)",
+      155
+    ],
+    [
+      "rgba(255, 255, 255, 0.7)",
+      129
+    ],
+    [
+      "rgb(189, 189, 189)",
+      30
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgba(255, 255, 255, 0.05)",
+      79
+    ],
+    [
+      "rgb(16, 16, 16)",
+      29
+    ],
+    [
+      "rgba(255, 255, 255, 0.06)",
+      25
+    ],
+    [
+      "rgba(255, 255, 255, 0.1)",
+      16
+    ],
+    [
+      "rgb(238, 238, 238)",
+      14
+    ],
+    [
+      "rgb(24, 24, 24)",
+      11
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Your team\n+12\n and agents\n,\nbuilding and shipping in 3D\n3D",
+      "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "From prompt to production in one file",
+      "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "56px"
+    },
+    {
+      "text": "Where ideas become\nproduction-ready experiences",
+      "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "56px"
+    },
+    {
+      "text": "Everything you need to build in 3D",
+      "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "56px"
+    },
+    {
+      "text": "Agents build. Designers refine.",
+      "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "56px"
+    },
+    {
+      "text": "One scene. Web, Apple and Android.",
+      "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "56px"
+    },
+    {
+      "text": "Why teams build with Spline",
+      "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "56px"
+    },
+    {
+      "text": "Start building in 3D",
+      "font": "Geist, \"Geist Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "56px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://spline.design/images/home-v2/showcase/mars-rover.webp",
+      "width": 792,
+      "height": 445
+    },
+    {
+      "alt": "",
+      "src": "https://spline.design/images/home-v2/showcase/water-simulation-640.webp",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "alt": "",
+      "src": "https://spline.design/images/home-v2/showcase/brand-marketing-640.webp",
+      "width": 640,
+      "height": 360
+    }
+  ]
+}

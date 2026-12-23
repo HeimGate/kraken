@@ -1,0 +1,172 @@
+{
+  "title": "Resend · Email for developers",
+  "url": "https://resend.com/",
+  "fonts": [
+    [
+      "inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      1315
+    ],
+    [
+      "commitMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+      727
+    ],
+    [
+      "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      30
+    ],
+    [
+      "Helvetica",
+      22
+    ],
+    [
+      "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+      3
+    ],
+    [
+      "domaine, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      2
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(240, 240, 240)",
+      705
+    ],
+    [
+      "rgb(161, 164, 165)",
+      389
+    ],
+    [
+      "rgb(235, 236, 237)",
+      256
+    ],
+    [
+      "rgb(160, 160, 160)",
+      216
+    ],
+    [
+      "rgba(241, 247, 254, 0.71)",
+      113
+    ],
+    [
+      "rgb(70, 74, 77)",
+      84
+    ],
+    [
+      "rgb(171, 171, 171)",
+      78
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgb(0, 0, 0)",
+      20
+    ],
+    [
+      "rgba(214, 235, 253, 0.19)",
+      4
+    ],
+    [
+      "rgb(255, 255, 255)",
+      4
+    ],
+    [
+      "rgba(216, 244, 246, 0.035)",
+      3
+    ],
+    [
+      "rgba(34, 255, 153, 0.118)",
+      2
+    ],
+    [
+      "lab(47.7841 -0.393182 -10.0268)",
+      2
+    ],
+    [
+      "rgb(11, 14, 20)",
+      1
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Email for\ndevelopers",
+      "font": "domaine, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "96px"
+    },
+    {
+      "text": "Integrate this morning",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px"
+    },
+    {
+      "text": "First-class\ndeveloper experience",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px"
+    },
+    {
+      "text": "Test mode",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px"
+    },
+    {
+      "text": "Modular webhooks",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px"
+    },
+    {
+      "text": "Write using a delightful editor",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px"
+    },
+    {
+      "text": "Go beyond editing",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px"
+    },
+    {
+      "text": "Contact management",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px"
+    },
+    {
+      "text": "Broadcast analytics",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px"
+    },
+    {
+      "text": "Develop emails using React",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px"
+    },
+    {
+      "text": "Welcome to ACME, user!",
+      "font": "Helvetica",
+      "size": "24px"
+    },
+    {
+      "text": "Reach humans, not spam folders",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "Floor background",
+      "src": "https://resend.com/_next/image?url=%2Fstatic%2Flanding-page%2Fbg-hero-1.jpg&w=1920&q=100&dpl=dpl_7VV9cJb2oziaGeKGsqrAKRGtNz7m",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "alt": "Light ray background",
+      "src": "https://resend.com/_next/image?url=%2Fstatic%2Flanding-page%2Fbg-light.avif&w=1920&q=100&dpl=dpl_7VV9cJb2oziaGeKGsqrAKRGtNz7m",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "alt": "Guillermo Rauch",
+      "src": "https://resend.com/static/avatars/guillermo-rauch.webp",
+      "width": 600,
+      "height": 600
+    }
+  ]
+}

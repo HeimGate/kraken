@@ -1,0 +1,139 @@
+{
+  "title": "Cosmos",
+  "url": "https://www.cosmos.so/",
+  "fonts": [
+    [
+      "cosmosOracle, \"cosmosOracle Fallback\"",
+      727
+    ]
+  ],
+  "colors": [
+    [
+      "lab(3.63782 -0.00000745058 0)",
+      587
+    ],
+    [
+      "lab(82.6468 1.06323 0.382411)",
+      48
+    ],
+    [
+      "lab(100 0 0)",
+      47
+    ],
+    [
+      "lab(62.6934 0.986487 0.930774)",
+      30
+    ],
+    [
+      "lab(45.1621 1.47596 1.15491)",
+      13
+    ]
+  ],
+  "backgrounds": [
+    [
+      "lab(95.1978 0.212193 0.601578)",
+      82
+    ],
+    [
+      "lab(100 0 0)",
+      50
+    ],
+    [
+      "lab(3.63782 -0.00000745058 0)",
+      28
+    ],
+    [
+      "lab(96.648 0.426352 1.20401)",
+      10
+    ],
+    [
+      "oklab(0 0 0 / 0.02)",
+      7
+    ],
+    [
+      "oklch(0.999998 0.0000253939 none / 0.4)",
+      4
+    ],
+    [
+      "lab(98.6778 0.212163 0.601566)",
+      4
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Find your next\nlamp with character",
+      "font": "cosmosOracle, \"cosmosOracle Fallback\"",
+      "size": "72px"
+    },
+    {
+      "text": "Build your world, your way",
+      "font": "cosmosOracle, \"cosmosOracle Fallback\"",
+      "size": "48px"
+    },
+    {
+      "text": "Shop from brands like",
+      "font": "cosmosOracle, \"cosmosOracle Fallback\"",
+      "size": "48px"
+    },
+    {
+      "text": "Find what others\nare saving",
+      "font": "cosmosOracle, \"cosmosOracle Fallback\"",
+      "size": "48px"
+    },
+    {
+      "text": "Discover\nwhat’s next",
+      "font": "cosmosOracle, \"cosmosOracle Fallback\"",
+      "size": "72px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://www.cosmos.so/landing-v2/ai-filter/floral-portrait.webp",
+      "width": 480,
+      "height": 600
+    },
+    {
+      "alt": "",
+      "src": "https://www.cosmos.so/landing-v2/ai-filter/checkered-sweater.webp",
+      "width": 480,
+      "height": 640
+    },
+    {
+      "alt": "",
+      "src": "https://www.cosmos.so/landing-v2/ai-filter/blue-still-life.webp",
+      "width": 480,
+      "height": 320
+    },
+    {
+      "alt": "",
+      "src": "https://www.cosmos.so/landing-v2/ai-filter/desk-and-lamp.webp",
+      "width": 480,
+      "height": 593
+    },
+    {
+      "alt": "",
+      "src": "https://www.cosmos.so/landing-v2/ai-filter/black-jacket.webp",
+      "width": 480,
+      "height": 596
+    },
+    {
+      "alt": "",
+      "src": "https://www.cosmos.so/landing-v2/ai-filter/orange-lamp.webp",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "alt": "",
+      "src": "https://www.cosmos.so/landing-v2/ai-filter/wood-kitchen.webp",
+      "width": 480,
+      "height": 640
+    },
+    {
+      "alt": "",
+      "src": "https://www.cosmos.so/landing-v2/ai-filter/hands-in-red-light.webp",
+      "width": 480,
+      "height": 640
+    }
+  ]
+}

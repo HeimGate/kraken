@@ -1,0 +1,12 @@
+flowchart TD
+    PACKAGE["신규 DB Provider 패키지"] --> REGISTRY["플러그인 등록 · 버전 · 지원 기능"]
+    REGISTRY --> SCHEMA["설정 Schema · UI 힌트"]
+    SCHEMA --> FORM["CLI 입력 검증 · Web 설정 폼"]
+    FORM --> VALIDATE["제품 검증 · Binding 호환성 검사"]
+    REGISTRY -->|"제품별 Validate와 Plan"| VALIDATE
+    VALIDATE --> PLAN["공통 Plan · 배치 · 의존성"]
+    PLAN --> DEPLOY["자체 배포 또는 외부 자원 연결"]
+    PLAN --> CONNECT["Secret · 접속 정보 · DP 경로"]
+    PLAN --> MGMT[".mgmt 관리 앱 또는 내장 UI 경로"]
+    PLAN --> BACKUP["지원하는 백업 · 복원 작업"]
+    OBSERVE["Provider Observe · 실제 상태"] --> REGISTRY

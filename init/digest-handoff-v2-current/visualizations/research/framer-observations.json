@@ -1,0 +1,181 @@
+{
+  "title": "Framer: Free website builder and AI design agent",
+  "url": "https://www.framer.com/",
+  "capturedAt": "2026-10-30T07:27:21.973Z",
+  "fonts": [
+    [
+      "sans-serif",
+      2782
+    ],
+    [
+      "Inter, \"Inter Placeholder\", sans-serif",
+      255
+    ],
+    [
+      "\"Inter Variable\", \"Inter Variable Placeholder\", sans-serif",
+      209
+    ],
+    [
+      "\"Input Mono Regular\"",
+      15
+    ],
+    [
+      "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      11
+    ],
+    [
+      "\"Input Mono Regular\", \"Input Mono Regular Placeholder\", monospace",
+      8
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(0, 0, 0)",
+      2288
+    ],
+    [
+      "rgb(0, 0, 238)",
+      497
+    ],
+    [
+      "rgb(255, 255, 255)",
+      182
+    ],
+    [
+      "rgb(153, 153, 153)",
+      145
+    ],
+    [
+      "rgba(255, 255, 255, 0.6)",
+      103
+    ],
+    [
+      "rgb(102, 102, 102)",
+      21
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgb(0, 0, 0)",
+      62
+    ],
+    [
+      "rgb(36, 36, 36)",
+      45
+    ],
+    [
+      "rgb(0, 153, 255)",
+      24
+    ],
+    [
+      "rgb(17, 17, 17)",
+      22
+    ],
+    [
+      "rgba(255, 255, 255, 0.1)",
+      21
+    ],
+    [
+      "rgb(255, 255, 255)",
+      21
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Framer is the pro website builder with a world-class design agent",
+      "font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      "size": "54px"
+    },
+    {
+      "text": "The website builder for shipping standout sites",
+      "font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      "size": "44px"
+    },
+    {
+      "text": "Build your website together with agents",
+      "font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      "size": "44px"
+    },
+    {
+      "text": "Not just vibes, a full platform",
+      "font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      "size": "44px"
+    },
+    {
+      "text": "Shipped with Framer",
+      "font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      "size": "44px"
+    },
+    {
+      "text": "Trusted by teams shipping big sites",
+      "font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      "size": "44px"
+    },
+    {
+      "text": "Built on a community that isn’t going anywhere",
+      "font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      "size": "44px"
+    },
+    {
+      "text": "Your next idea starts here",
+      "font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+      "size": "54px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "Interface preview in 2026 UI/Canvas UI/App UI Top Bar.",
+      "src": "https://framerusercontent.com/images/HpuIynUBjhAJSaXjaIesR9XZ7fM.png?scale-down-to=512&width=2160&height=2160",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "alt": "Default interface preview in 2026 Frontpage/Home Hero Site Desktop.",
+      "src": "https://framerusercontent.com/images/5ZfkuP2QaCdixzPwBfcEEiNWd4.jpg?scale-down-to=1024&width=2240&height=140",
+      "width": 530,
+      "height": 33
+    },
+    {
+      "alt": "HAUS interface preview in 2026 Frontpage/Home Hero Site Desktop.",
+      "src": "https://framerusercontent.com/images/GJXf5pPDzDGzXV1VJUl0dhbJ2w.jpg?scale-down-to=1024&width=2240&height=740",
+      "width": 530,
+      "height": 174
+    },
+    {
+      "alt": "Hero Image interface preview in 2026 Frontpage/Home Hero Site Desktop.",
+      "src": "https://framerusercontent.com/images/78pYwUblbtsiv1hOwCZzxzAPrL0.jpg?scale-down-to=1024&width=2240&height=1200",
+      "width": 530,
+      "height": 284
+    },
+    {
+      "alt": "Image interface preview in 2026 Frontpage/Home Hero Site Desktop.",
+      "src": "https://framerusercontent.com/images/ZFCF3yK98ckn0QgDMmKrJXXURVQ.jpg?scale-down-to=1024&width=2240&height=900",
+      "width": 530,
+      "height": 212
+    },
+    {
+      "alt": "Desktop website preview for the Haus design example",
+      "src": "https://framerusercontent.com/images/EX9NZExSFA4eodl7ZJOzgSOmf0.jpg?lossless=1&width=1200&height=1549",
+      "width": 1440,
+      "height": 1858
+    },
+    {
+      "alt": "Website preview in the explorations section",
+      "src": "https://framerusercontent.com/images/4dSrVgS0I0XvJg2hlhEERFeaI4.jpg?lossless=1&width=1200&height=1454",
+      "width": 1440,
+      "height": 1744
+    },
+    {
+      "alt": "Website sidebar preview in the explorations section",
+      "src": "https://framerusercontent.com/images/MY18WE0x641B3s93Ntxb9EyNDg.jpg?lossless=1&width=1200&height=1632",
+      "width": 1440,
+      "height": 1958
+    },
+    {
+      "alt": "CMS table view interface preview",
+      "src": "https://framerusercontent.com/images/LPkXlDTlZn3Gg3nOt0vzCxLJXU.png?width=512&height=512",
+      "width": 512,
+      "height": 512
+    }
+  ]
+}

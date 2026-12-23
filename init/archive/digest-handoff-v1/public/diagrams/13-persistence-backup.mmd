@@ -1,0 +1,17 @@
+flowchart TD
+    subgraph A["머신 A"]
+        SERVER["Infra Server · Job과 예약"] --> STATE["로컬 SQLite · 설정 · 작업 이력"]
+        MGMT["관리 앱"] --> AVOL["A의 전용 영구 디렉터리"]
+    end
+    subgraph B["머신 B"]
+        DB["DB · 상태를 가진 제품"] --> BVOL["B의 전용 영구 디렉터리"]
+        EXPORT["제품별 Export 또는 일관성 있는 Snapshot"]
+        STAGE["백업 산출물 · 검증 상태"]
+        DB --> EXPORT --> STAGE
+    end
+    SERVER -.->|"SSH 등으로 작업 지시"| EXPORT
+    STAGE -->|"업로드"| REPO["백업 Repository · S3 또는 Drive"]
+    REPO -->|"복원 입력"| RESTORE["별도 복원 대상 · 데이터 검증"]
+    SERVER -.->|"명시적인 이관 Job"| MIGRATE["데이터 이관 · 별도 계획"]
+    BVOL --> MIGRATE
+    MIGRATE --> CVOL["목적지 머신의 영구 디렉터리"]

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>07-dynamic-management · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/07-dynamic-management.mmd?raw=1" download="07-dynamic-management.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 07-dynamic-management.mmd</div>
+      
+      <div class="document-prose"><h1>07-dynamic-management</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    ADMIN[&quot;관리자 · WireGuard&quot;] --&gt; TRAEFIK
+    subgraph A[&quot;머신 A · .mgmt&quot;]
+        TRAEFIK[&quot;관리용 Traefik&quot;]
+        MENU[&quot;툴 Console · 동적 관리 목록&quot;]
+        TOOL[&quot;Companion 관리 앱 · 대상별 또는 공유&quot;]
+        MDP[&quot;mgmt-dp&quot;]
+        TRAEFIK --&gt; MENU
+        TRAEFIK --&gt; TOOL
+        TRAEFIK --&gt;|&quot;Embedded UI/API 요청&quot;| MDP
+        TOOL --&gt;|&quot;제품 접속 프로토콜&quot;| MDP
+    end
+    subgraph B[&quot;머신 B · 실제 제품&quot;]
+        DDP[&quot;database-dp&quot;] --&gt; DB[&quot;Redis · PostgreSQL&quot;]
+        DDP --&gt; RUST[&quot;RustFS · 내장 Console/API&quot;]
+        AGGDP[&quot;agg-dp&quot;] --&gt; MONGO[&quot;MongoDB&quot;]
+        AUTHDP[&quot;auth-dp&quot;] --&gt; VAULT[&quot;Vault · 내장 UI/API&quot;]
+    end
+    MDP --&gt; DDP
+    MDP --&gt; AGGDP
+    MDP --&gt; AUTHDP
+    MENU --&gt;|&quot;External-link&quot;| EXTERNAL[&quot;외부 제공자 Console&quot;]
+    REGISTRY[&quot;구성 요소 · 관리 어댑터 정의&quot;] -.-&gt;|&quot;앱 · 연결 · 경로 · 메뉴 계획&quot;| MENU
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

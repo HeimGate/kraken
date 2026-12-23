@@ -1,0 +1,165 @@
+{
+  "SUIT": {
+    "source": "https://github.com/sun-typeface/SUIT",
+    "license": "SIL Open Font License 1.1"
+  },
+  "fonts": [
+    {
+      "family": "Bodoni Moda",
+      "stylesheet": "bodoni-moda.css",
+      "source": "https://fonts.google.com/specimen/Bodoni+Moda",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "file": "bodoni-moda-0.woff2",
+          "bytes": 21348,
+          "source": "https://fonts.gstatic.com/l/font?kit=aFTH7PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjFKuZXdgaPtlxcgKS6xKV-lnjkUSvejcY26vFpZ1PBUPoboqRVABxhlJBCQMZh33lBGZM0-yctwot4FKTrhlfxukFw6qlCUyUg-qtUhQwmLgegqBKxt5fu6UXYVT4bYag117EwoY1Vo_cWPTA5rgun9bnwsR3ZN6gQLN8c6EzSofb-99wQxEVmYuA-yJKoxnU82ccDFBMd90-UmL2FPS1R_rJQ473qIWCf7tbttBi2x6sFXHTxP9pL2WcWsbYiqpv5xXEilINnnP0GfsBc7aooBxyLrhranjNXTXv2UA2-6b7aTbni5GWZXWPqlTMK4FknaBb7SZaknAEtf2D0n500WZktxgsu7jTyQhstLMJYSVhvbK4MpWmhw-vRKb6W66CcMWZUY3Cp6NPfZ3m4&skey=f4820fc03b641f99&v=v28"
+        }
+      ]
+    },
+    {
+      "family": "Manrope",
+      "stylesheet": "manrope.css",
+      "source": "https://fonts.google.com/specimen/Manrope",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "file": "manrope-0.woff2",
+          "bytes": 20292,
+          "source": "https://fonts.gstatic.com/l/font?kit=xn7gYHE41ni1AdIRsgW7TdXcTnqMRm8XdOvg_5vRUOzrJpqf7jiklUdQ3D0tw76ZVmxPXolL0EDYqRKYq3kKH98GEDBG_Z6_E0c9hEVarRt6rnZ-2FWihbiJxwvOQa8RMueB10N_LD80qRUWxe4iYHDEmfq2YwRE-SOBh0aNS5Bce-nPam5S35O1TIFFdJW3m9U6Y0tjDT24TEA-wzlI_NqTCIPP3-fzUnr7fX83k4NBleG0Zu_CXwN6nlKBYL5urL85zufAvejiKzHDxvrjTV2BPy-h38T8hduqdLvCLYvUmQ1Lzde4gj6OkGa98y1oY4x6-L6QbPmJnMA85GLY_EeO0_5jNTFVItCiNbW-fJ2O5rMY3M9zLX_VUoFc31g7qtrpmmlN3p8CCO9HXKk8gknHafJyp5ATiA&skey=c397ded15edc0853&v=v23"
+        }
+      ]
+    },
+    {
+      "family": "Instrument Serif",
+      "stylesheet": "instrument-serif.css",
+      "source": "https://fonts.google.com/specimen/Instrument+Serif",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "file": "instrument-serif-face-0.woff2",
+          "bytes": 13712
+        },
+        {
+          "file": "instrument-serif-face-1.woff2",
+          "bytes": 13380
+        }
+      ]
+    },
+    {
+      "family": "Syne",
+      "stylesheet": "syne.css",
+      "source": "https://fonts.google.com/specimen/Syne",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "file": "syne-0.woff2",
+          "bytes": 29016,
+          "source": "https://fonts.gstatic.com/l/font?kit=8vIH7w4qzmVxq2JB80z-JuJdE9zS2TqBS63tIWxzQon7fXgiz0yprkvmI2C8l8-z0x1ma4mI8gI-x5wkMHTW_Zmb1WfryvMvO7FdMIoRjDAiymgKb-vun5hu0DABT_5yAWDe8XLt4cmy0QK1oojprfMYgt38NCp2Tm6uO2eqJNcwLnlh0-D4mPKcJtjRCm_rwLJ4_ZRFNW7d_WwjlXcPTXG703W-DZBqolBdCk1AU5F4IxN5Ycwsq5IXJdDLgfU10FhpDH27H6R08iJ1Ggu8emfFzut-4uKKn8v36C5CoGO5uUzHD5LW_aPwR8cTd0BwKbt2H7z4QPkDE4N3maCZpJ6RUyVmqj75QZsfFfdgIDTo39NfgVpvohQ2VwKVie5Ai4I4nezk1-GSMTbgrWQBbuTKOEWUjw&skey=8bada89b304b2a56&v=v24"
+        }
+      ]
+    },
+    {
+      "family": "Barlow Condensed",
+      "stylesheet": "barlow-condensed.css",
+      "source": "https://fonts.google.com/specimen/Barlow+Condensed",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "file": "barlow-condensed-0.woff2",
+          "bytes": 11348,
+          "source": "https://fonts.gstatic.com/l/font?kit=HTx3L3I-JCGChYJ8VI-L6OO_au7B2xPZ3Xn2jg0BSptu5Lwd2XMplP794tE4O61qn_7mdRbIxvoYj3HsZwmkJ1trVJKs_MOVThhYLzaIMdc6nTDrSif2gpspYq56mvthKWVe6rEr9wMm0CaxAFDZDtxKOOjGptWvztQw9rbNGLlQeAksvhV8X4XjMHnLDmQMzvbGxZkMJHqYxfyb_hoSe8Dlnff2Og0y_CHsBGm9ZQbhGDmVqhm9xux6EmGCChPTHSeC8Yey5VXJqRAo1b0DsgLMG0sZaRu3U8sHfzEsDiOZEL-Hpoz_80zYzG321AP_qtTR1M7lWQuJ5DTH1kgdlbPzKjQl8iHnYSB5TYsJ9_IIQNGy7xQT84ue7Fhi77Bay4NASDWeSu4lSh6BTwRCAa42kZjkz6iuKPccbHqbZBx_8Q&skey=a14102e17a4027e&v=v13"
+        },
+        {
+          "file": "barlow-condensed-1.woff2",
+          "bytes": 11436,
+          "source": "https://fonts.gstatic.com/l/font?kit=HTxwL3I-JCGChYJ8VI-L6OO_au7B4-Lw_3TcvqEDWB5O57ka3HAkm_P-59Y9OLB1gv3jchPLy_UVjHTrYgrZWCZoUZWp_86aQxtdKDOLLMgnnjXsTyT7jZYqZ6l_mcZeFGZb7bQo-gwr0yO2BVPEEcFJPe_Dpdigw9c18bNz0gQTDE5u-FI5Gc-meDOFRihCnrqTlcJZfSHHnKLEnER1GaaC-JGcX2VYkkmAahnREHaabUDu1WDDuZADVxrBSG6QY1vFjsb0tBSZ-E94i-Jo7GinZiFlFGTJAbZYL0JzfFDkYsP63fCFiDWitB-wp0ey7L2l-M7lWAuJ7TTH10gdirPzKzQl_SHnYCB4ZosJ9vILV9Gy7hQT9Iue7Vhi5rBayoNAUjWeRe4lSx27TgRCAK42lJjkzqiuE_caWHqbYRx__3UiWQ&skey=54c77835287a87aa&v=v13"
+        },
+        {
+          "file": "barlow-condensed-2.woff2",
+          "bytes": 11560,
+          "source": "https://fonts.gstatic.com/l/font?kit=HTxwL3I-JCGChYJ8VI-L6OO_au7B4873_3TcvqEDWB5O57ka3HAkm_P-59Y9OLB1gv3jchPLy_UVjHTrYgrZWCZoUZWp_86aQxtdKDOLLMgnnjXsTyT7jZYqZ6l_mcZeFGZb7bQo-gwr0yO2BVPEEcFJPe_Dpdigw9c18bNz0gQTDE5u-FI5Gc-meDOFRihCnrqTlcJZfSHHnKLEnER1GaaC-JGcX2VYkkmAahnREHaabUDu1WDDuZADVxrBSG6QY1vFjsb0tBSZ-E94i-Jo7GinZiFlFGTJAbZYL0JzfFDkYsP63fCFiDWitB-wp0ey7L2l-M7lWAuJ7TTH10gdirPzKzQl_SHnYCB4ZosJ9vILV9Gy7hQT9Iue7Vhi5rBayoNAUjWeRe4lSx27TgRCAK42lJjkzqiuE_caWHqbYRx__3UiWQ&skey=4be49ee59cd714e&v=v13"
+        },
+        {
+          "file": "barlow-condensed-3.woff2",
+          "bytes": 11520,
+          "source": "https://fonts.gstatic.com/l/font?kit=HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2_3TcvqEDWB5O57ka3HAkm_P-59Y9OLB1gv3jchPLy_UVjHTrYgrZWCZoUZWp_86aQxtdKDOLLMgnnjXsTyT7jZYqZ6l_mcZeFGZb7bQo-gwr0yO2BVPEEcFJPe_Dpdigw9c18bNz0gQTDE5u-FI5Gc-meDOFRihCnrqTlcJZfSHHnKLEnER1GaaC-JGcX2VYkkmAahnREHaabUDu1WDDuZADVxrBSG6QY1vFjsb0tBSZ-E94i-Jo7GinZiFlFGTJAbZYL0JzfFDkYsP63fCFiDWitB-wp0ey7L2l-M7lWAuJ7TTH10gdirPzKzQl_SHnYCB4ZosJ9vILV9Gy7hQT9Iue7Vhi5rBayoNAUjWeRe4lSx27TgRCAK42lJjkzqiuE_caWHqbYRx__3UiWQ&skey=f7328bd78d9d4b7c&v=v13"
+        }
+      ]
+    },
+    {
+      "family": "Hahmlet",
+      "stylesheet": "hahmlet.css",
+      "source": "https://fonts.google.com/specimen/Hahmlet",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "file": "hahmlet-0.woff2",
+          "bytes": 134320,
+          "source": "https://fonts.gstatic.com/l/font?kit=BngIUXpCQ3nKpIo0V_3Qiv_K9GqGwTmgWNzNYuCeQW5NUf2I-uaSR2gKya09--PHa3AsCfhtcLtJa9qIyTnXMtQw551G_u3s6-xSwj0DfAbJ8GwEifsB4RB7rOdcLa1y9IL7Cqy03xNcbK7HgU-5slmFUaROmlHA-Qmrkjf1LsZYH4gdl6OedkXzuee1lAz3fsx81pENWAaAfJtvQepuFEZeKdANe4jJgecWz1teDPWwnyTKDa51H9Y3L-ErTW8nU0WYKRCsnA4dknLFrhpDZFbKXROHO9bBfRH6rB1s_yl1KjnQoC_fpz6Z15MhB2Dted0IgYlvUiqW5srfDT5pM7itWh3rqBZIokIcmtcbE1vnVRdL0bI9aPwKLxGFeaAgyWJlNVYFumU3751JIN5jt6vheXiHrOoDeTU30dxUAKjxxKQeW-ALn-ZDAgWeQVo93jCDIiO2mMD6GvlrKJatw0jbItDXssb8TNe5f5gQHgZgA0gbbHB4PtzNfVOb6MRcvfjnnlHHuVwsg7Sf8qAzOLdBMtliZi_K66ukaRFEAsNGmyzPmBnyw1KaAzxADWx8beWsuekmt88QqxWAprcvRjGyP5td_hIWOCmQDhGZR-LQfdFg-acYpK-7BPXI7e-26ZXieyAqt6xImNCOzmYa1l0Pl-WAFo5DM0m_0fBgdVht8vf_1cEHlaKMi4A_tOQCwNRRTKLzS4UTaWBRS2K9wpaUDNy9MCD6lcHJ8AHzibug4TZbnT1kdUgmp3ilQKACFqijSQjl03-SrEwANMxyKE_1CTnsYR3y5Iwf_6OvXY5ZweqtdohNHU8W5fh2OKboxmpIJ09JEzm3szjl6yL2EkVdt-nzoNGNcaorykMeXFw6KR4CTfpzj9eEUEpBWlvlLtm9vFud9PsJiT8dTKiZj5TpuC1VwZZAE5kmpk1Amg3N-XBuXpxI3UYOJo4KQYrwZ9pIeVGBWYJMQn2LUtWGuQ6HW-MqNDdOSHi0dhb5e-AF7RjZP-jyTaeKVO4OX-n-Z9aZOkEroXo9zKYcAmsqnJL6fx_y5NSHRtrQjkDJudpmRgJkfIBGvGX63rhOLNSCoxjvnrFwJ63yjSu6a1MP8S0bIQswZSOM9fhJ5m8FQEcnm8LT4b5wz95a1TKUmv-FkkUyygvjQrx1l9B2y_eDPm9pHKRYbLooWkr8OxWWlKOZYPxzhkG_PyF-eT9evKDPfmGG_eAtDny5M4gIngD10fzwNadoVSkLz9FfG3OcvqUVmjtvj1RmfIXRnLYRxU9dYPiLG0W9vdUUqTTQRYU87Uvb10A1Zr9TSiRBC-_-Iw&skey=371590bea9d45b61&v=v21"
+        }
+      ]
+    },
+    {
+      "family": "Gothic A1",
+      "stylesheet": "gothic-a1.css",
+      "source": "https://fonts.google.com/specimen/Gothic+A1",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "file": "gothic-a1-0.woff2",
+          "bytes": 23616,
+          "source": "https://fonts.gstatic.com/l/font?kit=CSR94z5ZnPydRjlCCwl6ac0oQNNMduMFMkiLDxUKfTaOto3jm56BTrWw3FTdgFn2z6zSFrRT6f-saTdnLvxpJqkAaEZxmFg_f459dpkHedb3IrTfDCBIEwqg38h-cKMKubO8_x3xrh_mvcIIiVjNFtodLy0tZKrMlqCJjgh-SZhJM0_IHpKsYg2ekqT34Hd-kUERFgkPtdU8lXPeG-LMEyjSi1HTxZeXbs8TUHzqcLzqeBJRht4KMzInx2MbrvCvQ-MO29o9K1j-zD5m5OydL7LAD0hwqGE-RYXlAoO68KmZSPu5Ma2IHmqDEHCqmeBv93JYlKvb3EcNinu6UVDA-uitUFzAyQDerxbBTKCUsHRP-w6e9PXsjj48F16iaePQdjfavq8o1db9RE9IZRQWJKgqdlriM7fOo7ACT-syKDxC5ydSp2wjsUVUwLz5SmRVOW6wAhzEKgNF9uyWIRx5LF2twqEAqJe1aqp7AyoLxj7UWvZVT7czRkZdZTDf3YotwgEx66hye_KErdfVEoK2ImhGKAYleUZrCHI6GbB8g527jn_m3DqLEHwhiN7Iw5i9ccixIOz2MV6VPnLwkA6xfjSQrbmmtaNSHUNtlG0EDdv81zzxxW2jDG1uGw0y6Ehje2FmT38bVqRhP0HbHd6WE9MJNb3DMJ3L6VcdV2d02IqmLUmbhMYPwezQBNgxOasuURDTqhle05mqNiAejdolxLwZrZc3EntAbcSHHARufqY-R4BR7_SBAEQLDCs6uYRTtUttIGmnAH8b4XLydtFCMrjT8kkYSRhSV3gArhPT9U6xLcFHg1ZpghAld1HAWIvdrgVqxgRI1mWZtxD98LtMaJWbI2o76QL54eeepwaO1j5EMJWw9GnJfRGrJXFmTByVjPj4HmqqmB-vlySC9xVRC02D9ri5fqnZni1reXTyE66StW1PMrW9T_I9Aov2XPBhMH0BKD0oplMO31yDPqq_pSoCJP2Ij2kL22HnjV85BcEj1NHO-pWBxYSSX6-y1mEWlshZBFN_zXlwn8sC3rh69_Juc04-pGUFuUbhLn2zaPQbg-X1uL8EMuQDcZvMgf2gCT8mZK7FnzvWJCs25-Wgs8zDjl7tnV7Mk_E0NlnZ-2eg-vfj9gYQ6bRPlqEykBep0kf7tIOybtSDlleGvCBamNqqDRF3EDv3VJd4tZj4y_bspyVDcYpRwlhMWZpF-CjIX8u2mlC2hSBi5ACK9o851zDUsnE5bsAj4VMmXsZZNTut3zfYyRL_CfO09qehPO-TL4GsweosD9Hx0fAbWO_z--blTxdWm0DTUbG5QWAbIz3b&skey=1af563512a1075cb&v=v18"
+        },
+        {
+          "file": "gothic-a1-1.woff2",
+          "bytes": 23864,
+          "source": "https://fonts.gstatic.com/l/font?kit=CSR44z5ZnPydRjlCCwlCmOQKTfl8tOQX2W2IChIPfjuBu47mnJuCU6qt31HahVr7wKHRE7NW6oLTFDRiKflqK6YNa0N2nVsiYJN-c54Cetv4L7faCyVLLjWd3M15daAHtr6_-hr0rQL5oMENjl3OG9UQLCgqYRQGK_X94FwLBttnM0_JHpSiYg2QmpLu4Hd_kUEUFgkDtdUhlXPSG-LJEyn-i1HXxZSjbs8QUHzlcLzOeBJQht4TMzIux2MfrvGWQ-Mq29o8K1jszD5g5OyUL7X8D0lgqGECRYfxAoO-8KalSPuxMa2wHmuzEHCrmeBi93FolKr_3EIti0SfUVPF-uiVUFzIyQDCrxD9TKCMsHRM-w6V9Pvgjj4wF16faeL9djfKvq8U1dbxRE9LZRQJJKgndl3bM7bao7AmT-kGKDxf5zhXp2wXsUVVwL3ASmRROW68Ahz9KgF49uyqIRx9LF2kwqY5qJ6daqp6Ayk2xj7YWvZIT7c6RkdpZQ_73YoAwgAU66hue_KFrdfsEoK_ImpnKAYBeUBbCHIWGbBwg52_jnze3DqjEHw9iN_ww5i5cceFIOzyMV-9PnLQkA2AfjS9rbmntaVPHUNhlG4EDdv41yPZxW2vDG1qGw0H6Eh6e2FnT30uVqRtP0HHHd6XE9IRNb36MJ3K6VcQV2dw2I2fLUuehMYLwezNBNYkOaomURDOqhlc05mRNiYyiucFxLwBrZYCEntJbcSGHAR6fqE_R4Bt7_SQAEQCDCoauYdHtUtsIGeyAH4v4XH6dtFTMrn68kkZSRhvV3gMrhPJ9Va3LcZeg1dEghApd1HEWIvgrgVnxgdA1mWYtxHN8LtPaJWaI2o06QLh4eeipwaS1j5AMJqF9GnAfRGHJXFuTB25jPj8HmqymBynlyS_9xVIC02H9rmBfqnFni1veXPiE662tW1LMrWlT_MBAovyXPBpMH0VKD0EplMC31yHPqq-pSk7JP2Jj2kJ22HojV8hBcEi1NHH-pW8xbq3X6-z1mETlshIBFN2zXlxn8ov3rtB9_NZc0kGpGUMuUb9Ln6iaPQfg-XiuL8vMvMFcZr2gf68CT8VZK7anzryJCsC5-KMs83Xjl3lnV7Ek_AANlbQ-2aZ-vfP9gQA6bRDlqYakSqZ0kXbtIO-btSCllCrvCJKmNaWDRFTEDvzVJFEtZj0y_bwpyV7cYhhwlhoWYVl-C3QX8u-mlCGhSFa5ACW9o891zDosnExbsAi4VMiXsZANTiR3zfZyRPSCfyU9qewPO6OL4GtweoxD9Hw0fAWWO_3--bQTxRzm0DSUbCwQWY2Iz76X2ni&skey=281dc522e2205412&v=v18"
+        },
+        {
+          "file": "gothic-a1-2.woff2",
+          "bytes": 23812,
+          "source": "https://fonts.gstatic.com/l/font?kit=CSR44z5ZnPydRjlCCwlCtOMKTfl8tOQX2W2IChIPfjuBu47mnJuCU6qt31HahVr7wKHRE7NW6oLTFDRiKflqK6YNa0N2nVsiYJN-c54Cetv4L7faCyVLLjWd3M15daAHtr6_-hr0rQL5oMENjl3OG9UQLCgqYRQGK_X94FwLBttnM0_JHpSiYg2QmpLu4Hd_kUEUFgkDtdUhlXPSG-LJEyn-i1HXxZSjbs8QUHzlcLzOeBJQht4TMzIux2MfrvGWQ-Mq29o8K1jszD5g5OyUL7X8D0lgqGECRYfxAoO-8KalSPuxMa2wHmuzEHCrmeBi93FolKr_3EIti0SfUVPF-uiVUFzIyQDCrxD9TKCMsHRM-w6V9Pvgjj4wF16faeL9djfKvq8U1dbxRE9LZRQJJKgndl3bM7bao7AmT-kGKDxf5zhXp2wXsUVVwL3ASmRROW68Ahz9KgF49uyqIRx9LF2kwqY5qJ6daqp6Ayk2xj7YWvZIT7c6RkdpZQ_73YoAwgAU66hue_KFrdfsEoK_ImpnKAYBeUBbCHIWGbBwg52_jnze3DqjEHw9iN_ww5i5cceFIOzyMV-9PnLQkA2AfjS9rbmntaVPHUNhlG4EDdv41yPZxW2vDG1qGw0H6Eh6e2FnT30uVqRtP0HHHd6XE9IRNb36MJ3K6VcQV2dw2I2fLUuehMYLwezNBNYkOaomURDOqhlc05mRNiYyiucFxLwBrZYCEntJbcSGHAR6fqE_R4Bt7_SQAEQCDCoauYdHtUtsIGeyAH4v4XH6dtFTMrn68kkZSRhvV3gMrhPJ9Va3LcZeg1dEghApd1HEWIvgrgVnxgdA1mWYtxHN8LtPaJWaI2o06QLh4eeipwaS1j5AMJqF9GnAfRGHJXFuTB25jPj8HmqymBynlyS_9xVIC02H9rmBfqnFni1veXPiE662tW1LMrWlT_MBAovyXPBpMH0VKD0EplMC31yHPqq-pSk7JP2Jj2kJ22HojV8hBcEi1NHH-pW8xbq3X6-z1mETlshIBFN2zXlxn8ov3rtB9_NZc0kGpGUMuUb9Ln6iaPQfg-XiuL8vMvMFcZr2gf68CT8VZK7anzryJCsC5-KMs83Xjl3lnV7Ek_AANlbQ-2aZ-vfP9gQA6bRDlqYakSqZ0kXbtIO-btSCllCrvCJKmNaWDRFTEDvzVJFEtZj0y_bwpyV7cYhhwlhoWYVl-C3QX8u-mlCGhSFa5ACW9o891zDosnExbsAi4VMiXsZANTiR3zfZyRPSCfyU9qewPO6OL4GtweoxD9Hw0fAWWO_3--bQTxRzm0DSUbCwQWY2Iz76X2ni&skey=7778aa6aaecbbf52&v=v18"
+        },
+        {
+          "file": "gothic-a1-3.woff2",
+          "bytes": 24748,
+          "source": "https://fonts.gstatic.com/l/font?kit=CSR44z5ZnPydRjlCCwlC0OIKTfl8tOQX2W2IChIPfjuBu47mnJuCU6qt31HahVr7wKHRE7NW6oLTFDRiKflqK6YNa0N2nVsiYJN-c54Cetv4L7faCyVLLjWd3M15daAHtr6_-hr0rQL5oMENjl3OG9UQLCgqYRQGK_X94FwLBttnM0_JHpSiYg2QmpLu4Hd_kUEUFgkDtdUhlXPSG-LJEyn-i1HXxZSjbs8QUHzlcLzOeBJQht4TMzIux2MfrvGWQ-Mq29o8K1jszD5g5OyUL7X8D0lgqGECRYfxAoO-8KalSPuxMa2wHmuzEHCrmeBi93FolKr_3EIti0SfUVPF-uiVUFzIyQDCrxD9TKCMsHRM-w6V9Pvgjj4wF16faeL9djfKvq8U1dbxRE9LZRQJJKgndl3bM7bao7AmT-kGKDxf5zhXp2wXsUVVwL3ASmRROW68Ahz9KgF49uyqIRx9LF2kwqY5qJ6daqp6Ayk2xj7YWvZIT7c6RkdpZQ_73YoAwgAU66hue_KFrdfsEoK_ImpnKAYBeUBbCHIWGbBwg52_jnze3DqjEHw9iN_ww5i5cceFIOzyMV-9PnLQkA2AfjS9rbmntaVPHUNhlG4EDdv41yPZxW2vDG1qGw0H6Eh6e2FnT30uVqRtP0HHHd6XE9IRNb36MJ3K6VcQV2dw2I2fLUuehMYLwezNBNYkOaomURDOqhlc05mRNiYyiucFxLwBrZYCEntJbcSGHAR6fqE_R4Bt7_SQAEQCDCoauYdHtUtsIGeyAH4v4XH6dtFTMrn68kkZSRhvV3gMrhPJ9Va3LcZeg1dEghApd1HEWIvgrgVnxgdA1mWYtxHN8LtPaJWaI2o06QLh4eeipwaS1j5AMJqF9GnAfRGHJXFuTB25jPj8HmqymBynlyS_9xVIC02H9rmBfqnFni1veXPiE662tW1LMrWlT_MBAovyXPBpMH0VKD0EplMC31yHPqq-pSk7JP2Jj2kJ22HojV8hBcEi1NHH-pW8xbq3X6-z1mETlshIBFN2zXlxn8ov3rtB9_NZc0kGpGUMuUb9Ln6iaPQfg-XiuL8vMvMFcZr2gf68CT8VZK7anzryJCsC5-KMs83Xjl3lnV7Ek_AANlbQ-2aZ-vfP9gQA6bRDlqYakSqZ0kXbtIO-btSCllCrvCJKmNaWDRFTEDvzVJFEtZj0y_bwpyV7cYhhwlhoWYVl-C3QX8u-mlCGhSFa5ACW9o891zDosnExbsAi4VMiXsZANTiR3zfZyRPSCfyU9qewPO6OL4GtweoxD9Hw0fAWWO_3--bQTxRzm0DSUbCwQWY2Iz76X2ni&skey=5147d2c0bc1a53be&v=v18"
+        },
+        {
+          "file": "gothic-a1-4.woff2",
+          "bytes": 25020,
+          "source": "https://fonts.gstatic.com/l/font?kit=CSR44z5ZnPydRjlCCwlCzOEKTfl8tOQX2W2IChIPfjuBu47mnJuCU6qt31HahVr7wKHRE7NW6oLTFDRiKflqK6YNa0N2nVsiYJN-c54Cetv4L7faCyVLLjWd3M15daAHtr6_-hr0rQL5oMENjl3OG9UQLCgqYRQGK_X94FwLBttnM0_JHpSiYg2QmpLu4Hd_kUEUFgkDtdUhlXPSG-LJEyn-i1HXxZSjbs8QUHzlcLzOeBJQht4TMzIux2MfrvGWQ-Mq29o8K1jszD5g5OyUL7X8D0lgqGECRYfxAoO-8KalSPuxMa2wHmuzEHCrmeBi93FolKr_3EIti0SfUVPF-uiVUFzIyQDCrxD9TKCMsHRM-w6V9Pvgjj4wF16faeL9djfKvq8U1dbxRE9LZRQJJKgndl3bM7bao7AmT-kGKDxf5zhXp2wXsUVVwL3ASmRROW68Ahz9KgF49uyqIRx9LF2kwqY5qJ6daqp6Ayk2xj7YWvZIT7c6RkdpZQ_73YoAwgAU66hue_KFrdfsEoK_ImpnKAYBeUBbCHIWGbBwg52_jnze3DqjEHw9iN_ww5i5cceFIOzyMV-9PnLQkA2AfjS9rbmntaVPHUNhlG4EDdv41yPZxW2vDG1qGw0H6Eh6e2FnT30uVqRtP0HHHd6XE9IRNb36MJ3K6VcQV2dw2I2fLUuehMYLwezNBNYkOaomURDOqhlc05mRNiYyiucFxLwBrZYCEntJbcSGHAR6fqE_R4Bt7_SQAEQCDCoauYdHtUtsIGeyAH4v4XH6dtFTMrn68kkZSRhvV3gMrhPJ9Va3LcZeg1dEghApd1HEWIvgrgVnxgdA1mWYtxHN8LtPaJWaI2o06QLh4eeipwaS1j5AMJqF9GnAfRGHJXFuTB25jPj8HmqymBynlyS_9xVIC02H9rmBfqnFni1veXPiE662tW1LMrWlT_MBAovyXPBpMH0VKD0EplMC31yHPqq-pSk7JP2Jj2kJ22HojV8hBcEi1NHH-pW8xbq3X6-z1mETlshIBFN2zXlxn8ov3rtB9_NZc0kGpGUMuUb9Ln6iaPQfg-XiuL8vMvMFcZr2gf68CT8VZK7anzryJCsC5-KMs83Xjl3lnV7Ek_AANlbQ-2aZ-vfP9gQA6bRDlqYakSqZ0kXbtIO-btSCllCrvCJKmNaWDRFTEDvzVJFEtZj0y_bwpyV7cYhhwlhoWYVl-C3QX8u-mlCGhSFa5ACW9o891zDosnExbsAi4VMiXsZANTiR3zfZyRPSCfyU9qewPO6OL4GtweoxD9Hw0fAWWO_3--bQTxRzm0DSUbCwQWY2Iz76X2ni&skey=57a46494d1449b7d&v=v18"
+        }
+      ]
+    },
+    {
+      "family": "IBM Plex Sans KR",
+      "stylesheet": "ibm-plex-sans-kr.css",
+      "source": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        {
+          "file": "ibm-plex-sans-kr-0.woff2",
+          "bytes": 27308,
+          "source": "https://fonts.gstatic.com/l/font?kit=vEFK2-VJISZe3O_rc3ZVYh4aTwNO8te1Xb7GngHTXZ6WKX7Yb1-Q5DMIpvIHoSxMOdczkwLrZkkIyPAYf4evjn6JCbHuOYJNuYNmlvB-vXpOlpP3wxQeQzsaLQ_Gj4b_EmvbAUBAiG8wq3CPwMHAH5wQdCBJg47m_eglK3c8IAauc6vyJgxU3-PXDRi3yQsMeTRITNlst_a1Musq6s8UOvqnbPqnSnWN6Bid4E57Sr4UqReNiMCtelfju1REX-hFw4WS-1VijH6-SLBM5H3ch444UiajOp9wnStpc5N4s7aNw54fTlBLCf76CwcO26dAEnyJhl3tbRIs7f94KQ86-AVd5snMOFR9Ktfbd32klrUmYym9WI4V8Sh4fk_7CE7uSIuaDrzjrhyWll7fGE5LJJniMiPCJ95UQmRaw0bwPR-QHC6ktV-kqT36xhoCAh7BOeNf_C_La-ihqp6EDiuUJKpc1qSRZSHO9D3IMmkLgw-0G7vm5Uuhq3UrCN8JiK-SVcLIjWbhsPkYcQ15q94NKywINwg1IRYP7v7N0zmRIjNLE5fXPp6rDF3G1aCvANx3V206s07ifIuFd_P2WzK-vI-S2h1RkqVl6O3QjjRLBjUiBq3m2v2PBY2jjoL6vFx_QIW9clByAhnyh-Jj6cQAHw27CKrKJl8ztrTExr9fGH3P-RE19UisrOV9CfEDULnn72nGTrQHeASIs8ylkCEAD7YISVNmTTOkmyfesReAVjRBMUkgvq-w2ljdY2ngjpEGUcwtAm2dJjHEGt1vDoQwoRrF-U0DKyO_sm2Um4x0c0UhfmnEXJtDan91tJXbIEzaQNEKVmeLMKnWoch46XRm82cXdohDFqfaV3dKjUFVF6tsTOveE0KxT7Hf48K3zOxSYKffu-4aSlG86t1bh67WMTlKaeZnXOOBMkos6DGWsRcUnh78wZhl5FgtaH54pmDN8o1FHLb6DST4ntwYwpbjHJ4U-GfaK7_nZJr3fpSP7AAmMB9m1xmW_6GXeMubbrCurzIGCjprXJ_GwzJ8Q9gsReT34b7y3wy3LYdr01V5MLdE5TmgOTA7RIayTXFZfsk044Xwhzkp7Ai3o3T-9DtIGog1FN8szrYaFasDOTmeiylmvdbaPK2oH3DIO5MaSx55Hf-PC32I37-imAZWWBFbmGwOYoE6rtqWWskpQbZxkZadxAHbMA4lZe6ewAbdKI7KiHco-j9YHUlK8nWtmEj7rAgGVbT3sW6myt7n_YM_IIeyFD2rHaeyFCpJdyGcgTJuhEJIrQ7ExdI5jh6ANUZDKOYlgmeu_88FT-1LU-Ou3-ZKAGlvMcbhag&skey=6477a457c8369872&v=v11"
+        },
+        {
+          "file": "ibm-plex-sans-kr-1.woff2",
+          "bytes": 28760,
+          "source": "https://fonts.gstatic.com/l/font?kit=vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7PsrsPUT3WzKnvfalyd6z4Lo_UCojFTJNQ2lAfoa0YFy_UfeoTS8QOKDLbrOo9CtIBjkfV9oGVTlZbwxhcTTDYZKAjDjLvAL2jeBkVDhWA9qHWIxcLdAIETcSdMgIPp8OsgLHKC6rv7B8WmU0MX8ePXDBixxwsMdzx-Vdlstva1N-sq5s8UJ_qnYPqnT3WMxBid5E54fr4UqheNh8CtXlfjulRERuhFyoWS_1VjtX6-bLBM5X3clY44VCajM593oStoY5N4j7aP154fSlBENf76AwcO46dBInyJh13tYBIv3f95DQ8_2ARiw8nPPVR9Etfbf32kirUgXym9QI4V8ih4dU_1BE7uRIuaM7zigxyWhl7fJE5LKJniMSPCON5UT2Rd-kbxKR-QOC6mgV-ktD3lwxoCNh7BOONexS_Lb-ihpp6ENyuWGapc6qSRYSHO_T3PC2kCqw-0Grvl2Euhp3UrFd8Jga-TYcL3qWbhnfkZVA15t94NKiwIDgg1KBYNz_7N9zmXEjNLP5fXMp6rCF3F7aCvKNx3S207i07ieIuKQ_P2XzK_lI-S-h1So6Vlxe3QjzRNGzUiCq3l2v2PAY28poL6sFx_RIW9R1ByGxnyhuJh3MQAEw27FKrKJ18yrrTE_79fGX3P9BE18UirleV_DPEDVLnn8mnIW7QGcASIrsylkiEANLYOZVRbbTOkgyffhBeAXzRBMEkgqq-321jdX2ngn5EGWMwsIm2eMjHEG91hG4QxlRrG8U0DOiO-m22Umox0TkUhcmnERptbbH9yrZXaDUzaTNEKUmeLDanWrMh74XRm8mcWRohDFafaVndKgkFVD6tscOveD0KxS7HQ1sK3xexSTKffs-4bZlG87t1bn67VOTlKVOZnReOBNkot0DGWrRcUmh770ZhlwFgtbH54vmDMzo1FGLb6BST4itwY7pbjEJ4U_GfaKr_kXZr3f5SP7gAmPx9mzxmW_qGXccubU7CQijIGCzprWZ_G0jJ8StgsROT2zL7x5Ay2Gods61V5ObdE-TmjKDA7QIayWnFZVckj5YXxvTkq8Ai3kHT-6ztJPog1IN8r4rYbAasAMTmegylnidbVNa2pJnDIF5MYWx55Ef-II3y177-guAZWVBFbmWwJT4E4vtqaZskpZbZxlZab-AHbPA4lee6e-AbfGI7KrHc32j9dBUlK-nWtqEj6lAgGSbT3tW6m9t7n9YM_IYeyED2rBKexKCpJdiGdrDJhpEJIvA7F2NI5jx6AKEZDKeYlj2eu-88Feu1IduOu3uZLCWlpHMbiS06r8w&skey=512ba385e1aa1591&v=v11"
+        },
+        {
+          "file": "ibm-plex-sans-kr-2.woff2",
+          "bytes": 28820,
+          "source": "https://fonts.gstatic.com/l/font?kit=vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7PsrsPUT3WzKnvfalyd6z4Lo_UCojFTJNQ2lAfoa0YFy_UfeoTS8QOKDLbrOo9CtIBjkfV9oGVTlZbwxhcTTDYZKAjDjLvAL2jeBkVDhWA9qHWIxcLdAIETcSdMgIPp8OsgLHKC6rv7B8WmU0MX8ePXDBixxwsMdzx-Vdlstva1N-sq5s8UJ_qnYPqnT3WMxBid5E54fr4UqheNh8CtXlfjulRERuhFyoWS_1VjtX6-bLBM5X3clY44VCajM593oStoY5N4j7aP154fSlBENf76AwcO46dBInyJh13tYBIv3f95DQ8_2ARiw8nPPVR9Etfbf32kirUgXym9QI4V8ih4dU_1BE7uRIuaM7zigxyWhl7fJE5LKJniMSPCON5UT2Rd-kbxKR-QOC6mgV-ktD3lwxoCNh7BOONexS_Lb-ihpp6ENyuWGapc6qSRYSHO_T3PC2kCqw-0Grvl2Euhp3UrFd8Jga-TYcL3qWbhnfkZVA15t94NKiwIDgg1KBYNz_7N9zmXEjNLP5fXMp6rCF3F7aCvKNx3S207i07ieIuKQ_P2XzK_lI-S-h1So6Vlxe3QjzRNGzUiCq3l2v2PAY28poL6sFx_RIW9R1ByGxnyhuJh3MQAEw27FKrKJ18yrrTE_79fGX3P9BE18UirleV_DPEDVLnn8mnIW7QGcASIrsylkiEANLYOZVRbbTOkgyffhBeAXzRBMEkgqq-321jdX2ngn5EGWMwsIm2eMjHEG91hG4QxlRrG8U0DOiO-m22Umox0TkUhcmnERptbbH9yrZXaDUzaTNEKUmeLDanWrMh74XRm8mcWRohDFafaVndKgkFVD6tscOveD0KxS7HQ1sK3xexSTKffs-4bZlG87t1bn67VOTlKVOZnReOBNkot0DGWrRcUmh770ZhlwFgtbH54vmDMzo1FGLb6BST4itwY7pbjEJ4U_GfaKr_kXZr3f5SP7gAmPx9mzxmW_qGXccubU7CQijIGCzprWZ_G0jJ8StgsROT2zL7x5Ay2Gods61V5ObdE-TmjKDA7QIayWnFZVckj5YXxvTkq8Ai3kHT-6ztJPog1IN8r4rYbAasAMTmegylnidbVNa2pJnDIF5MYWx55Ef-II3y177-guAZWVBFbmWwJT4E4vtqaZskpZbZxlZab-AHbPA4lee6e-AbfGI7KrHc32j9dBUlK-nWtqEj6lAgGSbT3tW6m9t7n9YM_IYeyED2rBKexKCpJdiGdrDJhpEJIvA7F2NI5jx6AKEZDKeYlj2eu-88Feu1IduOu3uZLCWlpHMbiS06r8w&skey=1cb394fc4e73cd27&v=v11"
+        },
+        {
+          "file": "ibm-plex-sans-kr-3.woff2",
+          "bytes": 26820,
+          "source": "https://fonts.gstatic.com/l/font?kit=vEFN2-VJISZe3O_rc3ZVYh4aTwNOym6af7PsrsPUT3WzKnvfalyd6z4Lo_UCojFTJNQ2lAfoa0YFy_UfeoTS8QOKDLbrOo9CtIBjkfV9oGVTlZbwxhcTTDYZKAjDjLvAL2jeBkVDhWA9qHWIxcLdAIETcSdMgIPp8OsgLHKC6rv7B8WmU0MX8ePXDBixxwsMdzx-Vdlstva1N-sq5s8UJ_qnYPqnT3WMxBid5E54fr4UqheNh8CtXlfjulRERuhFyoWS_1VjtX6-bLBM5X3clY44VCajM593oStoY5N4j7aP154fSlBENf76AwcO46dBInyJh13tYBIv3f95DQ8_2ARiw8nPPVR9Etfbf32kirUgXym9QI4V8ih4dU_1BE7uRIuaM7zigxyWhl7fJE5LKJniMSPCON5UT2Rd-kbxKR-QOC6mgV-ktD3lwxoCNh7BOONexS_Lb-ihpp6ENyuWGapc6qSRYSHO_T3PC2kCqw-0Grvl2Euhp3UrFd8Jga-TYcL3qWbhnfkZVA15t94NKiwIDgg1KBYNz_7N9zmXEjNLP5fXMp6rCF3F7aCvKNx3S207i07ieIuKQ_P2XzK_lI-S-h1So6Vlxe3QjzRNGzUiCq3l2v2PAY28poL6sFx_RIW9R1ByGxnyhuJh3MQAEw27FKrKJ18yrrTE_79fGX3P9BE18UirleV_DPEDVLnn8mnIW7QGcASIrsylkiEANLYOZVRbbTOkgyffhBeAXzRBMEkgqq-321jdX2ngn5EGWMwsIm2eMjHEG91hG4QxlRrG8U0DOiO-m22Umox0TkUhcmnERptbbH9yrZXaDUzaTNEKUmeLDanWrMh74XRm8mcWRohDFafaVndKgkFVD6tscOveD0KxS7HQ1sK3xexSTKffs-4bZlG87t1bn67VOTlKVOZnReOBNkot0DGWrRcUmh770ZhlwFgtbH54vmDMzo1FGLb6BST4itwY7pbjEJ4U_GfaKr_kXZr3f5SP7gAmPx9mzxmW_qGXccubU7CQijIGCzprWZ_G0jJ8StgsROT2zL7x5Ay2Gods61V5ObdE-TmjKDA7QIayWnFZVckj5YXxvTkq8Ai3kHT-6ztJPog1IN8r4rYbAasAMTmegylnidbVNa2pJnDIF5MYWx55Ef-II3y177-guAZWVBFbmWwJT4E4vtqaZskpZbZxlZab-AHbPA4lee6e-AbfGI7KrHc32j9dBUlK-nWtqEj6lAgGSbT3tW6m9t7n9YM_IYeyED2rBKexKCpJdiGdrDJhpEJIvA7F2NI5jx6AKEZDKeYlj2eu-88Feu1IduOu3uZLCWlpHMbiS06r8w&skey=772ef91162a2433b&v=v11"
+        }
+      ]
+    }
+  ]
+}

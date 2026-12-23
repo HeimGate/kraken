@@ -1,0 +1,51 @@
+{
+  "title": "Rauno Freiberg",
+  "url": "https://rauno.me/",
+  "capturedAt": "2026-10-30T07:27:25.739Z",
+  "fonts": [
+    [
+      "X, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+      117
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(0, 0, 0)",
+      89
+    ],
+    [
+      "rgb(23, 23, 23)",
+      23
+    ],
+    [
+      "rgb(111, 111, 111)",
+      5
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgb(143, 143, 143)",
+      20
+    ],
+    [
+      "rgb(255, 255, 255)",
+      7
+    ],
+    [
+      "rgb(255, 255, 2)",
+      3
+    ],
+    [
+      "color(display-p3 0.99 0.4 0.02)",
+      1
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Rauno Freiberg\nis an Estonian\ninteraction\ndesigner\nworking with Vercel\nand Devouring Details",
+      "font": "X, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+      "size": "32px"
+    }
+  ],
+  "images": []
+}

@@ -1,0 +1,37 @@
+{
+  "candidate": "celestial-hall",
+  "viewports": [
+    {
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "width": 1024,
+      "scroll": 1024
+    },
+    {
+      "width": 768,
+      "scroll": 768
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 320,
+      "scroll": 320
+    }
+  ],
+  "interactions": [
+    "realm selection",
+    "animation pause / resume",
+    "dim stars",
+    "project create / complete / filter",
+    "CSS copy / download including stellar tokens",
+    "reduced motion preference",
+    "six gallery candidates and token dialogs",
+    "mobile gallery"
+  ],
+  "download": "asgard-celestial-hall-tokens.css",
+  "errors": []
+}

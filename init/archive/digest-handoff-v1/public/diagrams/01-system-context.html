@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>01-system-context · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/01-system-context.mmd?raw=1" download="01-system-context.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 01-system-context.mmd</div>
+      
+      <div class="document-prose"><h1>01-system-context</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    CLI[&quot;CLI&quot;] --&gt; API[&quot;Infra Server · 공통 API&quot;]
+    WEB[&quot;Web Console&quot;] --&gt; API
+    TUI[&quot;TUI&quot;] --&gt; API
+    API --&gt; CORE[&quot;검증 · 변경 계획 · 영구 Job&quot;]
+    CORE --&gt; STATE[&quot;로컬 SQLite · 설정 · 작업 이력&quot;]
+    CORE --&gt; ADAPTER[&quot;제품 · 배포 · 관리 어댑터&quot;]
+    ADAPTER --&gt; SWARM[&quot;Swarm Manager API&quot;]
+    ADAPTER --&gt; KUMA[&quot;Kuma CP API&quot;]
+    ADAPTER --&gt; HOST[&quot;호스트 작업 · SSH&quot;]
+    ADAPTER --&gt; EXTERNAL[&quot;외부 제공자 API&quot;]
+    SWARM --&gt; RUNNING[&quot;배포된 서비스&quot;]
+    USER[&quot;서비스 사용자&quot;] --&gt; RUNNING
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

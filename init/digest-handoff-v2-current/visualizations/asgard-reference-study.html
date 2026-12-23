@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Asgard — 10가지 디자인 비교</title>
+<link rel="stylesheet" href="assets/studio/studio.css"><script src="assets/studio/designs.js" defer></script><script src="assets/studio/studio.js" defer></script>
+</head>
+<body>
+<header class="studio-header"><a class="studio-brand" href="asgard-reference-study.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m4 16 5-10 6 12 5-9M4 16l11 2M9 6l11 3"/><circle cx="4" cy="16" r="1.3"/><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="18" r="1.3"/><circle cx="20" cy="9" r="1.3"/></svg>asgard <span>디자인 스튜디오</span></a><a href="asgard-reference-archive.html" class="archive-link">조사한 사이트 15개 <span aria-hidden="true">↗</span></a></header>
+<main>
+<a href="asgard-halo-orbit.html" style="display:block;padding:16px 19px;margin-bottom:26px;border:1px solid #CAD6E8;border-radius:9px;background:#EAF0FA;color:#344E80;font-size:14px">선택한 07 달무리 + 02 궤도 · 라이트·다크 통합 시안 보기 ↗</a>
+<section class="design-intro"><div><h1>같은 인프라, 열 가지 다른 화면.</h1><p>배색과 화면 구성을 함께 바꿨습니다. 시안을 선택해 실제 크기로 살펴보세요.</p></div><div class="mode-filters" role="group" aria-label="시안 밝기 필터"><button data-mode="all" aria-pressed="true">전체 10</button><button data-mode="light" aria-pressed="false">밝은 화면 6</button><button data-mode="dark" aria-pressed="false">어두운 화면 4</button></div></section>
+<div id="design-grid" class="design-grid" aria-label="디자인 후보 10개"></div>
+<section class="preview-section" aria-label="선택한 디자인 미리보기">
+<div class="preview-heading"><div class="selection-heading"><span id="selected-number" class="selected-number"></span><div><h2 id="selected-name"></h2><p id="selected-subtitle"></p></div></div><div class="preview-actions"><div class="device-toggle" role="group" aria-label="미리보기 화면 크기"><button data-device="desktop" aria-pressed="true">데스크톱</button><button data-device="mobile" aria-pressed="false">모바일</button></div><button id="compare-toggle" class="studio-button" aria-pressed="false">두 안 비교</button><a id="open-candidate" class="studio-button" href="#" target="_blank" rel="noopener">새 창으로 보기 ↗</a></div></div>
+<div id="comparison-controls" class="comparison-controls" hidden><label>A <select id="compare-a" aria-label="첫 번째 비교 시안"></select></label><label>B <select id="compare-b" aria-label="두 번째 비교 시안"></select></label></div>
+<div id="preview-grid" class="preview-grid"><div class="preview-frame-shell" id="shell-a"><div class="device-viewport"><iframe id="preview-a" title="선택한 Asgard 디자인 미리보기"></iframe></div></div><div class="preview-frame-shell" id="shell-b" hidden><div class="device-viewport"><iframe id="preview-b" title="두 번째 Asgard 디자인 미리보기"></iframe></div></div></div>
+<div class="preview-caption"><span>목록 검색, 서비스 상세, 서버·작업 탐색, 예시 서비스 추가를 직접 눌러볼 수 있습니다.</span><span>미리보기용 데이터</span></div>
+</section>
+<section class="design-notes" aria-label="선택한 디자인 설명과 토큰"><div class="design-note"><h2 id="note-title"></h2><p id="note-description"></p><div id="reference-links" class="reference-links"></div><div class="token-actions"><a id="download-css" class="download-button" download>CSS 토큰 다운로드 <span aria-hidden="true">↓</span></a><a href="tokens/studio/asgard-designs.json" download class="json-link">10개 전체 JSON</a></div></div><div class="token-panel"><div id="color-tokens" class="color-tokens"></div><div class="type-tokens"><span>서체 <strong id="type-value"></strong></span><span>본문 <strong>15px / 1.5</strong></span><span>패널 모서리 <strong id="radius-value"></strong></span></div></div></section>
+<section class="recommendation"><h2>먼저 비교해볼 세 가지</h2><div><button data-select="moonlight"><span class="recommend-dot" style="background:#DDE5FA"></span><strong>월광</strong><span>오래 쓰기 편한 밝은 콘솔</span></button><button data-select="orbit"><span class="recommend-dot" style="background:#182C49"></span><strong>궤도</strong><span>우주와 인프라의 연결이 드러나는 화면</span></button><button data-select="glacier"><span class="recommend-dot" style="background:#D2E7F7"></span><strong>빙하</strong><span>목록과 상세를 한 번에 보는 화면</span></button></div></section>
+</main>
+<footer class="studio-footer"><span>Asgard design study · 2026.10</span><a href="asgard-reference-archive.html">레퍼런스 조사 기록</a><a href="asgard-design-tokens.html">이전 시안</a></footer>
+</body></html>

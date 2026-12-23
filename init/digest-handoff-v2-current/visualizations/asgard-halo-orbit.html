@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Asgard · 달무리 & 궤도</title>
+  <link rel="stylesheet" href="tokens/asgard-halo-orbit.css">
+  <link rel="stylesheet" href="assets/unified/app.css">
+  <script src="assets/unified/content.js" defer></script>
+  <script src="assets/unified/app.js" defer></script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"><div class="halo-ring"></div><div class="halo-ring second-ring"></div><div class="ambient-stars"></div></div>
+  <header class="study-bar">
+    <div><strong>달무리 <span>×</span> 궤도</strong><span>라이트·다크 통합 시안</span></div>
+    <nav aria-label="시안 도구"><a href="asgard-halo-orbit-compare.html" id="compare-link">나란히 비교</a><a href="tokens/asgard-halo-orbit.css" id="token-download" download>토큰 다운로드</a><a href="asgard-reference-study.html" class="previous-link">이전 후보</a></nav>
+  </header>
+  <div class="workspace" id="workspace">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="work-area">
+      <header class="app-toolbar"><div class="breadcrumb"><span>Home</span><span class="slash">/</span><strong id="breadcrumb-page">서비스</strong></div><div class="toolbar-right"><span class="connection"><i></i>연결됨</span><div class="theme-switch" role="group" aria-label="화면 모드"><button type="button" data-theme-choice="light" aria-pressed="true">라이트</button><button type="button" data-theme-choice="dark" aria-pressed="false">다크</button></div><span class="avatar" aria-label="Home 워크스페이스">H</span></div></header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <footer class="study-footer"><span id="theme-caption">달무리 · 라이트 모드</span><span>디자인 미리보기 · 예시 데이터</span></footer>
+  <dialog id="detail-dialog" aria-label="상세 정보"></dialog>
+  <dialog id="add-dialog" aria-labelledby="add-title"><form id="add-form" class="dialog-content"><h2 id="add-title">서비스 추가</h2><p>미리보기에서 확인할 예시 서비스를 추가합니다.</p><label>서비스 이름<input name="name" placeholder="예: Vault" required maxlength="40"></label><label>설명<input name="description" placeholder="예: 비밀 정보 관리" maxlength="60"></label><label>설치 서버<select name="host"><option>platform-01</option><option>ops-01</option><option>workloads-01</option></select></label><div class="dialog-actions"><button type="button" class="button" data-close>취소</button><button type="submit" class="button primary">미리보기에 추가</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

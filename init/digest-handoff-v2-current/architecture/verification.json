@@ -1,0 +1,172 @@
+{
+  "scenarios": 17,
+  "steps": 232,
+  "errors": [],
+  "bounds": [],
+  "mobile": [
+    {
+      "width": 390,
+      "pageWidth": 390
+    },
+    {
+      "width": 320,
+      "pageWidth": 320
+    }
+  ],
+  "nativeControls": [
+    "previous",
+    "next",
+    "play",
+    "pause",
+    "UI table navigation"
+  ],
+  "svgDownload": true,
+  "pngDownload": true,
+  "verificationScope": "browser-only explanatory guide; no Docker/product integration",
+  "expandedMap": {
+    "modal": true,
+    "zoom": true,
+    "escape": true
+  },
+  "semantics": [
+    "UI loaded before DB action",
+    "return connections",
+    "DB protocol",
+    "user path independent of control server",
+    "direct CP admin"
+  ],
+  "overview": {
+    "firstSection": "overview",
+    "overviewVisible": true,
+    "scenarios": 17,
+    "uiRows": 12,
+    "clipped": []
+  },
+  "overviewResidentLabels": {
+    "firstSection": "overview",
+    "labels": [
+      {
+        "id": "kraken",
+        "network": "호스트 서비스",
+        "kind": "host"
+      },
+      {
+        "id": "postgres",
+        "network": ".mgmt",
+        "kind": "companion"
+      },
+      {
+        "id": "redis",
+        "network": ".mgmt",
+        "kind": "companion"
+      },
+      {
+        "id": "mongo",
+        "network": ".mgmt",
+        "kind": "companion"
+      },
+      {
+        "id": "grafana",
+        "network": ".mgmt",
+        "kind": "embedded"
+      },
+      {
+        "id": "hyperdx",
+        "network": ".mgmt",
+        "kind": "embedded"
+      },
+      {
+        "id": "jenkins",
+        "network": ".mgmt",
+        "kind": "embedded"
+      },
+      {
+        "id": "kuma",
+        "network": ".mesh-control",
+        "kind": "embedded"
+      },
+      {
+        "id": "vault",
+        "network": ".auth-secret",
+        "kind": "embedded"
+      },
+      {
+        "id": "keycloak",
+        "network": ".auth-secret",
+        "kind": "embedded"
+      },
+      {
+        "id": "rustfs",
+        "network": ".database",
+        "kind": "embedded"
+      },
+      {
+        "id": "rabbitmq",
+        "network": ".database",
+        "kind": "embedded"
+      }
+    ],
+    "processes": [
+      "swarm-manager"
+    ],
+    "statuses": [
+      ".bastion",
+      ".edge",
+      ".agent",
+      ".agg",
+      ".svc-a",
+      ".svc-b"
+    ],
+    "tagClipping": [],
+    "canvasClipping": [],
+    "pngName": "_system-overview.png",
+    "scenarios": 17
+  },
+  "overviewPng": "_system-overview.png",
+  "keyboard": {
+    "leftRight": "previous/next step",
+    "upDown": "previous/next scenario",
+    "stepBounds": true,
+    "scenarioBounds": true,
+    "manualPausesPlayback": true,
+    "nativeSliderSingleStep": true,
+    "inputAndModifierGuards": [
+      {
+        "name": "flow-select",
+        "prevented": false,
+        "unchanged": true
+      },
+      {
+        "name": "flow-position",
+        "prevented": false,
+        "unchanged": true
+      },
+      {
+        "name": "ctrlKey",
+        "prevented": false,
+        "unchanged": true
+      },
+      {
+        "name": "metaKey",
+        "prevented": false,
+        "unchanged": true
+      },
+      {
+        "name": "altKey",
+        "prevented": false,
+        "unchanged": true
+      },
+      {
+        "name": "shiftKey",
+        "prevented": false,
+        "unchanged": true
+      }
+    ],
+    "afterManagementLink": true,
+    "expandedMap": {
+      "stepAndScenarioSync": true,
+      "preservesZoom": true,
+      "escape": true
+    }
+  }
+}

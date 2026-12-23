@@ -1,0 +1,248 @@
+.mobile-host-chevron {
+  display: none;
+}
+
+/* Keep the larger reading size comfortable within the existing workbench. */
+@media (min-width: 1051px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr) 296px;
+  }
+
+  .inspector {
+    contain: size;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .inspector-content {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .inspector-json {
+    flex: 1;
+    max-height: none;
+    overflow: auto;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1250px) {
+  .sidebar {
+    width: 208px;
+  }
+}
+
+.control-impact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0 14px;
+  font-size: 13px;
+}
+
+.control-impact span {
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  color: #a84359;
+  background: #fcf0f3;
+  border-color: #dfb3bf;
+}
+
+.control-impact span:nth-child(2) {
+  border-color: #bed7ca;
+  color: #3d745e;
+  background: #edf6f2;
+}
+
+.control-impact small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.quick-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  background: #f5f8fd;
+  border-color: var(--line);
+}
+
+.quick-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #496187;
+}
+
+.quick-actions button:last-child {
+  margin-left: auto;
+}
+
+.quick-actions span {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 12px;
+  color: var(--violet);
+  background: var(--violet-soft);
+  border-color: #d0c5e3;
+}
+
+.external-ingress button.ingress-active {
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+  box-shadow: 0 0 0 2px #2854bd16;
+  color: var(--cobalt);
+}
+
+.management-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.management-menu-item {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 14px;
+  background: var(--surface);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.management-menu-item:hover {
+  background: #eff4fd;
+  border-color: #9eb7df;
+}
+
+.management-menu-item strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.management-menu-item code {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.management-menu-item small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    height: auto;
+    min-height: 72px;
+  }
+
+  .topnav {
+    height: 42px;
+  }
+
+  .topnav button {
+    font-size: 13px;
+  }
+
+  .workspace-heading {
+    margin-bottom: 16px;
+  }
+
+  .workspace-heading h1 {
+    font-size: 26px;
+  }
+
+  .graph-context {
+    padding: 14px 12px 6px;
+  }
+
+  .view-tabs button {
+    padding: 8px 6px;
+    gap: 4px;
+  }
+
+  .graph-tools button {
+    width: 30px;
+  }
+
+  .external-ingress {
+    height: 56px;
+  }
+
+  .ingress-label {
+    display: none;
+  }
+
+  .resource.compact .resource-label {
+    font-size: 13px;
+  }
+
+  .inspector {
+    max-height: 640px;
+  }
+
+  .form-field input,
+  .form-field select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .mobile-host-chevron {
+    display: block;
+    color: var(--muted);
+  }
+  .mobile-machine-open .mobile-host-chevron {
+    transform: rotate(180deg);
+  }
+  .mobile-machine-collapsed .machine-zones {
+    display: none;
+  }
+  .mobile-machine-collapsed .machine-description {
+    margin-bottom: 0;
+  }
+  .graph-viewport {
+    max-height: 650px;
+    background: #fbfcfe;
+    background-image: radial-gradient(#cbd7e6 .7px, transparent .7px);
+    height: auto;
+    scrollbar-color: #b5c6dd #f3f7fc;
+  }
+  .management-menu {
+    grid-template-columns: 1fr;
+  }
+  .quick-actions {
+    padding: 10px;
+    gap: 9px;
+    background: #f5f8fd;
+    border-color: var(--line);
+  }
+  .quick-actions button {
+    font-size: 12px;
+    gap: 4px;
+    color: #496187;
+  }
+  .quick-actions button svg {
+    width: 11px;
+    height: 11px;
+  }
+  .quick-actions span {
+    display: none;
+    color: var(--violet);
+    background: var(--violet-soft);
+    border-color: #d0c5e3;
+  }
+}

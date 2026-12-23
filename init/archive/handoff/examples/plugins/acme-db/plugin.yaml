@@ -1,0 +1,48 @@
+apiVersion: homeinfra.plugin/v1alpha1
+kind: DatabaseProvider
+metadata:
+  id: example/acme-selfhosted
+  version: 1.0.0
+  displayName: AcmeDB Example
+
+# 이 항목은 가상 벤더의 계약 예시다.
+exampleOnly: true
+
+spec:
+  pluginApiVersion: v1alpha1
+  engine: acmedb
+  deploymentModes: [managed]
+  protocols: [acmedb]
+
+  capabilities:
+    provision: true
+    reference: false
+    management: true
+    backup: false
+    restore: false
+
+  implementation:
+    kind: declarative
+    status: descriptor-only
+    # 실제 배포 템플릿·이미지·헬스체크가 없어 provision은 실행 불가다.
+    # UI는 제품의 목표 능력과 설치된 구현의 준비 상태를 구분해야 한다.
+
+  configSchema:
+    type: object
+    additionalProperties: false
+    required: [storageSize, credentialsSecretRef]
+    properties:
+      storageSize:
+        type: string
+        title: 데이터 용량
+        minLength: 1
+      credentialsSecretRef:
+        type: string
+        title: 자격증명 참조
+        minLength: 1
+
+  management:
+    type: companion
+    adapter: example/acme-admin
+    sharing: per-resource
+    # 이 관리 어댑터도 예시 이름이며 구현되어 있지 않다.

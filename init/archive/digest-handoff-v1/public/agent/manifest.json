@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "modelVersion": "1.1.0",
+  "simulationOnly": true,
+  "description": "Architecture Explorer의 정적 데이터 계약. 실제 Infra Server /v1 API가 아닙니다.",
+  "architecture": "/agent/architecture.json",
+  "schemas": {
+    "architecture": "/agent/schemas/architecture.schema.json",
+    "scenario": "/agent/schemas/scenario.schema.json",
+    "event": "/agent/schemas/event.schema.json"
+  },
+  "scenarioIndex": "/agent/scenarios/index.json",
+  "limitations": "/agent/limitations.json",
+  "pluginExample": "/agent/plugin-example.json",
+  "snapshotExample": "/agent/snapshot-example.json",
+  "sourceDiagrams": "/docs/DIAGRAMS.md",
+  "developerGuide": "/docs/DEVELOPMENT.md",
+  "acceptanceReport": "/docs/REQUIREMENTS_STATUS.md",
+  "diagramCrosscheck": "/docs/ARCHITECTURE_CROSSCHECK.md",
+  "dependencies": "/docs/DEPENDENCIES.md",
+  "documentationIndex": "/docs/index.html",
+  "architectureAudit": "/docs/ARCHITECTURE_AUDIT.html"
+}

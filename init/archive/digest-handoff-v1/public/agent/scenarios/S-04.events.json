@@ -1,0 +1,211 @@
+[
+  {
+    "schemaVersion": "1.0",
+    "id": "S-04:0001",
+    "scenarioId": "S-04",
+    "sequence": 1,
+    "virtualTimeMs": 400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-04-1",
+    "sourceEndpointId": "mgmt-traefik.route.kuma-cp",
+    "targetEndpointId": "mgmt-dp.admin.kuma-cp",
+    "connectionId": "kuma-management-gateway",
+    "resourceIds": [
+      "mgmt-traefik",
+      "mgmt-dp"
+    ],
+    "purpose": "management",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-traefik",
+      "target": "mgmt-dp",
+      "networkId": "net-mgmt",
+      "routeId": "kuma-management",
+      "transport": "explicit-listener",
+      "protocol": "https"
+    },
+    "title": "관리 Traefik → mgmt-dp",
+    "message": "관리 요청을 관리 Traefik에서 mgmt-dp(으)로 전달합니다. .mgmt Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-43",
+      "R-44",
+      "R-47",
+      "R-48",
+      "R-50",
+      "R-55"
+    ],
+    "assumptionRefs": [
+      "shared-dp",
+      "cp-management"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-04:0002",
+    "scenarioId": "S-04",
+    "sequence": 2,
+    "virtualTimeMs": 800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-04-1",
+    "sourceEndpointId": "mgmt-dp.outbound.cp-admin",
+    "targetEndpointId": "kuma-cp.admin",
+    "connectionId": "mgmt-dp-to-cp-admin",
+    "resourceIds": [
+      "mgmt-dp",
+      "kuma-cp"
+    ],
+    "purpose": "management",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-dp",
+      "target": "kuma-cp",
+      "networkId": "net-mesh-control",
+      "routeId": "kuma-management",
+      "transport": "management-https",
+      "protocol": "https"
+    },
+    "title": "mgmt-dp → Kuma CP",
+    "message": "관리 요청을 mgmt-dp에서 Kuma CP(으)로 전달합니다. .mesh-control Overlay · CP 관리 HTTPS. ",
+    "requirementRefs": [
+      "R-43",
+      "R-44",
+      "R-47",
+      "R-48",
+      "R-50",
+      "R-55"
+    ],
+    "assumptionRefs": [
+      "shared-dp",
+      "cp-management"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-04:0003",
+    "scenarioId": "S-04",
+    "sequence": 3,
+    "virtualTimeMs": 1200,
+    "kind": "cp.endpoint-distinguished",
+    "correlationId": "example-s-04-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "kuma-cp"
+    ],
+    "purpose": "management",
+    "result": "simulated-success",
+    "messageKey": "cp.endpoint-distinguished",
+    "messageArgs": {},
+    "title": "GUI/API와 xDS는 같은 CP에 있습니다",
+    "message": "kuma-cp.admin과 kuma-cp.xds는 하나의 kuma-cp 프로세스의 endpoint입니다. 관리 HTTPS는 DP 간 mTLS와 구분합니다.",
+    "requirementRefs": [
+      "R-43",
+      "R-44",
+      "R-47",
+      "R-48"
+    ],
+    "assumptionRefs": [
+      "shared-dp",
+      "cp-management"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-04:0004",
+    "scenarioId": "S-04",
+    "sequence": 4,
+    "virtualTimeMs": 1600,
+    "kind": "configuration.connected",
+    "correlationId": "example-s-04-1",
+    "sourceEndpointId": "svc-a-dp.xds",
+    "targetEndpointId": "kuma-cp.xds",
+    "connectionId": "svc-a-dp-xds",
+    "resourceIds": [
+      "svc-a-dp",
+      "kuma-cp"
+    ],
+    "purpose": "xds",
+    "result": "simulated-success",
+    "messageKey": "configuration.connected",
+    "messageArgs": {
+      "source": "svc-a-dp",
+      "target": "kuma-cp",
+      "networkId": "net-mesh-control",
+      "routeId": "svc-xds",
+      "transport": "direct-cp-tls",
+      "protocol": "xds-tls"
+    },
+    "title": "svc-a-dp → Kuma CP",
+    "message": "xDS 설정 연결을 svc-a-dp에서 Kuma CP(으)로 전달합니다. .mesh-control Overlay · CP 직접 Bootstrap/xDS TLS. ",
+    "requirementRefs": [
+      "R-43",
+      "R-44",
+      "R-47",
+      "R-48"
+    ],
+    "assumptionRefs": [
+      "shared-dp",
+      "cp-management"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-04:0005",
+    "scenarioId": "S-04",
+    "sequence": 5,
+    "virtualTimeMs": 2000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-04-1",
+    "sourceEndpointId": "svc-a-dp.mesh.data",
+    "targetEndpointId": "database-dp.mesh.data",
+    "connectionId": "dp-mesh-data",
+    "resourceIds": [
+      "svc-a-dp",
+      "database-dp"
+    ],
+    "purpose": "database",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "svc-a-dp",
+      "target": "database-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "mesh-data",
+      "transport": "mesh-mtls",
+      "protocol": "mesh-data"
+    },
+    "title": "svc-a-dp → database-dp",
+    "message": "DB 연결을 svc-a-dp에서 database-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-43",
+      "R-44",
+      "R-47",
+      "R-48",
+      "R-41",
+      "R-45",
+      "R-65"
+    ],
+    "assumptionRefs": [
+      "shared-dp",
+      "cp-management"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  }
+]

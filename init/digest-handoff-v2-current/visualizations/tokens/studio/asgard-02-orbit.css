@@ -1,0 +1,37 @@
+/* Asgard · Orbit / 궤도
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-02-orbit.html */
+:root {
+  color-scheme: dark;
+  --canvas: #070C16;
+  --surface: #101A2A;
+  --raised: #19273A;
+  --sidebar: #0A111E;
+  --ink: #EDF3FF;
+  --muted: #A2B2CD;
+  --line: #293B54;
+  --control: #69829F;
+  --accent: #AACCF6;
+  --soft: #1B314E;
+  --cta: #B9CFF5;
+  --on-cta: #152238;
+  --selection: #1E3655;
+  --font-ui: 'Pretendard Variable', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 12px;
+  --radius-control: 9px;
+  --navigation-width: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

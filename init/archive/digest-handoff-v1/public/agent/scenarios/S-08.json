@@ -1,0 +1,83 @@
+{
+  "id": "S-08",
+  "version": "1.1.0",
+  "title": "데이터 이관과 백업",
+  "shortTitle": "이관과 백업",
+  "learningGoal": "호스트 변경과 데이터 이동, Export·업로드·복원 검증을 분리합니다.",
+  "modelVersionRange": "1.1.x",
+  "routeIds": [
+    "backup-upload"
+  ],
+  "resourceIds": [
+    "app-postgres",
+    "backup-repository",
+    "rustfs"
+  ],
+  "preconditions": [
+    "모델의 모든 참조가 존재한다.",
+    "경로의 연결·네트워크·프로토콜 조건을 충족한다."
+  ],
+  "assumptions": [
+    "data-migration"
+  ],
+  "verificationScope": "결정적 모델 시뮬레이션 · 제품 통합 미검증",
+  "parametersSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "targetTopology": {
+        "type": "string",
+        "title": "대상 배치",
+        "enum": [
+          "single-host",
+          "tiered"
+        ]
+      },
+      "pluginId": {
+        "type": "string",
+        "title": "추가할 플러그인"
+      },
+      "providerId": {
+        "type": "string",
+        "title": "대상 Provider 또는 등록 자원 ID"
+      },
+      "targetHostId": {
+        "type": "string",
+        "title": "이관 대상",
+        "enum": [
+          "machine-a",
+          "machine-b",
+          "machine-c"
+        ]
+      }
+    }
+  },
+  "defaultParameters": {},
+  "commands": [
+    "mark-migration",
+    "consistent-export",
+    "upload",
+    "verify-restore"
+  ],
+  "expectedAssertions": [
+    "모든 이벤트는 simulationOnly=true다.",
+    "같은 입력은 같은 이벤트와 최종 상태를 만든다.",
+    "모델에 없는 연결은 실패한다."
+  ],
+  "failureCases": [
+    "connection-missing",
+    "network-membership-missing",
+    "protocol-incompatible"
+  ],
+  "requirementRefs": [
+    "R-14",
+    "R-22",
+    "R-73",
+    "R-74",
+    "R-75",
+    "R-76"
+  ],
+  "diagramRefs": [
+    "D-13"
+  ]
+}

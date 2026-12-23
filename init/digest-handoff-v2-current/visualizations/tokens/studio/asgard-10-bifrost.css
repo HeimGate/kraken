@@ -1,0 +1,37 @@
+/* Asgard · Bifröst / 비프로스트
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-10-bifrost.html */
+:root {
+  color-scheme: dark;
+  --canvas: #111A26;
+  --surface: #1B2839;
+  --raised: #26394F;
+  --sidebar: #142030;
+  --ink: #EBF2FC;
+  --muted: #ACBED5;
+  --line: #354A63;
+  --control: #7790AE;
+  --accent: #ACCEF3;
+  --soft: #2A405B;
+  --cta: #C9DDF5;
+  --on-cta: #1F3857;
+  --selection: #293F5A;
+  --font-ui: 'SUIT', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 12px;
+  --radius-control: 9px;
+  --navigation-width: 180px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

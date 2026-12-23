@@ -1,0 +1,142 @@
+apiVersion: homeinfra/v1alpha1
+kind: Environment
+metadata:
+  name: home-hybrid
+
+hosts:
+  machine-a:
+    address: 192.0.2.10
+    ssh:
+      user: infra
+      credentialRef: bootstrap/machine-a-ssh
+    swarmRole: manager
+  machine-b:
+    address: 192.0.2.20
+    ssh:
+      user: infra
+      credentialRef: bootstrap/machine-b-ssh
+    swarmRole: worker
+  machine-c:
+    address: 192.0.2.30
+    ssh:
+      user: infra
+      credentialRef: bootstrap/machine-c-ssh
+    swarmRole: worker
+
+topology:
+  preset: tiered
+  groups:
+    ops:
+      hosts: [machine-a]
+    platform:
+      hosts: [machine-b]
+    workloads:
+      hosts: [machine-c]
+
+platform:
+  preset: home-full
+  defaults:
+    replicas: 1
+  mesh:
+    provider: kuma
+    dataplaneMode: shared-gateway
+    controlNetwork: .mesh-control
+    transparentProxy: false
+  secrets:
+    provider: vault
+    storage: file
+  observability:
+    server: [prometheus, loki, tempo, grafana]
+    browser: clickstack
+    hostAgents: per-host
+
+management:
+  mode: auto
+  placement:
+    group: ops
+  network: .mgmt
+  access: vpn-only
+  domain: admin.example.com
+  routing:
+    via: mgmt-dp
+  providers:
+    redis: redisinsight
+    mongodb: mongo-express
+    postgres: pgadmin
+
+ingress:
+  placement:
+    group: platform
+  provider: cloudflare-tunnel
+  gateway: traefik
+  domain: example.com
+  credentialsSecretRef: ingress/cloudflare-tunnel
+
+storage:
+  local:
+    root: /srv/homeinfra
+    pinStatefulServices: true
+
+resources:
+  local-db:
+    kind: database
+    engine: postgresql
+    provider: self-hosted
+    lifecycle: managed
+    componentRef: app-postgres
+  orders-db:
+    kind: database
+    engine: postgresql
+    provider: supabase
+    lifecycle: reference
+    config:
+      connectionSecretRef: external/orders-db
+    management:
+      mode: auto
+  uploads:
+    kind: object-storage
+    provider: aws-s3
+    lifecycle: reference
+    config:
+      bucket: example-home-uploads
+      region: ap-northeast-2
+      credentialsSecretRef: external/aws-uploads
+
+services:
+  orders-api:
+    runtime: swarm
+    placement:
+      group: workloads
+    network: .svc-orders
+    image: registry.example.com/orders-api:1.0.0
+    requires:
+      database:
+        protocol: postgresql
+        features: [transactions]
+    bindings:
+      database: orders-db
+      objectStorage: uploads
+    bindingEnv:
+      database:
+        connectionString: DATABASE_URL
+  public-web:
+    runtime: vercel
+    lifecycle: reference
+    config:
+      projectId: example-existing-project
+      credentialsSecretRef: external/vercel
+
+backups:
+  repositories:
+    offsite:
+      provider: google-drive
+      config:
+        folderId: example-backup-folder
+        credentialsSecretRef: external/drive-backup
+  jobs:
+    platform-postgres:
+      sources: [kuma-postgres, keycloak-postgres, app-postgres]
+      repository: offsite
+      schedule: "0 3 * * *"
+      timezone: Asia/Seoul
+      retentionDays: 30

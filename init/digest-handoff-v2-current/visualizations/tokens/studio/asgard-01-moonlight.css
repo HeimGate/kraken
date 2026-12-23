@@ -1,0 +1,37 @@
+/* Asgard · Moonlight / 월광
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-01-moonlight.html */
+:root {
+  color-scheme: light;
+  --canvas: #E9EDF5;
+  --surface: #FFFFFF;
+  --raised: #F5F7FC;
+  --sidebar: #FFFFFF;
+  --ink: #252B3B;
+  --muted: #606B80;
+  --line: #E0E5EF;
+  --control: #8894A8;
+  --accent: #52649E;
+  --soft: #E9EDFA;
+  --cta: #DDE5FA;
+  --on-cta: #303E70;
+  --selection: #F0F3FD;
+  --font-ui: 'Pretendard Variable', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 14px;
+  --radius-control: 9px;
+  --navigation-width: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

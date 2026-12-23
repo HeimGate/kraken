@@ -1,0 +1,102 @@
+apiVersion: homeinfra/v1alpha1
+kind: Environment
+metadata:
+  name: home-single
+
+hosts:
+  home:
+    address: 192.0.2.10
+    ssh:
+      user: infra
+      credentialRef: bootstrap/home-ssh
+    swarmRole: manager
+
+topology:
+  preset: single-host
+  groups:
+    ops:
+      hosts: [home]
+    platform:
+      hosts: [home]
+    workloads:
+      hosts: [home]
+
+platform:
+  preset: home-full
+  defaults:
+    replicas: 1
+  mesh:
+    provider: kuma
+    dataplaneMode: shared-gateway
+    controlNetwork: .mesh-control
+    transparentProxy: false
+  secrets:
+    provider: vault
+    storage: file
+  observability:
+    server: [prometheus, loki, tempo, grafana]
+    browser: clickstack
+    hostAgents: per-host
+
+management:
+  mode: auto
+  placement:
+    group: ops
+  network: .mgmt
+  access: vpn-only
+  domain: admin.example.com
+  routing:
+    via: mgmt-dp
+  providers:
+    redis: redisinsight
+    mongodb: mongo-express
+    postgres: pgadmin
+
+ingress:
+  placement:
+    group: platform
+  provider: cloudflare-tunnel
+  gateway: traefik
+  domain: example.com
+  credentialsSecretRef: ingress/cloudflare-tunnel
+
+storage:
+  local:
+    root: /srv/homeinfra
+    pinStatefulServices: true
+
+resources:
+  main-db:
+    kind: database
+    engine: postgresql
+    provider: self-hosted
+    lifecycle: managed
+    componentRef: app-postgres
+  uploads:
+    kind: object-storage
+    provider: rustfs
+    lifecycle: managed
+    componentRef: rustfs
+
+services:
+  svc-a:
+    runtime: swarm
+    placement:
+      group: workloads
+    network: .svc-a
+    image: registry.example.com/svc-a:1.0.0
+    route:
+      hostname: api.example.com
+    requires:
+      database:
+        protocol: postgresql
+        features: [transactions]
+    bindings:
+      database: main-db
+      objectStorage: uploads
+    bindingEnv:
+      database:
+        connectionString: DATABASE_URL
+      objectStorage:
+        endpoint: S3_ENDPOINT
+        bucket: S3_BUCKET

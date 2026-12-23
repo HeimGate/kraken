@@ -1,0 +1,52 @@
+/* 황동의 전당 / Golden Hall */
+:root {
+  color-scheme: dark;
+  --canvas: #1D1C19;
+  --surface: #25241F;
+  --surface-raised: #302E27;
+  --ink: #F1EADD;
+  --ink-muted: #B5AFA2;
+  --line: #49463B;
+  --line-control: #8B8473;
+  --accent: #C6A66C;
+  --accent-hover: #DCC08D;
+  --accent-active: #B99A62;
+  --on-accent: #252116;
+  --accent-soft: #A8B6A2;
+  --success: #B3C99C;
+  --warning: #E3BD78;
+  --danger: #EAA79B;
+  --focus: #EAD2A3;
+  --font-display: 'Bodoni Moda',Georgia,serif;
+  --font-body: SUIT,system-ui,sans-serif;
+  --weight-display: 500;
+  --weight-heading: 500;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-title: 2rem;
+  --text-display: 4.5rem;
+  --leading-body: 1.7;
+  --leading-heading: 1.3;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 72px;
+  --radius-control: 2px;
+  --radius-panel: 2px;
+  --radius-pill: 999px;
+  --control-height: 44px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --shadow-float: 0 18px 48px rgb(0 0 0 / 0.24);
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-normal: 0ms; }
+}

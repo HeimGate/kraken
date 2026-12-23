@@ -1,0 +1,69 @@
+/* Asgard: Halo light / Orbit dark. Shared geometry, paired semantic colors. */
+:root {
+  --ag-font: 'Pretendard Variable', -apple-system, sans-serif;
+  --ag-text-base: 15px;
+  --ag-text-secondary: 13px;
+  --ag-text-heading: 28px;
+  --ag-line-height: 1.5;
+  --ag-radius-window: 22px;
+  --ag-radius-panel: 12px;
+  --ag-radius-control: 9px;
+  --ag-sidebar-width: 190px;
+  --ag-space-1: 4px;
+  --ag-space-2: 8px;
+  --ag-space-3: 12px;
+  --ag-space-4: 16px;
+  --ag-space-6: 24px;
+  --ag-space-8: 32px;
+  --ag-duration: 180ms;
+}
+:root, [data-theme='light'] {
+  color-scheme: light;
+  --ag-canvas: #D5E0F1;
+  --ag-surface: #F9FBFF;
+  --ag-sidebar: #EAF0FA;
+  --ag-raised: #EBF1FB;
+  --ag-ink: #28344E;
+  --ag-muted: #53637E;
+  --ag-line: #D6E0EF;
+  --ag-control: #7F92B1;
+  --ag-accent: #526BA5;
+  --ag-selection: #E1E9F8;
+  --ag-primary: #DCE6FB;
+  --ag-on-primary: #344E80;
+  --ag-focus: #4C66A1;
+  --ag-window-border: #FFFFFF;
+  --ag-window-shadow: 0 28px 70px #657D9F26;
+  --ag-shell-fill: #F9FBFFF5;
+  --ag-sidebar-fill: #EAF0FAE8;
+  --ag-map: #F1F5FC;
+  --ag-map-line: #9AAED0;
+  --ag-star: #6F8AB3;
+  --ag-star-opacity: .23;
+  --ag-scrim: #243D6638;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ag-canvas: #070C16;
+  --ag-surface: #101A2A;
+  --ag-sidebar: #0A111E;
+  --ag-raised: #19273A;
+  --ag-ink: #EDF3FF;
+  --ag-muted: #A2B2CD;
+  --ag-line: #293B54;
+  --ag-control: #69829F;
+  --ag-accent: #AACCF6;
+  --ag-selection: #1B314E;
+  --ag-primary: #B9CFF5;
+  --ag-on-primary: #152238;
+  --ag-focus: #BDD9FF;
+  --ag-window-border: #324761;
+  --ag-window-shadow: 0 30px 85px #00000042;
+  --ag-shell-fill: #101A2AF7;
+  --ag-sidebar-fill: #0A111EF5;
+  --ag-map: #0A1321;
+  --ag-map-line: #7496C5;
+  --ag-star: #C1D9FE;
+  --ag-star-opacity: .56;
+  --ag-scrim: #02071085;
+}

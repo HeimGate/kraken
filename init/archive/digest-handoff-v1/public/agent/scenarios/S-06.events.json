@@ -1,0 +1,1640 @@
+[
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0001",
+    "scenarioId": "S-06",
+    "sequence": 1,
+    "virtualTimeMs": 400,
+    "kind": "telemetry.host-not-selected",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "telemetry.host-not-selected",
+    "messageArgs": {},
+    "title": "호스트 수집 예시는 미선택",
+    "message": "앱 서버 계측과 브라우저 Replay 경로를 재생합니다. 호스트별 Agent는 필수 서비스로 자동 추가하지 않습니다.",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0002",
+    "scenarioId": "S-06",
+    "sequence": 2,
+    "virtualTimeMs": 800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "svc-a.telemetry",
+    "targetEndpointId": "svc-a-dp.outbound.otlp",
+    "connectionId": "app-to-agent",
+    "resourceIds": [
+      "svc-a",
+      "svc-a-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "svc-a",
+      "target": "svc-a-dp",
+      "networkId": "net-svc-a",
+      "routeId": "server-logs",
+      "transport": "explicit-listener",
+      "protocol": "otlp"
+    },
+    "title": "서비스 A → svc-a-dp",
+    "message": "서버 관측을 서비스 A에서 svc-a-dp(으)로 전달합니다. .svc-a Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0003",
+    "scenarioId": "S-06",
+    "sequence": 3,
+    "virtualTimeMs": 1200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "svc-a-dp.egress.otlp",
+    "targetEndpointId": "agent-dp.inbound.otlp",
+    "connectionId": "svc-dp-to-agent-dp",
+    "resourceIds": [
+      "svc-a-dp",
+      "agent-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "svc-a-dp",
+      "target": "agent-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "server-logs",
+      "transport": "mesh-mtls",
+      "protocol": "otlp"
+    },
+    "title": "svc-a-dp → agent-dp",
+    "message": "서버 관측을 svc-a-dp에서 agent-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0004",
+    "scenarioId": "S-06",
+    "sequence": 4,
+    "virtualTimeMs": 1600,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agent-dp.backend.otlp",
+    "targetEndpointId": "server-collector.otlp",
+    "connectionId": "agent-dp-to-server-collector",
+    "resourceIds": [
+      "agent-dp",
+      "server-collector"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agent-dp",
+      "target": "server-collector",
+      "networkId": "net-agent",
+      "routeId": "server-logs",
+      "transport": "explicit-listener",
+      "protocol": "otlp"
+    },
+    "title": "agent-dp → Server OTel Collector",
+    "message": "서버 관측을 agent-dp에서 Server OTel Collector(으)로 전달합니다. .agent Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0005",
+    "scenarioId": "S-06",
+    "sequence": 5,
+    "virtualTimeMs": 2000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "server-collector.collector-to-loki.send",
+    "targetEndpointId": "agent-dp.outbound.collector-to-loki",
+    "connectionId": "collector-to-loki-source",
+    "resourceIds": [
+      "server-collector",
+      "agent-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "server-collector",
+      "target": "agent-dp",
+      "networkId": "net-agent",
+      "routeId": "server-logs",
+      "transport": "explicit-listener",
+      "protocol": "adapter-defined"
+    },
+    "title": "Server OTel Collector → agent-dp",
+    "message": "서버 관측을 Server OTel Collector에서 agent-dp(으)로 전달합니다. .agent Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0006",
+    "scenarioId": "S-06",
+    "sequence": 6,
+    "virtualTimeMs": 2400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agent-dp.egress.collector-to-loki",
+    "targetEndpointId": "agg-dp.inbound.collector-to-loki",
+    "connectionId": "collector-to-loki-mesh",
+    "resourceIds": [
+      "agent-dp",
+      "agg-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agent-dp",
+      "target": "agg-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "server-logs",
+      "transport": "mesh-mtls",
+      "protocol": "adapter-defined"
+    },
+    "title": "agent-dp → agg-dp",
+    "message": "서버 관측을 agent-dp에서 agg-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0007",
+    "scenarioId": "S-06",
+    "sequence": 7,
+    "virtualTimeMs": 2800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.backend.collector-to-loki",
+    "targetEndpointId": "loki.collector-to-loki.receive",
+    "connectionId": "collector-to-loki",
+    "resourceIds": [
+      "agg-dp",
+      "loki"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "loki",
+      "networkId": "net-agg",
+      "routeId": "server-logs",
+      "transport": "explicit-listener",
+      "protocol": "adapter-defined"
+    },
+    "title": "agg-dp → Loki",
+    "message": "서버 관측을 agg-dp에서 Loki(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0008",
+    "scenarioId": "S-06",
+    "sequence": 8,
+    "virtualTimeMs": 3200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "server-collector.collector-to-tempo.send",
+    "targetEndpointId": "agent-dp.outbound.collector-to-tempo",
+    "connectionId": "collector-to-tempo-source",
+    "resourceIds": [
+      "server-collector",
+      "agent-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "server-collector",
+      "target": "agent-dp",
+      "networkId": "net-agent",
+      "routeId": "server-traces",
+      "transport": "explicit-listener",
+      "protocol": "adapter-defined"
+    },
+    "title": "Server OTel Collector → agent-dp",
+    "message": "서버 관측을 Server OTel Collector에서 agent-dp(으)로 전달합니다. .agent Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0009",
+    "scenarioId": "S-06",
+    "sequence": 9,
+    "virtualTimeMs": 3600,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agent-dp.egress.collector-to-tempo",
+    "targetEndpointId": "agg-dp.inbound.collector-to-tempo",
+    "connectionId": "collector-to-tempo-mesh",
+    "resourceIds": [
+      "agent-dp",
+      "agg-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agent-dp",
+      "target": "agg-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "server-traces",
+      "transport": "mesh-mtls",
+      "protocol": "adapter-defined"
+    },
+    "title": "agent-dp → agg-dp",
+    "message": "서버 관측을 agent-dp에서 agg-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0010",
+    "scenarioId": "S-06",
+    "sequence": 10,
+    "virtualTimeMs": 4000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.backend.collector-to-tempo",
+    "targetEndpointId": "tempo.collector-to-tempo.receive",
+    "connectionId": "collector-to-tempo",
+    "resourceIds": [
+      "agg-dp",
+      "tempo"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "tempo",
+      "networkId": "net-agg",
+      "routeId": "server-traces",
+      "transport": "explicit-listener",
+      "protocol": "adapter-defined"
+    },
+    "title": "agg-dp → Tempo",
+    "message": "서버 관측을 agg-dp에서 Tempo(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0011",
+    "scenarioId": "S-06",
+    "sequence": 11,
+    "virtualTimeMs": 4400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "prometheus.prometheus-scrape.send",
+    "targetEndpointId": "agg-dp.outbound.prometheus-scrape",
+    "connectionId": "prometheus-scrape-source",
+    "resourceIds": [
+      "prometheus",
+      "agg-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "prometheus",
+      "target": "agg-dp",
+      "networkId": "net-agg",
+      "routeId": "server-metrics",
+      "transport": "explicit-listener",
+      "protocol": "prometheus"
+    },
+    "title": "Prometheus → agg-dp",
+    "message": "서버 관측을 Prometheus에서 agg-dp(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0012",
+    "scenarioId": "S-06",
+    "sequence": 12,
+    "virtualTimeMs": 4800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.egress.prometheus-scrape",
+    "targetEndpointId": "agent-dp.inbound.prometheus-scrape",
+    "connectionId": "prometheus-scrape-mesh",
+    "resourceIds": [
+      "agg-dp",
+      "agent-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "agent-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "server-metrics",
+      "transport": "mesh-mtls",
+      "protocol": "prometheus"
+    },
+    "title": "agg-dp → agent-dp",
+    "message": "서버 관측을 agg-dp에서 agent-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0013",
+    "scenarioId": "S-06",
+    "sequence": 13,
+    "virtualTimeMs": 5200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agent-dp.backend.prometheus-scrape",
+    "targetEndpointId": "server-collector.prometheus-scrape.receive",
+    "connectionId": "prometheus-scrape",
+    "resourceIds": [
+      "agent-dp",
+      "server-collector"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agent-dp",
+      "target": "server-collector",
+      "networkId": "net-agent",
+      "routeId": "server-metrics",
+      "transport": "explicit-listener",
+      "protocol": "prometheus"
+    },
+    "title": "agent-dp → Server OTel Collector",
+    "message": "서버 관측을 agent-dp에서 Server OTel Collector(으)로 전달합니다. .agent Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0014",
+    "scenarioId": "S-06",
+    "sequence": 14,
+    "virtualTimeMs": 5600,
+    "kind": "telemetry.separated",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "grafana",
+      "loki",
+      "tempo",
+      "prometheus"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "telemetry.separated",
+    "messageArgs": {},
+    "title": "서버 관측은 Grafana에서 조회",
+    "message": "서버 로그=Loki, 트레이스=Tempo, 메트릭=Prometheus입니다. Tempo 데이터가 HyperDX에 자동으로 나타나지 않습니다.",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0015",
+    "scenarioId": "S-06",
+    "sequence": 15,
+    "virtualTimeMs": 6000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "grafana.grafana-loki.send",
+    "targetEndpointId": "mgmt-dp.outbound.grafana-loki",
+    "connectionId": "grafana-loki-source",
+    "resourceIds": [
+      "grafana",
+      "mgmt-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "grafana",
+      "target": "mgmt-dp",
+      "networkId": "net-mgmt",
+      "routeId": "grafana-loki",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "Grafana → mgmt-dp",
+    "message": "서버 관측을 Grafana에서 mgmt-dp(으)로 전달합니다. .mgmt Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0016",
+    "scenarioId": "S-06",
+    "sequence": 16,
+    "virtualTimeMs": 6400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "mgmt-dp.egress.grafana-loki",
+    "targetEndpointId": "agg-dp.inbound.grafana-loki",
+    "connectionId": "grafana-loki-mesh",
+    "resourceIds": [
+      "mgmt-dp",
+      "agg-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-dp",
+      "target": "agg-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "grafana-loki",
+      "transport": "mesh-mtls",
+      "protocol": "http"
+    },
+    "title": "mgmt-dp → agg-dp",
+    "message": "서버 관측을 mgmt-dp에서 agg-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0017",
+    "scenarioId": "S-06",
+    "sequence": 17,
+    "virtualTimeMs": 6800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.backend.grafana-loki",
+    "targetEndpointId": "loki.grafana-loki.receive",
+    "connectionId": "grafana-loki",
+    "resourceIds": [
+      "agg-dp",
+      "loki"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "loki",
+      "networkId": "net-agg",
+      "routeId": "grafana-loki",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "agg-dp → Loki",
+    "message": "서버 관측을 agg-dp에서 Loki(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0018",
+    "scenarioId": "S-06",
+    "sequence": 18,
+    "virtualTimeMs": 7200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "grafana.grafana-tempo.send",
+    "targetEndpointId": "mgmt-dp.outbound.grafana-tempo",
+    "connectionId": "grafana-tempo-source",
+    "resourceIds": [
+      "grafana",
+      "mgmt-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "grafana",
+      "target": "mgmt-dp",
+      "networkId": "net-mgmt",
+      "routeId": "grafana-tempo",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "Grafana → mgmt-dp",
+    "message": "서버 관측을 Grafana에서 mgmt-dp(으)로 전달합니다. .mgmt Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0019",
+    "scenarioId": "S-06",
+    "sequence": 19,
+    "virtualTimeMs": 7600,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "mgmt-dp.egress.grafana-tempo",
+    "targetEndpointId": "agg-dp.inbound.grafana-tempo",
+    "connectionId": "grafana-tempo-mesh",
+    "resourceIds": [
+      "mgmt-dp",
+      "agg-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-dp",
+      "target": "agg-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "grafana-tempo",
+      "transport": "mesh-mtls",
+      "protocol": "http"
+    },
+    "title": "mgmt-dp → agg-dp",
+    "message": "서버 관측을 mgmt-dp에서 agg-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0020",
+    "scenarioId": "S-06",
+    "sequence": 20,
+    "virtualTimeMs": 8000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.backend.grafana-tempo",
+    "targetEndpointId": "tempo.grafana-tempo.receive",
+    "connectionId": "grafana-tempo",
+    "resourceIds": [
+      "agg-dp",
+      "tempo"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "tempo",
+      "networkId": "net-agg",
+      "routeId": "grafana-tempo",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "agg-dp → Tempo",
+    "message": "서버 관측을 agg-dp에서 Tempo(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0021",
+    "scenarioId": "S-06",
+    "sequence": 21,
+    "virtualTimeMs": 8400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "grafana.grafana-prometheus.send",
+    "targetEndpointId": "mgmt-dp.outbound.grafana-prometheus",
+    "connectionId": "grafana-prometheus-source",
+    "resourceIds": [
+      "grafana",
+      "mgmt-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "grafana",
+      "target": "mgmt-dp",
+      "networkId": "net-mgmt",
+      "routeId": "grafana-prometheus",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "Grafana → mgmt-dp",
+    "message": "서버 관측을 Grafana에서 mgmt-dp(으)로 전달합니다. .mgmt Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0022",
+    "scenarioId": "S-06",
+    "sequence": 22,
+    "virtualTimeMs": 8800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "mgmt-dp.egress.grafana-prometheus",
+    "targetEndpointId": "agg-dp.inbound.grafana-prometheus",
+    "connectionId": "grafana-prometheus-mesh",
+    "resourceIds": [
+      "mgmt-dp",
+      "agg-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-dp",
+      "target": "agg-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "grafana-prometheus",
+      "transport": "mesh-mtls",
+      "protocol": "http"
+    },
+    "title": "mgmt-dp → agg-dp",
+    "message": "서버 관측을 mgmt-dp에서 agg-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0023",
+    "scenarioId": "S-06",
+    "sequence": 23,
+    "virtualTimeMs": 9200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.backend.grafana-prometheus",
+    "targetEndpointId": "prometheus.grafana-prometheus.receive",
+    "connectionId": "grafana-prometheus",
+    "resourceIds": [
+      "agg-dp",
+      "prometheus"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "prometheus",
+      "networkId": "net-agg",
+      "routeId": "grafana-prometheus",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "agg-dp → Prometheus",
+    "message": "서버 관측을 agg-dp에서 Prometheus(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0024",
+    "scenarioId": "S-06",
+    "sequence": 24,
+    "virtualTimeMs": 9600,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "browser.replay",
+    "targetEndpointId": "cloudflare.replay",
+    "connectionId": "browser-replay-cloudflare",
+    "resourceIds": [
+      "browser",
+      "cloudflare"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "browser",
+      "target": "cloudflare",
+      "networkId": null,
+      "routeId": "browser-replay",
+      "transport": "synthetic-sdk-only",
+      "protocol": "https"
+    },
+    "title": "사용자 브라우저 → Cloudflare",
+    "message": "브라우저 Replay을 사용자 브라우저에서 Cloudflare(으)로 전달합니다. synthetic-sdk-only. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0025",
+    "scenarioId": "S-06",
+    "sequence": 25,
+    "virtualTimeMs": 10000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "cloudflare.replay-tunnel",
+    "targetEndpointId": "cloudflared.replay",
+    "connectionId": "replay-cloudflare-tunnel",
+    "resourceIds": [
+      "cloudflare",
+      "cloudflared"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "cloudflare",
+      "target": "cloudflared",
+      "networkId": null,
+      "routeId": "browser-replay",
+      "transport": "cloudflare-tunnel",
+      "protocol": "https"
+    },
+    "title": "Cloudflare → cloudflared",
+    "message": "브라우저 Replay을 Cloudflare에서 cloudflared(으)로 전달합니다. cloudflare-tunnel. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0026",
+    "scenarioId": "S-06",
+    "sequence": 26,
+    "virtualTimeMs": 10400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "cloudflared.replay-http",
+    "targetEndpointId": "public-traefik.replay",
+    "connectionId": "replay-tunnel-traefik",
+    "resourceIds": [
+      "cloudflared",
+      "public-traefik"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "cloudflared",
+      "target": "public-traefik",
+      "networkId": "net-edge",
+      "routeId": "browser-replay",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "cloudflared → 공개 Traefik",
+    "message": "브라우저 Replay을 cloudflared에서 공개 Traefik(으)로 전달합니다. .edge Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0027",
+    "scenarioId": "S-06",
+    "sequence": 27,
+    "virtualTimeMs": 10800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "public-traefik.replay-forward",
+    "targetEndpointId": "edge-dp.inbound.replay",
+    "connectionId": "replay-traefik-edge",
+    "resourceIds": [
+      "public-traefik",
+      "edge-dp"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "public-traefik",
+      "target": "edge-dp",
+      "networkId": "net-edge",
+      "routeId": "browser-replay",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "공개 Traefik → edge-dp",
+    "message": "브라우저 Replay을 공개 Traefik에서 edge-dp(으)로 전달합니다. .edge Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0028",
+    "scenarioId": "S-06",
+    "sequence": 28,
+    "virtualTimeMs": 11200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "edge-dp.outbound.replay",
+    "targetEndpointId": "agent-dp.inbound.replay",
+    "connectionId": "edge-to-agent-replay",
+    "resourceIds": [
+      "edge-dp",
+      "agent-dp"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "edge-dp",
+      "target": "agent-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "browser-replay",
+      "transport": "mesh-mtls",
+      "protocol": "http"
+    },
+    "title": "edge-dp → agent-dp",
+    "message": "브라우저 Replay을 edge-dp에서 agent-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0029",
+    "scenarioId": "S-06",
+    "sequence": 29,
+    "virtualTimeMs": 11600,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agent-dp.backend.replay",
+    "targetEndpointId": "clickstack-collector.replay",
+    "connectionId": "agent-to-clickstack",
+    "resourceIds": [
+      "agent-dp",
+      "clickstack-collector"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agent-dp",
+      "target": "clickstack-collector",
+      "networkId": "net-agent",
+      "routeId": "browser-replay",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "agent-dp → ClickStack Collector",
+    "message": "브라우저 Replay을 agent-dp에서 ClickStack Collector(으)로 전달합니다. .agent Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0030",
+    "scenarioId": "S-06",
+    "sequence": 30,
+    "virtualTimeMs": 12000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "clickstack-collector.clickstack-to-clickhouse.send",
+    "targetEndpointId": "agent-dp.outbound.clickstack-to-clickhouse",
+    "connectionId": "clickstack-to-clickhouse-source",
+    "resourceIds": [
+      "clickstack-collector",
+      "agent-dp"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "clickstack-collector",
+      "target": "agent-dp",
+      "networkId": "net-agent",
+      "routeId": "browser-replay",
+      "transport": "explicit-listener",
+      "protocol": "adapter-defined"
+    },
+    "title": "ClickStack Collector → agent-dp",
+    "message": "브라우저 Replay을 ClickStack Collector에서 agent-dp(으)로 전달합니다. .agent Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0031",
+    "scenarioId": "S-06",
+    "sequence": 31,
+    "virtualTimeMs": 12400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agent-dp.egress.clickstack-to-clickhouse",
+    "targetEndpointId": "agg-dp.inbound.clickstack-to-clickhouse",
+    "connectionId": "clickstack-to-clickhouse-mesh",
+    "resourceIds": [
+      "agent-dp",
+      "agg-dp"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agent-dp",
+      "target": "agg-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "browser-replay",
+      "transport": "mesh-mtls",
+      "protocol": "adapter-defined"
+    },
+    "title": "agent-dp → agg-dp",
+    "message": "브라우저 Replay을 agent-dp에서 agg-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0032",
+    "scenarioId": "S-06",
+    "sequence": 32,
+    "virtualTimeMs": 12800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.backend.clickstack-to-clickhouse",
+    "targetEndpointId": "clickhouse.clickstack-to-clickhouse.receive",
+    "connectionId": "clickstack-to-clickhouse",
+    "resourceIds": [
+      "agg-dp",
+      "clickhouse"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "clickhouse",
+      "networkId": "net-agg",
+      "routeId": "browser-replay",
+      "transport": "explicit-listener",
+      "protocol": "adapter-defined"
+    },
+    "title": "agg-dp → ClickHouse",
+    "message": "브라우저 Replay을 agg-dp에서 ClickHouse(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0033",
+    "scenarioId": "S-06",
+    "sequence": 33,
+    "virtualTimeMs": 13200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "hyperdx.hyperdx-clickhouse.send",
+    "targetEndpointId": "mgmt-dp.outbound.hyperdx-clickhouse",
+    "connectionId": "hyperdx-clickhouse-source",
+    "resourceIds": [
+      "hyperdx",
+      "mgmt-dp"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "hyperdx",
+      "target": "mgmt-dp",
+      "networkId": "net-mgmt",
+      "routeId": "replay-query",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "HyperDX → mgmt-dp",
+    "message": "브라우저 Replay을 HyperDX에서 mgmt-dp(으)로 전달합니다. .mgmt Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0034",
+    "scenarioId": "S-06",
+    "sequence": 34,
+    "virtualTimeMs": 13600,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "mgmt-dp.egress.hyperdx-clickhouse",
+    "targetEndpointId": "agg-dp.inbound.hyperdx-clickhouse",
+    "connectionId": "hyperdx-clickhouse-mesh",
+    "resourceIds": [
+      "mgmt-dp",
+      "agg-dp"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-dp",
+      "target": "agg-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "replay-query",
+      "transport": "mesh-mtls",
+      "protocol": "http"
+    },
+    "title": "mgmt-dp → agg-dp",
+    "message": "브라우저 Replay을 mgmt-dp에서 agg-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0035",
+    "scenarioId": "S-06",
+    "sequence": 35,
+    "virtualTimeMs": 14000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.backend.hyperdx-clickhouse",
+    "targetEndpointId": "clickhouse.hyperdx-clickhouse.receive",
+    "connectionId": "hyperdx-clickhouse",
+    "resourceIds": [
+      "agg-dp",
+      "clickhouse"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "clickhouse",
+      "networkId": "net-agg",
+      "routeId": "replay-query",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "agg-dp → ClickHouse",
+    "message": "브라우저 Replay을 agg-dp에서 ClickHouse(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0036",
+    "scenarioId": "S-06",
+    "sequence": 36,
+    "virtualTimeMs": 14400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "hyperdx.hyperdx-mongodb.send",
+    "targetEndpointId": "mgmt-dp.outbound.hyperdx-mongodb",
+    "connectionId": "hyperdx-mongodb-source",
+    "resourceIds": [
+      "hyperdx",
+      "mgmt-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "hyperdx",
+      "target": "mgmt-dp",
+      "networkId": "net-mgmt",
+      "routeId": "hyperdx-state",
+      "transport": "explicit-listener",
+      "protocol": "mongodb"
+    },
+    "title": "HyperDX → mgmt-dp",
+    "message": "서버 관측을 HyperDX에서 mgmt-dp(으)로 전달합니다. .mgmt Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0037",
+    "scenarioId": "S-06",
+    "sequence": 37,
+    "virtualTimeMs": 14800,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "mgmt-dp.egress.hyperdx-mongodb",
+    "targetEndpointId": "agg-dp.inbound.hyperdx-mongodb",
+    "connectionId": "hyperdx-mongodb-mesh",
+    "resourceIds": [
+      "mgmt-dp",
+      "agg-dp"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-dp",
+      "target": "agg-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "hyperdx-state",
+      "transport": "mesh-mtls",
+      "protocol": "mongodb"
+    },
+    "title": "mgmt-dp → agg-dp",
+    "message": "서버 관측을 mgmt-dp에서 agg-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp",
+      "observability-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0038",
+    "scenarioId": "S-06",
+    "sequence": 38,
+    "virtualTimeMs": 15200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": "agg-dp.backend.hyperdx-mongodb",
+    "targetEndpointId": "mongodb.hyperdx-mongodb.receive",
+    "connectionId": "hyperdx-mongodb",
+    "resourceIds": [
+      "agg-dp",
+      "mongodb"
+    ],
+    "purpose": "telemetry",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "agg-dp",
+      "target": "mongodb",
+      "networkId": "net-agg",
+      "routeId": "hyperdx-state",
+      "transport": "explicit-listener",
+      "protocol": "mongodb"
+    },
+    "title": "agg-dp → MongoDB",
+    "message": "서버 관측을 agg-dp에서 MongoDB(으)로 전달합니다. .agg Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "observability-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-06:0039",
+    "scenarioId": "S-06",
+    "sequence": 39,
+    "virtualTimeMs": 15600,
+    "kind": "replay.storage-distinguished",
+    "correlationId": "example-s-06-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "clickhouse",
+      "mongodb",
+      "hyperdx"
+    ],
+    "purpose": "replay",
+    "result": "simulated-success",
+    "messageKey": "replay.storage-distinguished",
+    "messageArgs": {},
+    "title": "Replay는 ClickHouse · 앱 상태는 MongoDB",
+    "message": "브라우저 로그·Replay 이벤트는 ClickHouse에 있습니다. MongoDB는 HyperDX의 사용자·대시보드 상태입니다. 합성 예시만 사용하며 방문자 DOM을 실제 수집하지 않습니다.",
+    "requirementRefs": [
+      "R-24",
+      "R-32",
+      "R-33",
+      "R-34"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {}
+  }
+]

@@ -1,0 +1,260 @@
+[
+  {
+    "schemaVersion": "1.0",
+    "id": "S-08:0001",
+    "scenarioId": "S-08",
+    "sequence": 1,
+    "virtualTimeMs": 400,
+    "kind": "data.migration-required",
+    "correlationId": "example-s-08-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "app-postgres"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "data.migration-required",
+    "messageArgs": {},
+    "title": "machine-b → machine-c 이관 필요",
+    "message": "원하는 배치만 바뀌었습니다. 원본 데이터는 원래 머신에 있으며 명시적인 이관 Job이 필요합니다.",
+    "requirementRefs": [
+      "R-14",
+      "R-22",
+      "R-73",
+      "R-74",
+      "R-75",
+      "R-76"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "configuration": {
+        "topology": "tiered",
+        "hybrid": false,
+        "bindings": {
+          "svc-a": "local-postgres",
+          "svc-b": "local-postgres"
+        },
+        "externalObjectStorage": false,
+        "externalWebRuntime": false,
+        "hostTelemetry": false,
+        "dataOrigins": {
+          "app-postgres": "machine-b"
+        },
+        "managementDisabled": [],
+        "additions": [],
+        "plugins": [],
+        "placements": {
+          "app-postgres": "machine-c"
+        },
+        "disabledConnections": [],
+        "detachedMemberships": []
+      },
+      "migration": "required",
+      "dataSourceHostId": "machine-b",
+      "dataTargetHostId": "machine-c",
+      "dataOrigins": {
+        "app-postgres": "machine-b"
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-08:0002",
+    "scenarioId": "S-08",
+    "sequence": 2,
+    "virtualTimeMs": 800,
+    "kind": "backup.exported",
+    "correlationId": "example-s-08-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "app-postgres"
+    ],
+    "purpose": "backup",
+    "result": "simulated-success",
+    "messageKey": "backup.exported",
+    "messageArgs": {},
+    "title": "제품별 일관성 있는 Export 생성",
+    "message": "원본 machine-b에서 PostgreSQL Export를 만드는 단계를 시뮬레이션합니다. A의 서버가 다른 머신의 Bind Mount를 로컬로 읽지 않습니다. 실행 중 파일 복사로 대신하지 않습니다.",
+    "requirementRefs": [
+      "R-14",
+      "R-22",
+      "R-73",
+      "R-74",
+      "R-75",
+      "R-76"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "backupExport": "simulated-created"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-08:0003",
+    "scenarioId": "S-08",
+    "sequence": 3,
+    "virtualTimeMs": 1200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-08-1",
+    "sourceEndpointId": "app-postgres.consistent-export",
+    "targetEndpointId": "backup-repository.upload",
+    "connectionId": "backup-upload",
+    "resourceIds": [
+      "app-postgres",
+      "backup-repository"
+    ],
+    "purpose": "backup",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "app-postgres",
+      "target": "backup-repository",
+      "networkId": null,
+      "routeId": "backup-upload",
+      "transport": "explicit-product-export",
+      "protocol": "artifact"
+    },
+    "title": "app-postgres → 백업 Repository",
+    "message": "백업 데이터을 app-postgres에서 백업 Repository(으)로 전달합니다. explicit-product-export. ",
+    "requirementRefs": [
+      "R-14",
+      "R-22",
+      "R-73",
+      "R-74",
+      "R-75",
+      "R-76"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-08:0004",
+    "scenarioId": "S-08",
+    "sequence": 4,
+    "virtualTimeMs": 1600,
+    "kind": "backup.uploaded",
+    "correlationId": "example-s-08-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "backup-repository",
+      "rustfs"
+    ],
+    "purpose": "backup",
+    "result": "simulated-success",
+    "messageKey": "backup.uploaded",
+    "messageArgs": {},
+    "title": "Repository 업로드",
+    "message": "기본 파일 저장소 RustFS와 백업 Repository는 별도입니다. 업로드 성공만으로 복원 성공을 표시하지 않습니다.",
+    "requirementRefs": [
+      "R-14",
+      "R-22",
+      "R-73",
+      "R-74",
+      "R-75",
+      "R-76"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "backupUpload": "simulated-uploaded"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-08:0005",
+    "scenarioId": "S-08",
+    "sequence": 5,
+    "virtualTimeMs": 2000,
+    "kind": "backup.restore-pending",
+    "correlationId": "example-s-08-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "app-postgres"
+    ],
+    "purpose": "backup",
+    "result": "simulated-success",
+    "messageKey": "backup.restore-pending",
+    "messageArgs": {},
+    "title": "복원 검증은 아직 대기",
+    "message": "별도 목적지에 복원하고 데이터 일관성을 검증하기 전까지는 restoreVerification=pending입니다.",
+    "requirementRefs": [
+      "R-14",
+      "R-22",
+      "R-73",
+      "R-74",
+      "R-75",
+      "R-76"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "restoreVerification": "pending"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-08:0006",
+    "scenarioId": "S-08",
+    "sequence": 6,
+    "virtualTimeMs": 2400,
+    "kind": "backup.restore-verified",
+    "correlationId": "example-s-08-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "app-postgres",
+      "backup-repository"
+    ],
+    "purpose": "backup",
+    "result": "simulated-success",
+    "messageKey": "backup.restore-verified",
+    "messageArgs": {},
+    "title": "합성 데이터로 복원 검증 단계 재생",
+    "message": "결정적 합성 데이터의 검증 단계를 재생했습니다. 실제 백업 파일·DB·머신을 검증한 결과가 아닙니다. 실제 이관 필요 상태는 유지합니다.",
+    "requirementRefs": [
+      "R-14",
+      "R-22",
+      "R-73",
+      "R-74",
+      "R-75",
+      "R-76"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "restoreVerification": "simulated-verified",
+      "migration": "required"
+    }
+  }
+]

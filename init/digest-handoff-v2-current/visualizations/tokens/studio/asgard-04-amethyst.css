@@ -1,0 +1,37 @@
+/* Asgard · Amethyst / 자수정
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-04-amethyst.html */
+:root {
+  color-scheme: dark;
+  --canvas: #181620;
+  --surface: #211E2C;
+  --raised: #2C283B;
+  --sidebar: #14121B;
+  --ink: #F1EDF9;
+  --muted: #B8AFCC;
+  --line: #393345;
+  --control: #827391;
+  --accent: #C8BAEF;
+  --soft: #372F4A;
+  --cta: #C6B7EB;
+  --on-cta: #302744;
+  --selection: #342D46;
+  --font-ui: 'SUIT', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 12px;
+  --radius-control: 9px;
+  --navigation-width: 188px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

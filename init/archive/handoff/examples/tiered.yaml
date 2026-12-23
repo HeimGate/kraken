@@ -1,0 +1,114 @@
+apiVersion: homeinfra/v1alpha1
+kind: Environment
+metadata:
+  name: home-tiered
+
+hosts:
+  machine-a:
+    address: 192.0.2.10
+    ssh:
+      user: infra
+      credentialRef: bootstrap/machine-a-ssh
+    swarmRole: manager
+  machine-b:
+    address: 192.0.2.20
+    ssh:
+      user: infra
+      credentialRef: bootstrap/machine-b-ssh
+    swarmRole: worker
+  machine-c:
+    address: 192.0.2.30
+    ssh:
+      user: infra
+      credentialRef: bootstrap/machine-c-ssh
+    swarmRole: worker
+
+topology:
+  preset: tiered
+  groups:
+    ops:
+      hosts: [machine-a]
+    platform:
+      hosts: [machine-b]
+    workloads:
+      hosts: [machine-c]
+
+platform:
+  preset: home-full
+  defaults:
+    replicas: 1
+  mesh:
+    provider: kuma
+    dataplaneMode: shared-gateway
+    controlNetwork: .mesh-control
+    transparentProxy: false
+  secrets:
+    provider: vault
+    storage: file
+  observability:
+    server: [prometheus, loki, tempo, grafana]
+    browser: clickstack
+    hostAgents: per-host
+
+management:
+  mode: auto
+  placement:
+    group: ops
+  network: .mgmt
+  access: vpn-only
+  domain: admin.example.com
+  routing:
+    via: mgmt-dp
+  providers:
+    redis: redisinsight
+    mongodb: mongo-express
+    postgres: pgadmin
+
+ingress:
+  placement:
+    group: platform
+  provider: cloudflare-tunnel
+  gateway: traefik
+  domain: example.com
+  credentialsSecretRef: ingress/cloudflare-tunnel
+
+storage:
+  local:
+    root: /srv/homeinfra
+    pinStatefulServices: true
+
+resources:
+  main-db:
+    kind: database
+    engine: postgresql
+    provider: self-hosted
+    lifecycle: managed
+    componentRef: app-postgres
+  uploads:
+    kind: object-storage
+    provider: rustfs
+    lifecycle: managed
+    componentRef: rustfs
+
+services:
+  svc-a:
+    runtime: swarm
+    placement:
+      group: workloads
+    network: .svc-a
+    image: registry.example.com/svc-a:1.0.0
+    route:
+      hostname: api.example.com
+    requires:
+      database:
+        protocol: postgresql
+        features: [transactions]
+    bindings:
+      database: main-db
+      objectStorage: uploads
+    bindingEnv:
+      database:
+        connectionString: DATABASE_URL
+      objectStorage:
+        endpoint: S3_ENDPOINT
+        bucket: S3_BUCKET

@@ -1,0 +1,50 @@
+{
+  "id": "example/acme-selfhosted",
+  "version": "1.0.0",
+  "pluginApiVersion": "1.0",
+  "name": "AcmeDB Example",
+  "engine": "acmedb",
+  "protocols": [
+    "acmedb"
+  ],
+  "features": [],
+  "implementationStatus": "descriptor-only",
+  "license": "가상 계약 예시 · 제품 없음",
+  "capabilities": {
+    "provision": true,
+    "reference": false,
+    "management": true,
+    "backup": false,
+    "restore": false
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "storageSize",
+      "credentialsSecretRef"
+    ],
+    "properties": {
+      "storageSize": {
+        "type": "string",
+        "title": "데이터 용량",
+        "minLength": 1
+      },
+      "credentialsSecretRef": {
+        "type": "string",
+        "title": "자격증명 Secret 참조",
+        "minLength": 1
+      }
+    }
+  },
+  "management": {
+    "type": "companion",
+    "adapter": "example/acme-admin",
+    "name": "Acme Admin (미구현)",
+    "sharing": "per-resource",
+    "networkId": "net-database",
+    "dpId": "database-dp",
+    "uiApi": false,
+    "websocket": "unsupported"
+  }
+}

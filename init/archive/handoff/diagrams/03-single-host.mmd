@@ -1,0 +1,20 @@
+flowchart TD
+    ADMIN["관리자"] --> VPN["WireGuard 접속"]
+    USER["서비스 사용자"] --> CF["Cloudflare Tunnel"]
+    subgraph HOST["머신 1대 · Single Host"]
+        SERVER["호스트 서비스 · Infra Server · 로컬 SQLite"]
+        MANAGER["Docker Engine · Swarm Manager"]
+        OPS["ops · .bastion · .mgmt"]
+        PLATFORM["platform · 공통 인프라 영역"]
+        WORK["workloads · .svc-* · 서비스 App"]
+        SERVER -.->|"배포 제어"| MANAGER
+        MANAGER -.-> OPS
+        MANAGER -.-> PLATFORM
+        MANAGER -.-> WORK
+        OPS -->|"정상 관리 경로"| SERVER
+        OPS -->|"제품 관리 경로"| PLATFORM
+        PLATFORM -->|"공개 게이트웨이 요청"| WORK
+        WORK -->|"인증 · DB · 수집"| PLATFORM
+    end
+    VPN --> OPS
+    CF --> PLATFORM

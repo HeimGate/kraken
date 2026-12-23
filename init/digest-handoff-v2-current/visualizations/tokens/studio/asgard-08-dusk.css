@@ -1,0 +1,37 @@
+/* Asgard · Dawn / 새벽
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-08-dusk.html */
+:root {
+  color-scheme: light;
+  --canvas: #F3EFFA;
+  --surface: #FEFCFF;
+  --raised: #EEE8F6;
+  --sidebar: #FAF7FE;
+  --ink: #3B324C;
+  --muted: #6D5F7B;
+  --line: #DED5E9;
+  --control: #9786AA;
+  --accent: #74599A;
+  --soft: #EAE1F5;
+  --cta: #E0D5F0;
+  --on-cta: #503B70;
+  --selection: #F0E9F9;
+  --font-ui: 'SUIT', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 10px;
+  --radius-control: 9px;
+  --navigation-width: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

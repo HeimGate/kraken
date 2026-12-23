@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-10-30T07:41:03.655Z",
+  "count": 10,
+  "errors": [],
+  "checks": [
+    {
+      "id": "railway",
+      "title": "Railway",
+      "source": "https://railway.com",
+      "imageLoaded": true
+    },
+    {
+      "id": "things",
+      "title": "Things",
+      "source": "https://culturedcode.com/things/",
+      "imageLoaded": true
+    },
+    {
+      "id": "mimestream",
+      "title": "Mimestream",
+      "source": "https://mimestream.com",
+      "imageLoaded": true
+    },
+    {
+      "id": "notion-calendar",
+      "title": "Notion Calendar",
+      "source": "https://www.notion.com/product/calendar",
+      "imageLoaded": true
+    },
+    {
+      "id": "framer",
+      "title": "Framer",
+      "source": "https://www.framer.com",
+      "imageLoaded": true
+    },
+    {
+      "id": "spline",
+      "title": "Spline",
+      "source": "https://spline.design",
+      "imageLoaded": true
+    },
+    {
+      "id": "liveblocks",
+      "title": "Liveblocks",
+      "source": "https://liveblocks.io",
+      "imageLoaded": true
+    },
+    {
+      "id": "lusion",
+      "title": "Lusion",
+      "source": "https://lusion.co",
+      "imageLoaded": true
+    },
+    {
+      "id": "apple-vision",
+      "title": "Apple Vision Pro",
+      "source": "https://www.apple.com/apple-vision-pro/",
+      "imageLoaded": true
+    },
+    {
+      "id": "nasa-solar",
+      "title": "NASA Eyes",
+      "source": "https://eyes.nasa.gov/apps/solar-system/",
+      "imageLoaded": true
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ]
+}

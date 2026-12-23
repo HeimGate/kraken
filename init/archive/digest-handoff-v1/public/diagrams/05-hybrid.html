@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>05-hybrid · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/05-hybrid.mmd?raw=1" download="05-hybrid.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 05-hybrid.mmd</div>
+      
+      <div class="document-prose"><h1>05-hybrid</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    subgraph SELF[&quot;자체 인프라 · Single Host 또는 Tiered&quot;]
+        SERVER[&quot;Infra Server · 설정 · 자원 연결&quot;]
+        APP[&quot;서비스 App&quot;]
+        LOCALDB[&quot;로컬 DB · 지정한 서비스에서 사용&quot;]
+        BACKUP[&quot;원본 데이터에 접근하는 백업 작업&quot;]
+        CONSOLE[&quot;.mgmt · 관리 목록&quot;]
+        APP --&gt; LOCALDB
+        SERVER -.-&gt; APP
+        SERVER -.-&gt; BACKUP
+        SERVER -.-&gt; CONSOLE
+    end
+    subgraph EXTERNAL[&quot;외부 서비스 · Swarm에 포함되지 않음&quot;]
+        DATABASE[&quot;외부 DB · 예: Supabase PostgreSQL&quot;]
+        OBJECT[&quot;기본 파일 저장소 · 예: S3&quot;]
+        REPO[&quot;백업 Repository · 예: S3 또는 Drive&quot;]
+        WEB[&quot;외부 실행 앱 · 예: Vercel&quot;]
+    end
+    APP --&gt;|&quot;선택한 자원 Binding&quot;| DATABASE
+    APP --&gt;|&quot;파일 저장 · 조회&quot;| OBJECT
+    BACKUP --&gt;|&quot;일관성 있는 백업본 업로드&quot;| REPO
+    WEB --&gt;|&quot;앱 API 요청&quot;| APP
+    CONSOLE --&gt;|&quot;외부 콘솔 링크&quot;| DATABASE
+    SERVER -.-&gt;|&quot;연결 · 지원하는 수명주기 작업&quot;| DATABASE
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

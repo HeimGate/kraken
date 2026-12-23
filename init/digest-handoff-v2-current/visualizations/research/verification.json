@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-10-30T02:43:56.104Z",
+  "errors": [],
+  "checks": [
+    {
+      "reference": "linear",
+      "image": "research/linear-ui.png",
+      "heading": "Linear"
+    },
+    {
+      "reference": "vercel",
+      "image": "research/vercel-site.png",
+      "heading": "Vercel · Geist"
+    },
+    {
+      "reference": "resend",
+      "image": "research/resend-site.png",
+      "heading": "Resend"
+    },
+    {
+      "reference": "raycast",
+      "image": "research/raycast-ui.png",
+      "heading": "Raycast"
+    },
+    {
+      "reference": "cosmos",
+      "image": "research/cosmos-site.png",
+      "heading": "Cosmos"
+    },
+    {
+      "palette": "silver",
+      "contrast": "표시한 배색의 명암비 · 본문 16.6:1 · 보조 글자 최소 6.9:1 · 강조 버튼 9.5:1. 구분선은 장식용이며 입력 경계에는 별도 border-control을 사용합니다."
+    },
+    {
+      "palette": "light",
+      "contrast": "표시한 배색의 명암비 · 본문 14.2:1 · 보조 글자 최소 4.8:1 · 강조 버튼 5.3:1. 구분선은 장식용이며 입력 경계에는 별도 border-control을 사용합니다."
+    },
+    {
+      "palette": "lilac",
+      "contrast": "표시한 배색의 명암비 · 본문 16.2:1 · 보조 글자 최소 7.1:1 · 강조 버튼 9.1:1. 구분선은 장식용이며 입력 경계에는 별도 border-control을 사용합니다."
+    },
+    {
+      "suitLoaded": true
+    },
+    {
+      "starsHidden": true
+    },
+    {
+      "download": "asgard-silver-proposal.css"
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "followup": {
+    "fontPathCorrected": true,
+    "alternateCaptures": [
+      "research/linear-site.png",
+      "research/raycast-site.png",
+      "research/cosmos-ui.png"
+    ],
+    "requestFailures": []
+  }
+}

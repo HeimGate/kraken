@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05090D">
+  <title>우주의 전당 — Asgard 06</title>
+  <meta name="description" content="은하수의 별빛과 아홉 세계의 연결로 표현한 아스가르드 작업 공간.">
+  <script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded');</script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="tokens/asgard-06-celestial-hall.css"><link rel="stylesheet" href="assets/showcase.css"><link rel="stylesheet" href="assets/celestial-hall.css">
+  <script defer src="assets/showcase.js"></script><script defer src="assets/celestial-hall.js"></script>
+</head>
+<body data-theme="celestial-hall" data-number="06" data-name="우주의 전당" data-english="Celestial Hall" data-fonts="Manrope / SUIT">
+  <div class="reviewbar"><span class="review-count">06 / 06</span><span class="review-name">우주의 전당</span><div class="review-actions"><a href="asgard-design-tokens.html">후보 비교</a><button data-show-tokens>디자인 토큰</button><button data-copy-css>CSS 복사</button></div></div>
+  <div class="app-shell cosmic-app">
+    <header class="cosmic-header">
+      <a class="cosmic-brand" href="#cosmic-home" aria-label="아스가르드 홈"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 1v32M1 17h32" stroke="currentColor" stroke-width="1.2"/><path d="m8 8 18 18M8 26 26 8" stroke="currentColor" stroke-width=".65"/><circle cx="17" cy="17" r="4.3" fill="currentColor"/></svg><span>asgard</span></a>
+      <nav aria-label="주 탐색"><a href="#cosmic-home" aria-current="page">관측소</a><a href="#cosmic-projects">프로젝트</a><a href="#cosmic-journal">기록</a></nav>
+      <div class="cosmic-account"><span class="cosmic-account-label">우리의 작업 공간</span><span class="avatar">서연</span></div>
+    </header>
+    <main id="cosmic-home">
+      <section class="cosmic-hero" aria-label="아홉 세계를 잇는 우주의 전당">
+        <canvas class="cosmic-sky" id="celestial-sky" aria-hidden="true"></canvas>
+        <div class="cosmic-scrim" aria-hidden="true"></div>
+        <div class="cosmic-copy"><h1>Asgard</h1><p class="cosmic-headline">서로의 세계가<br>하나로 이어지는 곳.</p><p class="cosmic-description">흩어진 생각과 함께 만드는 일들.<br>우리의 다음 세계를 열어보세요.</p><a class="button button-primary cosmic-enter" href="#cosmic-projects">작업 공간 열기<span aria-hidden="true">↗</span></a></div>
+        <div class="cosmic-realms" id="cosmic-realms" role="group" aria-label="아홉 세계 선택">
+          <button class="cosmic-realm" data-choose-world="아스가르드" data-realm="0" aria-label="아스가르드 선택" aria-pressed="true"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">아스가르드</span></button>
+          <button class="cosmic-realm" data-choose-world="미드가르드" data-realm="1" aria-label="미드가르드 선택" aria-pressed="false"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">미드가르드</span></button>
+          <button class="cosmic-realm" data-choose-world="알프헤임" data-realm="2" aria-label="알프헤임 선택" aria-pressed="false"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">알프헤임</span></button>
+          <button class="cosmic-realm" data-choose-world="바나헤임" data-realm="3" aria-label="바나헤임 선택" aria-pressed="false"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">바나헤임</span></button>
+          <button class="cosmic-realm" data-choose-world="요툰헤임" data-realm="4" aria-label="요툰헤임 선택" aria-pressed="false"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">요툰헤임</span></button>
+          <button class="cosmic-realm" data-choose-world="무스펠헤임" data-realm="5" aria-label="무스펠헤임 선택" aria-pressed="false"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">무스펠헤임</span></button>
+          <button class="cosmic-realm" data-choose-world="니플헤임" data-realm="6" aria-label="니플헤임 선택" aria-pressed="false"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">니플헤임</span></button>
+          <button class="cosmic-realm" data-choose-world="스바르트알프헤임" data-realm="7" aria-label="스바르트알프헤임 선택" aria-pressed="false"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">스바르트알프헤임</span></button>
+          <button class="cosmic-realm" data-choose-world="헬헤임" data-realm="8" aria-label="헬헤임 선택" aria-pressed="false"><span class="cosmic-realm-point"></span><span class="cosmic-realm-label">헬헤임</span></button>
+        </div>
+        <div class="cosmic-hero-foot"><div class="cosmic-observation"><span class="cosmic-live-point" aria-hidden="true"></span><label for="cosmic-world-select">선택한 세계</label><select id="cosmic-world-select" aria-label="관측할 세계"><option>아스가르드</option><option>미드가르드</option><option>알프헤임</option><option>바나헤임</option><option>요툰헤임</option><option>무스펠헤임</option><option>니플헤임</option><option>스바르트알프헤임</option><option>헬헤임</option></select></div><span class="cosmic-hero-caption">아홉 세계를 잇는 별의 흐름.</span><div class="cosmic-sky-controls"><button type="button" id="cosmic-dim" aria-pressed="false">별빛 줄이기</button><span aria-hidden="true"></span><button type="button" id="cosmic-pause" aria-pressed="false">움직임 끄기</button></div></div>
+        <p class="sr-only" id="cosmic-selection" role="status" aria-live="polite">아스가르드를 관측하고 있습니다.</p>
+      </section>
+      <div class="cosmic-workbench">
+        <section class="cosmic-projects" id="cosmic-projects">
+          <div class="cosmic-section-title"><div><span class="cosmic-section-context">우리의 작업 공간</span><h2>지금 이어가는 일</h2></div><button class="button button-primary" data-add-project><span aria-hidden="true">＋</span>새 프로젝트</button></div>
+          <div class="cosmic-list-toolbar"><div class="filter-group" aria-label="프로젝트 상태"><button class="filter-button" data-filter="all" aria-pressed="true">전체 <span data-count>3</span></button><button class="filter-button" data-filter="active" aria-pressed="false">진행 중</button><button class="filter-button" data-filter="done" aria-pressed="false">완료</button></div><label class="search-wrap"><span aria-hidden="true">⌕</span><input type="search" data-search placeholder="프로젝트 찾기" aria-label="프로젝트 찾기"></label></div>
+          <div data-project-list>
+            <article class="cosmic-project" data-project-item data-status="active"><span class="cosmic-project-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="12" ry="5" stroke="currentColor" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span><div class="grow"><button class="project-open" data-open-project data-project-title>아홉 세계 아카이브</button><p>세계의 이야기와 우리의 기록</p></div><span class="cosmic-project-date">10월 31일</span><span class="cosmic-project-status status-active" data-project-status>진행 중</span></article>
+            <article class="cosmic-project" data-project-item data-status="active"><span class="cosmic-project-symbol warm" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 24V16a11 11 0 0 1 22 0v8M11 24v-8a5 5 0 0 1 10 0v8" stroke="currentColor"/><path d="M3 26h26" stroke="currentColor"/></svg></span><div class="grow"><button class="project-open" data-open-project data-project-title>비프로스트 연결</button><p>서로 다른 작업 공간을 잇는 일</p></div><span class="cosmic-project-date">11월 04일</span><span class="cosmic-project-status status-active" data-project-status>진행 중</span></article>
+            <article class="cosmic-project" data-project-item data-status="done"><span class="cosmic-project-symbol pale" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="currentColor"/><path d="m11 16 3.5 3.5L22 12" stroke="currentColor"/></svg></span><div class="grow"><button class="project-open" data-open-project data-project-title>첫 번째 항해</button><p>함께 시작한 날의 기록</p></div><span class="cosmic-project-date">10월 26일</span><span class="cosmic-project-status status-done" data-project-status>완료</span></article>
+          </div><p class="empty-state" data-empty-state hidden>찾는 프로젝트가 없습니다.</p>
+        </section>
+        <aside class="cosmic-journal" id="cosmic-journal"><div class="cosmic-journal-heading"><h2>관측 기록</h2><span>10월 29일</span></div><article><span class="cosmic-journal-star" aria-hidden="true"></span><div><p>아홉 세계 아카이브에<br>새로운 기록이 도착했습니다.</p><span>서연 · 23분 전</span></div></article><article><span class="cosmic-journal-star warm" aria-hidden="true"></span><div><p>첫 번째 항해를 마쳤습니다.<br>다음 연결을 준비하고 있습니다.</p><span>민수 · 어제</span></div></article><div class="cosmic-team"><div class="avatar-stack"><span class="avatar">서</span><span class="avatar">민</span><span class="avatar">윤</span></div><span>각자의 자리에서, 같은 세계를 만드는 중.</span></div></aside>
+      </div>
+      <footer class="cosmic-footer"><span>Asgard</span><p>우리의 일들이 하나의 별자리로.</p><button data-show-tokens>디자인 토큰 보기</button></footer>
+    </main>
+  </div>
+  <template data-project-template><article class="cosmic-project" data-project-item data-status="active"><span class="cosmic-project-symbol" aria-hidden="true">◇</span><div class="grow"><button class="project-open" data-open-project data-project-title></button><p>새롭게 이어지는 프로젝트</p></div><span class="cosmic-project-date">방금 추가</span><span class="cosmic-project-status status-active" data-project-status>진행 중</span></article></template>
+</body></html>

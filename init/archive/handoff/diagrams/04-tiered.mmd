@@ -1,0 +1,29 @@
+flowchart TD
+    ADMIN["관리자"] --> MGMT
+    USER["서비스 사용자"] --> EDGE
+    subgraph A["머신 A · ops"]
+        SERVER["Infra Server · SQLite · 호스트 서비스"]
+        MANAGER["Docker Engine · Swarm Manager"]
+        MGMT[".bastion · .mgmt · WireGuard · 관리 앱"]
+        MGMT -->|"관리 API"| SERVER
+        SERVER -.->|"배포 제어"| MANAGER
+    end
+    subgraph B["머신 B · platform · Swarm Worker"]
+        EDGE[".edge · cloudflared · 공개용 Traefik · edge-dp"]
+        CORE[".auth-secret · .database · 인증 · DB · 저장소"]
+        CONTROL[".mesh-control · Kuma CP · 전용 PostgreSQL"]
+        OBS[".agent · .agg · 수집 · 관측 저장소"]
+    end
+    subgraph C["머신 C · workloads · Swarm Worker"]
+        APPS[".svc-* · 서비스 App · 영역별 공유 svc-dp"]
+    end
+    MANAGER -.->|"Swarm 스케줄링"| CORE
+    MANAGER -.->|"Swarm 스케줄링"| APPS
+    EDGE -->|"서비스 요청"| APPS
+    EDGE -->|"로그인 요청"| CORE
+    EDGE -->|"브라우저 수집 데이터"| OBS
+    APPS -->|"인증 · 데이터 요청"| CORE
+    APPS -->|"로그 · 트레이스"| OBS
+    MGMT -->|"관리 경로"| CORE
+    MGMT -->|"조회"| OBS
+    SERVER -.->|"Kuma 설정"| CONTROL

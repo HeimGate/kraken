@@ -1,0 +1,21 @@
+import { useState } from 'react';
+import { Braces, ChevronDown, Clock3, Pause, Play, RotateCcw, SkipBack, SkipForward, TriangleAlert } from 'lucide-react';
+import type { Scenario, SimEvent, SimulationState } from '../core/types.ts';
+import { purposeLabel } from '../core/simulation.ts';
+
+export function Player({ scenario, events, state, playing, onPlay, onStep, onReset, onScenario, speed, onSpeed }: { scenario: Scenario; events: SimEvent[]; state: SimulationState; playing: boolean; onPlay: () => void; onStep: (step: number) => void; onReset: () => void; onScenario: () => void; speed: number; onSpeed: (speed: number) => void }) {
+  const [showJson, setShowJson] = useState(false);
+  const [showSteps, setShowSteps] = useState(false);
+  const event = state.currentEvent;
+  return <section className="player" aria-label="시나리오 재생기">
+    <div className="player-header"><button className="scenario-selector" onClick={onScenario}><span className="scenario-symbol"><Play size={12} fill="currentColor" /></span><span><strong>{scenario.title}</strong><small>{scenario.id} · 결정적 시뮬레이션</small></span><ChevronDown size={14} /></button><div className="player-meta"><span><Clock3 size={12} />가상 시간 {((event?.virtualTimeMs ?? 0) / 1000).toFixed(1)}s</span><button className="text-button" onClick={() => setShowSteps(!showSteps)}>{showSteps ? '단계 접기' : '모든 단계'}</button><button className={`icon-button ${showJson ? 'active' : ''}`} aria-label="이벤트 JSON 보기" onClick={() => setShowJson(!showJson)}><Braces size={16} /></button></div></div>
+    <div className="timeline" aria-label="단계 타임라인">{events.map((e, i) => <button key={e.id} title={`${i + 1}. ${e.title}`} aria-label={`${i + 1}단계: ${e.title}`} aria-current={state.step === i + 1 ? 'step' : undefined} className={`${state.step > i ? 'complete' : ''} ${state.step === i + 1 ? 'current' : ''} ${e.result === 'failed' ? 'failure' : ''}`} onClick={() => onStep(i + 1)} />)}</div>
+    {!state.controlAvailable && <div className="control-impact" role="status"><span>제어 API · 중단</span><span>기존 서비스 요청 · 유지</span><small>구성된 서비스·네트워크 유지 가정</small></div>}
+    <div className="player-bottom"><div className="transport-controls"><button className="icon-button" aria-label="초기화" onClick={onReset}><RotateCcw size={16} /></button><button className="icon-button" aria-label="이전 단계" disabled={state.step === 0} onClick={() => onStep(state.step - 1)}><SkipBack size={16} /></button><button className="play-button" aria-label={playing ? '일시정지' : '재생'} onClick={onPlay}>{playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}</button><button className="icon-button" aria-label="다음 단계" disabled={state.step === events.length} onClick={() => onStep(state.step + 1)}><SkipForward size={16} /></button><select aria-label="재생 속도" value={speed} onChange={e => onSpeed(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={0.5}>0.5×</option></select></div>
+      <div className={`event-description ${event?.result === 'failed' ? 'event-error' : ''}`} aria-live="polite"><div><span className="event-step" data-testid="current-step">{String(state.step).padStart(2, '0')}<small> / {String(events.length).padStart(2, '0')}</small></span>{event?.result === 'failed' ? <TriangleAlert size={14} /> : <span className="event-dot" />}<strong data-testid="event-title">{event?.title ?? '요청의 출발점에서 시작해 보세요'}</strong>{event && <span className={`purpose-pill ${event.purpose}`}>{purposeLabel(event.purpose)}</span>}</div><p data-testid="event-message">{event?.message ?? scenario.learningGoal}</p></div>
+    </div>
+    {showJson && <pre className="json-view event-json" data-testid="event-json">{JSON.stringify(event ?? { simulatedStatus: 'ready', step: 0, simulationOnly: true }, null, 2)}</pre>}
+    {showSteps && <ol className="step-list">{events.map((e, i) => <li key={e.id}><button className={state.step === i + 1 ? 'active' : ''} onClick={() => onStep(i + 1)}><span>{i + 1}</span>{e.title}<small>{e.kind}</small></button></li>)}</ol>}
+    {state.migration === 'required' && <div className="player-state-note"><TriangleAlert size={12} />데이터 이관 필요{state.backupExport !== 'not-started' && ` · Export: ${state.backupExport} · Upload: ${state.backupUpload} · Restore: ${state.restoreVerification}`}</div>}
+  </section>;
+}

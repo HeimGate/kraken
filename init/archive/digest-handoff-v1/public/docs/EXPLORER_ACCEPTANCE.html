@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>Explorer 웹사이트 검수 기준 · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/docs/EXPLORER_ACCEPTANCE.md?raw=1" download="EXPLORER_ACCEPTANCE.md">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout">
+    <aside class="document-toc"><strong>이 문서의 내용</strong><nav aria-label="문서 목차"><a class="toc-depth-2" href="#section-2">검증 방식</a></nav></aside>
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / EXPLORER_ACCEPTANCE.md</div>
+      <details class="mobile-toc"><summary>목차 보기</summary><nav aria-label="모바일 문서 목차"><a class="toc-depth-2" href="#section-2">검증 방식</a></nav></details>
+      <div class="document-prose"><h1 id="section-1">Explorer 웹사이트 검수 기준</h1>
+<p>이 문서는 설명·시뮬레이션 사이트의 검수다. 기존 A-ID는 실제 관리 툴과 인프라 자동화의 검수이며, W-ID 통과만으로 그 구현이 완료된 것은 아니다.</p>
+<div class="document-table" tabindex="0" role="region" aria-label="문서 표"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>합격 조건</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>W-01</td>
+<td>첫 화면에서 A/B/C 역할, 현재 토폴로지, 그래프의 시작 위치와 요청 재생 동작을 확인할 수 있다.</td>
+</tr>
+<tr>
+<td>W-02</td>
+<td>Single Host/Tiered 전환 시 같은 논리 자원 ID를 유지한다. 호스트별 수집기처럼 배치 의존 자원은 규칙에 따라 재계산한다.</td>
+</tr>
+<tr>
+<td>W-03</td>
+<td>두 토폴로지 모두에서 Hybrid를 사용할 수 있고 선택하지 않은 DB까지 외부화되지 않는다.</td>
+</tr>
+<tr>
+<td>W-04</td>
+<td>영역을 펼치고 접어도 실제 실행 자원 수가 달라지지 않는다. CP의 GUI/API/xDS와 DP의 여러 Listener를 별도 인스턴스로 세지 않는다.</td>
+</tr>
+<tr>
+<td>W-05</td>
+<td>노드와 연결을 선택하면 해당 host/network/endpoint/purpose/requirement를 설명과 JSON 양쪽에서 같은 내용으로 확인한다.</td>
+</tr>
+<tr>
+<td>W-06</td>
+<td>S-02의 재생/정지/이전/다음/초기화가 동작하고 그래프·설명·이벤트 JSON의 현재 단계가 일치한다.</td>
+</tr>
+<tr>
+<td>W-07</td>
+<td>같은 입력의 반복 실행과 Snapshot 재실행이 같은 이벤트 순서와 최종 상태를 만든다.</td>
+</tr>
+<tr>
+<td>W-08</td>
+<td>선택한 경로의 연결을 끊으면 해당 전제조건에서 실패한다. 존재하지 않는 선을 따라 성공 애니메이션을 재생하지 않는다.</td>
+</tr>
+<tr>
+<td>W-09</td>
+<td>Redis 등 Companion과 Vault/RustFS Embedded를 추가할 때 관리 앱·경로·메뉴 차이가 모델과 화면에 반영된다.</td>
+</tr>
+<tr>
+<td>W-10</td>
+<td>관리 기능 해제 후 원본 DB가 유지되고 공유 도구에 남은 대상이 있으면 도구도 유지된다.</td>
+</tr>
+<tr>
+<td>W-11</td>
+<td>mgmt-dp 경유 CP 관리 요청과 DP의 직접 xDS 연결을 구분하며 미검증 가정을 표시한다.</td>
+</tr>
+<tr>
+<td>W-12</td>
+<td>DB Provider 변경 시 Binding과 관리 방식의 Diff를 표시하고 호환되지 않는 프로토콜은 오류로 처리한다. 자동 데이터 이관으로 표시하지 않는다.</td>
+</tr>
+<tr>
+<td>W-13</td>
+<td>플러그인 Descriptor를 추가하면 Schema 기반 폼과 지원 기능이 반영된다. Descriptor-only 예제를 실제 배포 지원으로 표시하지 않는다.</td>
+</tr>
+<tr>
+<td>W-14</td>
+<td>서버 로그/트레이스/메트릭과 브라우저 Replay 경로를 구분하고 MongoDB를 Replay 저장소로 표시하지 않는다.</td>
+</tr>
+<tr>
+<td>W-15</td>
+<td>Infra Server 중단 시나리오에서 제어 작업과 기존 서비스 요청의 영향을 명시한 가정에 따라 따로 표시한다.</td>
+</tr>
+<tr>
+<td>W-16</td>
+<td>상태를 가진 DB를 다른 호스트로 옮기면 이관 필요 상태가 발생한다. Export·업로드·복원 검증 상태가 서로 구분된다.</td>
+</tr>
+<tr>
+<td>W-17</td>
+<td>/agent/manifest.json의 참조가 모두 존재한다. 모델·시나리오·이벤트 예제를 각 JSON Schema로 검증한다.</td>
+</tr>
+<tr>
+<td>W-18</td>
+<td>UI에 추가한 구성 변경이 Agent Export와 Snapshot에 동일하게 반영된다. Agent 전용 JSON을 별도로 하드코딩하지 않는다.</td>
+</tr>
+<tr>
+<td>W-19</td>
+<td>공유 링크와 Snapshot Import로 현재 관점·선택 요소·시나리오·단계를 재현한다.</td>
+</tr>
+<tr>
+<td>W-20</td>
+<td>키보드로 탐색·단계 이동이 가능하고, 색상 외 라벨/패턴으로 선의 의미를 구분한다. 작은 화면에서도 목록·단계 보기가 읽힌다.</td>
+</tr>
+<tr>
+<td>W-21</td>
+<td>시뮬레이션 실행 시 실제 Docker/DB/외부 제공자에 변경 요청을 보내지 않는다. 관리 도구 링크를 실서비스 접속으로 위장하지 않는다.</td>
+</tr>
+<tr>
+<td>W-22</td>
+<td>PRODUCT_SPEC과 D-01~D-13에서 정의한 배치·연결·단일 인스턴스·공유 DP 제약을 모델과 대조한 확인표가 있다.</td>
+</tr>
+</tbody></table>
+</div><h2 id="section-2">검증 방식</h2>
+<ul>
+<li>모델 참조 무결성·배치 규칙·자원 개수·기능 호환성은 순수 모듈 테스트로 검증한다.</li>
+<li>대표 시나리오의 예상 이벤트와 실패 케이스는 Contract Test로 검증한다.</li>
+<li>모드 변경·노드 선택·재생 제어·Import/Export는 브라우저에서 실제로 조작해 검증한다.</li>
+<li>실제 제품 검증과 시뮬레이션 검증 결과는 별도 항목으로 기록한다.</li>
+</ul>
+</div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

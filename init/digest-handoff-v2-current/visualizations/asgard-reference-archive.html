@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Asgard 디자인 리서치</title>
+  <meta name="description" content="실제 사이트 15곳의 화면과 아스가르드에 적용할 배색을 비교합니다. 새로운 레퍼런스 10곳을 추가했습니다.">
+  <link rel="stylesheet" href="research/reference-study.css">
+  <script defer src="research/reference-study.js"></script>
+</head>
+<body>
+  <header class="page-header"><a class="brand" href="#">Asgard <span>디자인 리서치</span></a><a href="asgard-design-tokens.html">이전 시안 보기</a></header>
+  <main>
+    <div class="intro">
+      <h1>차분하되, 흐릿하지 않게.</h1>
+      <p>실제 사이트의 화면·서체·색상 사용을 조사했습니다.<br class="desktop-break"> 아스가르드에는 중성 회색을 바탕으로 맑은 별빛 색을 조금만 더하는 방향을 제안합니다.</p>
+      <span class="research-date">2026. 10. 30. 확인 · 레퍼런스 10곳 추가, 총 15곳 · 공개 웹 화면 기준</span>
+    </div>
+
+    <section aria-labelledby="reference-title" class="reference-section">
+      <div class="section-heading"><h2 id="reference-title">실제 사이트에서 가져올 점</h2><p>사이트 이름을 선택하면 캡처와 관찰 내용이 바뀝니다.</p></div>
+      <p class="reference-group-label">이번에 추가한 10곳</p>
+      <div class="reference-tabs new-references" role="group" aria-label="추가한 레퍼런스 10곳">
+        <button type="button" data-reference="railway" aria-pressed="true">Railway</button>
+        <button type="button" data-reference="things" aria-pressed="false">Things</button>
+        <button type="button" data-reference="mimestream" aria-pressed="false">Mimestream</button>
+        <button type="button" data-reference="notion-calendar" aria-pressed="false">Notion Calendar</button>
+        <button type="button" data-reference="framer" aria-pressed="false">Framer</button>
+        <button type="button" data-reference="spline" aria-pressed="false">Spline</button>
+        <button type="button" data-reference="liveblocks" aria-pressed="false">Liveblocks</button>
+        <button type="button" data-reference="lusion" aria-pressed="false">Lusion</button>
+        <button type="button" data-reference="apple-vision" aria-pressed="false">Apple Vision Pro</button>
+        <button type="button" data-reference="nasa-solar" aria-pressed="false">NASA Eyes</button>
+      </div>
+      <details class="earlier-references"><summary>먼저 조사한 5곳도 보기</summary><div class="reference-tabs" role="group" aria-label="이전에 조사한 레퍼런스 5곳">
+        <button type="button" data-reference="linear" aria-pressed="false">Linear</button>
+        <button type="button" data-reference="vercel" aria-pressed="false">Vercel</button>
+        <button type="button" data-reference="resend" aria-pressed="false">Resend</button>
+        <button type="button" data-reference="raycast" aria-pressed="false">Raycast</button>
+        <button type="button" data-reference="cosmos" aria-pressed="false">Cosmos</button>
+      </div></details>
+      <div class="reference-layout">
+        <figure class="reference-figure">
+          <a id="capture-link" href="research/railway-site.png" target="_blank" rel="noopener" aria-label="Railway 캡처 크게 보기"><img id="reference-image" src="research/railway-site.png" alt="별이 있는 밤하늘과 어두운 프로젝트 화면을 사용하는 Railway 홈페이지" width="1440" height="1000"></a>
+          <figcaption><span id="capture-caption">Railway 공식 홈페이지</span><button type="button" id="alternate-capture" hidden>다른 화면 보기</button></figcaption>
+        </figure>
+        <div class="reference-notes" aria-live="polite">
+          <h3 id="reference-name">Railway</h3>
+          <p class="reference-lead" id="reference-lead">밤하늘의 분위기와 실제 인프라 작업 화면이 함께 보인다.</p>
+          <dl id="reference-details"></dl>
+          <a id="source-link" class="source-link" href="https://railway.com" target="_blank" rel="noopener">공식 자료 열기 <span aria-hidden="true">↗</span></a>
+          <p class="source-scope" id="source-scope"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagnosis" aria-labelledby="diagnosis-title">
+      <h2 id="diagnosis-title">기존 시안에서 바꿀 것</h2>
+      <div class="diagnosis-grid">
+        <div><h3>내용보다 먼저 보이는 장식</h3><p>거대한 Asgard 제목, 은하수, 추상적인 문구가 한꺼번에 주인공이 됐습니다. 실제 작업 화면은 제목과 장식의 비중을 줄이고, 서비스·환경·작업을 먼저 보여줍니다.</p></div>
+        <div><h3>회색에 섞인 여러 색</h3><p>황동·올리브·크림·살구가 섞이면서 원한 것보다 탁하고 따뜻해졌습니다. 새 배색은 중성 회색과 청색 또는 보라색 한 계열로 좁힙니다.</p></div>
+        <div><h3>각자 다른 서체의 성격</h3><p>명조·좁은 영문체·넓은 디스플레이체를 교체하는 것만으로는 일관성이 생기지 않습니다. 한글과 영문을 한 패밀리로 맞추고 크기와 굵기로 구분합니다.</p></div>
+      </div>
+    </section>
+
+    <section class="palette-section" aria-labelledby="palette-title">
+      <div class="section-heading"><h2 id="palette-title">같은 화면에서 배색 비교</h2><p>아래 값은 조사 내용을 바탕으로 만든 제안입니다. 다른 사이트의 공식 토큰이 아닙니다.</p></div>
+      <div class="palette-tabs" role="group" aria-label="배색 선택">
+        <button type="button" data-palette="silver" aria-pressed="true"><span class="palette-dots" aria-hidden="true"><i style="background:#101114"></i><i style="background:#B7C9EB"></i><i style="background:#EFF0F4"></i></span><span>그라파이트 + 아이스블루 <small>추천</small></span></button>
+        <button type="button" data-palette="light" aria-pressed="false"><span class="palette-dots" aria-hidden="true"><i style="background:#F7F8FC"></i><i style="background:#EAF0FC"></i><i style="background:#526BA2"></i></span><span>백색 + 옅은 청색</span></button>
+        <button type="button" data-palette="lilac" aria-pressed="false"><span class="palette-dots" aria-hidden="true"><i style="background:#141319"></i><i style="background:#C7C0EC"></i><i style="background:#F1EFF6"></i></span><span>차콜 + 연보라</span></button>
+      </div>
+      <div class="specimen-toolbar"><span>배색 비교용 인프라 콘솔 예시</span><div><label for="font-choice">서체</label><select id="font-choice"><option value="pretendard">Pretendard</option><option value="suit">SUIT</option><option value="system">시스템 서체</option></select><label class="star-option"><input id="star-toggle" type="checkbox" checked>별빛</label></div></div>
+      <div class="specimen" id="specimen" data-palette="silver">
+        <aside class="specimen-sidebar">
+          <div class="app-brand">asgard</div>
+          <div class="workspace-name">홈 인프라</div>
+          <div class="specimen-nav" aria-label="화면 구성 예시"><span>개요</span><span class="selected">서비스 <b>12</b></span><span>서버 <b>3</b></span><span>작업</span><span>설정</span></div>
+          <div class="sidebar-footer"><span class="user-avatar">H</span><span>Home workspace</span></div>
+        </aside>
+        <div class="specimen-content">
+          <div class="specimen-top"><span>홈 인프라 <span class="slash">/</span> 서비스</span><span class="sample-label">예시 화면</span></div>
+          <div class="specimen-heading"><div class="starfield" id="starfield" aria-hidden="true"></div><div class="heading-copy"><h3>서비스</h3><p>등록된 서비스와 연결 상태를 확인합니다.</p></div><span class="sample-action">서비스 추가</span></div>
+          <div class="list-controls"><span class="list-tab">전체 서비스 <b>12</b></span><span class="list-count">최근 확인 14:32</span></div>
+          <div class="service-list">
+            <div class="service-row"><span class="service-mark">T</span><div class="service-name">Traefik <small>외부 요청 라우팅</small></div><span class="service-host">platform-01</span><span class="service-state"><span aria-hidden="true">●</span> 실행 중</span></div>
+            <div class="service-row"><span class="service-mark">K</span><div class="service-name">Keycloak <small>인증과 접근 관리</small></div><span class="service-host">platform-01</span><span class="service-state"><span aria-hidden="true">●</span> 실행 중</span></div>
+            <div class="service-row"><span class="service-mark">P</span><div class="service-name">PostgreSQL <small>애플리케이션 데이터</small></div><span class="service-host">platform-01</span><span class="service-state"><span aria-hidden="true">●</span> 실행 중</span></div>
+            <div class="service-row"><span class="service-mark">G</span><div class="service-name">Grafana <small>지표와 대시보드</small></div><span class="service-host">ops-01</span><span class="service-state neutral"><span aria-hidden="true">○</span> 확인 중</span></div>
+          </div>
+          <div class="specimen-footer"><span>최근 작업</span><p><span class="completion-mark" aria-hidden="true">✓</span> PostgreSQL 백업 완료 <small>12분 전</small></p></div>
+        </div>
+      </div>
+      <div class="palette-summary"><p id="palette-description"></p><button type="button" id="download-tokens">이 배색의 CSS 저장</button></div>
+      <dl id="swatches" class="swatches" aria-live="polite"></dl>
+      <p id="contrast-note" class="contrast-note"></p>
+    </section>
+
+    <section class="application" aria-labelledby="application-title">
+      <h2 id="application-title">아스가르드에 적용하는 기준</h2>
+      <div class="application-grid">
+        <div><h3>색을 옅게, 글자는 선명하게</h3><p>큰 면은 중성 회색으로 둡니다. 선택 상태·링크·별빛에 청색이나 보라색을 작게 사용합니다. 글자까지 투명하게 만들지는 않습니다.</p></div>
+        <div><h3>우주 표현은 비어 있는 곳에</h3><p>메인 비주얼에는 깊이와 빛의 밀도를 살릴 수 있습니다. 작업 화면에서는 제목 옆 빈 공간, 로딩, 환경 지도 등으로 범위를 좁힙니다. 본문 뒤에 별을 깔지 않습니다.</p></div>
+        <div><h3>신화는 이름과 구조에 담기</h3><p>환경 사이의 연결에는 비프로스트, 기록에는 미미르 같은 모티프를 활용할 수 있습니다. 사용자가 바로 이해할 수 있는 기능 이름을 함께 표기합니다.</p></div>
+        <div><h3>서체 한 종류부터 검증</h3><p>Pretendard 400·500·600으로 한글과 영문을 맞췄습니다. 본문 15px, 보조 정보 13px, 화면 제목 24px를 출발점으로 제안합니다.</p><a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">서체 공식 자료</a></div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>공식 사이트의 공개 화면을 직접 캡처해 비교했습니다. 관찰과 적용 제안을 구분해 기재했습니다.</span><a href="#">맨 위로</a></footer>
+  </main>
+</body>
+</html>

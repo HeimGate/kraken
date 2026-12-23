@@ -1,0 +1,247 @@
+{
+  "title": "Raycast - Your shortcut to everything",
+  "url": "https://www.raycast.com/",
+  "fonts": [
+    [
+      "Inter, \"Inter Fallback\", sans-serif",
+      1994
+    ],
+    [
+      "\"SF Pro Text\", \"SF Pro Icons\", Inter, \"Inter Fallback\"",
+      522
+    ],
+    [
+      "\"SF Pro\"",
+      37
+    ],
+    [
+      "GeistMono, ui-monospace, SFMono-Regular, \"Roboto Mono\", Menlo, Monaco, \"Liberation Mono\", \"DejaVu Sans Mono\", \"Courier New\", monospace",
+      31
+    ],
+    [
+      "Inter, \"Inter Fallback\"",
+      4
+    ],
+    [
+      "jetBrainsMono, \"jetBrainsMono Fallback\", Menlo, Monaco, Courier, monospace",
+      1
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(255, 255, 255)",
+      1854
+    ],
+    [
+      "rgb(106, 107, 108)",
+      174
+    ],
+    [
+      "rgb(156, 156, 157)",
+      137
+    ],
+    [
+      "rgba(255, 255, 255, 0.6)",
+      101
+    ],
+    [
+      "rgba(255, 255, 255, 0.4)",
+      67
+    ],
+    [
+      "rgb(230, 230, 230)",
+      51
+    ],
+    [
+      "rgb(67, 67, 69)",
+      49
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgba(255, 255, 255, 0.05)",
+      104
+    ],
+    [
+      "rgb(255, 255, 255)",
+      96
+    ],
+    [
+      "rgba(255, 255, 255, 0.1)",
+      29
+    ],
+    [
+      "rgb(67, 67, 69)",
+      18
+    ],
+    [
+      "rgb(8, 9, 12)",
+      6
+    ],
+    [
+      "rgb(230, 230, 230)",
+      5
+    ],
+    [
+      "rgba(255, 255, 255, 0.02)",
+      5
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Your shortcut to everything.",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "64px"
+    },
+    {
+      "text": "Take shortcuts, not detours.",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "20px"
+    },
+    {
+      "text": "It’s not about saving time.",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "20px"
+    },
+    {
+      "text": "There’s an extension for that.",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "20px"
+    },
+    {
+      "text": "Meet your new virtual assistant",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "32px"
+    },
+    {
+      "text": "Built for professionals like you.",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "20px"
+    },
+    {
+      "text": "Don't repeat yourself.",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "20px"
+    },
+    {
+      "text": "Stay in the loop.",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "20px"
+    },
+    {
+      "text": "Take the short way.",
+      "font": "Inter, \"Inter Fallback\", sans-serif",
+      "size": "20px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "Frame Background Image",
+      "src": "https://www.raycast.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2FfeatureBackground.3bxd817ow3sdx.png&w=1920&q=100",
+      "width": 1793,
+      "height": 1011
+    },
+    {
+      "alt": "Introducing Raycast Focus",
+      "src": "https://i.ytimg.com/vi/NZwqx_dS-k0/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "Mastering Quicklinks in Raycast",
+      "src": "https://i.ytimg.com/vi/W9FPWzorLyI/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "Raycast Notes is Finally Out",
+      "src": "https://i.ytimg.com/vi/6knS3y39f7k/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "We Tested Apple's New Window Management Against Raycast",
+      "src": "https://i.ytimg.com/vi/A4bewhG4724/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "You MUST change these Raycast settings ⚙️",
+      "src": "https://i.ytimg.com/vi/yR2hnn7Ghko/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "101 Things You Can Do With Raycast",
+      "src": "https://i.ytimg.com/vi/NuIpZoQwuVY/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "7 more Raycast tricks to level up your productivity",
+      "src": "https://i.ytimg.com/vi/qobDloop1bg/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "Kitze shows Pedro his Raycast setup in Barcelona",
+      "src": "https://i.ytimg.com/vi/HDQIvbLCF7Y/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "12 months of Raycast Pro 🎉",
+      "src": "https://i.ytimg.com/vi/_DxukQdW1yg/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "Max Stoiber Owns His Workflow with Raycast",
+      "src": "https://i.ytimg.com/vi/m5MDv9qwhU8/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "Introducing Raycast AI Presets",
+      "src": "https://i.ytimg.com/vi/4Hi21ZpdrOc/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "All About Raycast Snippets: Stop Repeating Yourself!",
+      "src": "https://i.ytimg.com/vi/_P1b00n12PU/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "Introducing a revamped AI Chat",
+      "src": "https://i.ytimg.com/vi/RFwumqHLc8Y/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "He's a Raycast newbie. What can he do?",
+      "src": "https://i.ytimg.com/vi/OHuLnaY7Nxs/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "How we built the best emoji picker 🤖",
+      "src": "https://i.ytimg.com/vi/Xc262WTsZoU/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "What's in Wes Bos's Raycast",
+      "src": "https://i.ytimg.com/vi/UUPStiOLKlU/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "alt": "9 hidden Raycast tricks to up your game",
+      "src": "https://i.ytimg.com/vi/9KvmDCy23g0/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+    }
+  ]
+}

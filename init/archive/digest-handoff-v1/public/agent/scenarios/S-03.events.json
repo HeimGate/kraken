@@ -1,0 +1,518 @@
+[
+  {
+    "schemaVersion": "1.0",
+    "id": "S-03:0001",
+    "scenarioId": "S-03",
+    "sequence": 1,
+    "virtualTimeMs": 400,
+    "kind": "resource.added",
+    "correlationId": "example-s-03-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "demo-redis"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "resource.added",
+    "messageArgs": {},
+    "title": "Redis 자원 추가",
+    "message": "원본 자원과 관리 기능을 별도로 모델링합니다. 아직 관리 경로를 만들지 않았습니다.",
+    "requirementRefs": [
+      "R-50",
+      "R-51",
+      "R-54",
+      "R-56",
+      "R-57"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "configuration": {
+        "topology": "tiered",
+        "hybrid": false,
+        "bindings": {
+          "svc-a": "local-postgres",
+          "svc-b": "local-postgres"
+        },
+        "externalObjectStorage": false,
+        "externalWebRuntime": false,
+        "hostTelemetry": false,
+        "dataOrigins": {},
+        "managementDisabled": [
+          "demo-redis"
+        ],
+        "additions": [
+          {
+            "id": "demo-redis",
+            "pluginId": "builtin/redis",
+            "config": {
+              "storageSize": "10GiB",
+              "credentialsSecretRef": "example/credential-reference"
+            }
+          }
+        ],
+        "plugins": [],
+        "placements": {},
+        "disabledConnections": [],
+        "detachedMemberships": []
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-03:0002",
+    "scenarioId": "S-03",
+    "sequence": 2,
+    "virtualTimeMs": 800,
+    "kind": "management.derived",
+    "correlationId": "example-s-03-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "demo-redis",
+      "admin-redisinsight"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "management.derived",
+    "messageArgs": {},
+    "title": "companion 관리 계획 생성",
+    "message": "Redis Insight은 ops/.mgmt에서 실행됩니다. 공유 여부는 어댑터의 multi-target 계약으로 결정합니다.",
+    "requirementRefs": [
+      "R-50",
+      "R-51",
+      "R-54",
+      "R-56",
+      "R-57"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "configuration": {
+        "topology": "tiered",
+        "hybrid": false,
+        "bindings": {
+          "svc-a": "local-postgres",
+          "svc-b": "local-postgres"
+        },
+        "externalObjectStorage": false,
+        "externalWebRuntime": false,
+        "hostTelemetry": false,
+        "dataOrigins": {},
+        "managementDisabled": [],
+        "additions": [
+          {
+            "id": "demo-redis",
+            "pluginId": "builtin/redis",
+            "config": {
+              "storageSize": "10GiB",
+              "credentialsSecretRef": "example/credential-reference"
+            }
+          }
+        ],
+        "plugins": [],
+        "placements": {},
+        "disabledConnections": [],
+        "detachedMemberships": []
+      },
+      "managementDiff": [
+        {
+          "kind": "connection",
+          "id": "manage-demo-redis-ui-api",
+          "before": null,
+          "after": {
+            "id": "manage-demo-redis-ui-api",
+            "sourceEndpointId": "mgmt-traefik.route.demo-redis",
+            "targetEndpointId": "admin-redisinsight.ui-api",
+            "purpose": "management",
+            "protocol": "http",
+            "networkId": "net-mgmt",
+            "transport": "explicit-listener",
+            "preconditions": [
+              "endpoint-exists",
+              "protocol-compatible",
+              "persistent-data-placement",
+              "network-membership"
+            ],
+            "assumptionRefs": [],
+            "requirementRefs": [
+              "R-50",
+              "R-55"
+            ],
+            "diagramRefs": [
+              "D-07"
+            ]
+          },
+          "message": "manage-demo-redis-ui-api 연결 추가"
+        },
+        {
+          "kind": "connection",
+          "id": "manage-demo-redis-app-to-dp",
+          "before": null,
+          "after": {
+            "id": "manage-demo-redis-app-to-dp",
+            "sourceEndpointId": "admin-redisinsight.target.demo-redis",
+            "targetEndpointId": "mgmt-dp.outbound.demo-redis",
+            "purpose": "management",
+            "protocol": "redis",
+            "networkId": "net-mgmt",
+            "transport": "explicit-listener",
+            "preconditions": [
+              "endpoint-exists",
+              "protocol-compatible",
+              "persistent-data-placement",
+              "network-membership"
+            ],
+            "assumptionRefs": [],
+            "requirementRefs": [
+              "R-50",
+              "R-55"
+            ],
+            "diagramRefs": [
+              "D-07"
+            ]
+          },
+          "message": "manage-demo-redis-app-to-dp 연결 추가"
+        },
+        {
+          "kind": "connection",
+          "id": "manage-demo-redis-mesh",
+          "before": null,
+          "after": {
+            "id": "manage-demo-redis-mesh",
+            "sourceEndpointId": "mgmt-dp.egress.demo-redis",
+            "targetEndpointId": "database-dp.manage.demo-redis",
+            "purpose": "management",
+            "protocol": "redis",
+            "networkId": "net-mesh-control",
+            "transport": "mesh-mtls",
+            "preconditions": [
+              "endpoint-exists",
+              "protocol-compatible",
+              "persistent-data-placement",
+              "network-membership"
+            ],
+            "assumptionRefs": [
+              "management-adapters"
+            ],
+            "requirementRefs": [
+              "R-50",
+              "R-55"
+            ],
+            "diagramRefs": [
+              "D-07"
+            ]
+          },
+          "message": "manage-demo-redis-mesh 연결 추가"
+        },
+        {
+          "kind": "connection",
+          "id": "manage-demo-redis-target",
+          "before": null,
+          "after": {
+            "id": "manage-demo-redis-target",
+            "sourceEndpointId": "database-dp.backend.demo-redis",
+            "targetEndpointId": "demo-redis.database",
+            "purpose": "management",
+            "protocol": "redis",
+            "networkId": "net-database",
+            "transport": "explicit-listener",
+            "preconditions": [
+              "endpoint-exists",
+              "protocol-compatible",
+              "persistent-data-placement",
+              "network-membership"
+            ],
+            "assumptionRefs": [],
+            "requirementRefs": [
+              "R-50",
+              "R-55"
+            ],
+            "diagramRefs": [
+              "D-07"
+            ]
+          },
+          "message": "manage-demo-redis-target 연결 추가"
+        },
+        {
+          "kind": "management",
+          "id": "management-demo-redis",
+          "before": null,
+          "after": {
+            "id": "management-demo-redis",
+            "targetId": "demo-redis",
+            "type": "companion",
+            "adapterId": "redisinsight",
+            "appId": "admin-redisinsight",
+            "routeId": "manage-demo-redis",
+            "path": "/management/demo-redis",
+            "status": "simulated-planned · 연결 미검증",
+            "sharing": "multi-target",
+            "uiApi": true,
+            "websocket": "unverified",
+            "requirementRefs": [
+              "R-50",
+              "R-51",
+              "R-55",
+              "R-57",
+              "R-58"
+            ]
+          },
+          "message": "demo-redis companion 관리 추가"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-03:0003",
+    "scenarioId": "S-03",
+    "sequence": 3,
+    "virtualTimeMs": 1200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-03-1",
+    "sourceEndpointId": "mgmt-traefik.route.demo-redis",
+    "targetEndpointId": "admin-redisinsight.ui-api",
+    "connectionId": "manage-demo-redis-ui-api",
+    "resourceIds": [
+      "mgmt-traefik",
+      "admin-redisinsight"
+    ],
+    "purpose": "management",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-traefik",
+      "target": "admin-redisinsight",
+      "networkId": "net-mgmt",
+      "routeId": "manage-demo-redis",
+      "transport": "explicit-listener",
+      "protocol": "http"
+    },
+    "title": "관리 Traefik → Redis Insight",
+    "message": "관리 요청을 관리 Traefik에서 Redis Insight(으)로 전달합니다. .mgmt Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-50",
+      "R-51",
+      "R-54",
+      "R-56",
+      "R-57",
+      "R-55"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "management-adapters"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-03:0004",
+    "scenarioId": "S-03",
+    "sequence": 4,
+    "virtualTimeMs": 1600,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-03-1",
+    "sourceEndpointId": "admin-redisinsight.target.demo-redis",
+    "targetEndpointId": "mgmt-dp.outbound.demo-redis",
+    "connectionId": "manage-demo-redis-app-to-dp",
+    "resourceIds": [
+      "admin-redisinsight",
+      "mgmt-dp"
+    ],
+    "purpose": "management",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "admin-redisinsight",
+      "target": "mgmt-dp",
+      "networkId": "net-mgmt",
+      "routeId": "manage-demo-redis",
+      "transport": "explicit-listener",
+      "protocol": "redis"
+    },
+    "title": "Redis Insight → mgmt-dp",
+    "message": "관리 요청을 Redis Insight에서 mgmt-dp(으)로 전달합니다. .mgmt Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-50",
+      "R-51",
+      "R-54",
+      "R-56",
+      "R-57",
+      "R-55"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "management-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-03:0005",
+    "scenarioId": "S-03",
+    "sequence": 5,
+    "virtualTimeMs": 2000,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-03-1",
+    "sourceEndpointId": "mgmt-dp.egress.demo-redis",
+    "targetEndpointId": "database-dp.manage.demo-redis",
+    "connectionId": "manage-demo-redis-mesh",
+    "resourceIds": [
+      "mgmt-dp",
+      "database-dp"
+    ],
+    "purpose": "management",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "mgmt-dp",
+      "target": "database-dp",
+      "networkId": "net-mesh-control",
+      "routeId": "manage-demo-redis",
+      "transport": "mesh-mtls",
+      "protocol": "redis"
+    },
+    "title": "mgmt-dp → database-dp",
+    "message": "관리 요청을 mgmt-dp에서 database-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+    "requirementRefs": [
+      "R-50",
+      "R-51",
+      "R-54",
+      "R-56",
+      "R-57",
+      "R-55"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "management-adapters",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-03:0006",
+    "scenarioId": "S-03",
+    "sequence": 6,
+    "virtualTimeMs": 2400,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-03-1",
+    "sourceEndpointId": "database-dp.backend.demo-redis",
+    "targetEndpointId": "demo-redis.database",
+    "connectionId": "manage-demo-redis-target",
+    "resourceIds": [
+      "database-dp",
+      "demo-redis"
+    ],
+    "purpose": "management",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "database-dp",
+      "target": "demo-redis",
+      "networkId": "net-database",
+      "routeId": "manage-demo-redis",
+      "transport": "explicit-listener",
+      "protocol": "redis"
+    },
+    "title": "database-dp → Redis · demo-redis",
+    "message": "관리 요청을 database-dp에서 Redis · demo-redis(으)로 전달합니다. .database Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-50",
+      "R-51",
+      "R-54",
+      "R-56",
+      "R-57",
+      "R-55"
+    ],
+    "assumptionRefs": [
+      "simulation-only",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-03:0007",
+    "scenarioId": "S-03",
+    "sequence": 7,
+    "virtualTimeMs": 2800,
+    "kind": "management.disabled",
+    "correlationId": "example-s-03-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "demo-redis"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "management.disabled",
+    "messageArgs": {},
+    "title": "관리를 해제하고 원본을 보존",
+    "message": "demo-redis의 관리 경로·메뉴·타깃 등록만 제거합니다. 다른 타깃이 사용 중인 공유 관리 앱과 원본 DB·영구 데이터는 유지합니다.",
+    "requirementRefs": [
+      "R-50",
+      "R-51",
+      "R-54",
+      "R-56",
+      "R-57"
+    ],
+    "assumptionRefs": [
+      "simulation-only"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "configuration": {
+        "topology": "tiered",
+        "hybrid": false,
+        "bindings": {
+          "svc-a": "local-postgres",
+          "svc-b": "local-postgres"
+        },
+        "externalObjectStorage": false,
+        "externalWebRuntime": false,
+        "hostTelemetry": false,
+        "dataOrigins": {},
+        "managementDisabled": [
+          "demo-redis"
+        ],
+        "additions": [
+          {
+            "id": "demo-redis",
+            "pluginId": "builtin/redis",
+            "config": {
+              "storageSize": "10GiB",
+              "credentialsSecretRef": "example/credential-reference"
+            }
+          }
+        ],
+        "plugins": [],
+        "placements": {},
+        "disabledConnections": [],
+        "detachedMemberships": []
+      },
+      "originalResourcePreserved": true
+    }
+  }
+]

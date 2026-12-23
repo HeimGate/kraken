@@ -1,0 +1,187 @@
+{
+  "title": "Railway | The all-in-one intelligent cloud provider",
+  "url": "https://railway.com/",
+  "capturedAt": "2026-10-30T07:27:22.329Z",
+  "fonts": [
+    [
+      "Inter, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      6229
+    ],
+    [
+      "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace",
+      660
+    ],
+    [
+      "Inter, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+      544
+    ],
+    [
+      "Inter",
+      366
+    ],
+    [
+      "\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace, \"SF Mono\", Consolas, Menlo, monospace",
+      296
+    ],
+    [
+      "Helvetica, Arial, \"Hiragino Sans GB\", STXihei, \"Microsoft YaHei\", \"WenQuanYi Micro Hei\", Hind, \"MS Gothic\", \"Apple SD Gothic Neo\", NanumBarunGothic, sans-serif",
+      21
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(247, 247, 248)",
+      7788
+    ],
+    [
+      "rgb(255, 255, 255)",
+      125
+    ],
+    [
+      "rgb(161, 160, 171)",
+      88
+    ],
+    [
+      "rgb(84, 82, 96)",
+      39
+    ],
+    [
+      "rgba(255, 255, 255, 0.5)",
+      28
+    ],
+    [
+      "rgba(255, 255, 255, 0.65)",
+      12
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgb(11, 11, 15)",
+      217
+    ],
+    [
+      "rgba(255, 255, 255, 0.05)",
+      15
+    ],
+    [
+      "rgb(19, 17, 28)",
+      11
+    ],
+    [
+      "rgb(51, 50, 62)",
+      8
+    ],
+    [
+      "rgba(255, 255, 255, 0.1)",
+      8
+    ],
+    [
+      "rgba(255, 255, 255, 0.2)",
+      6
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Ship software peacefully",
+      "font": "\"IBM Plex Serif\", Georgia, Cambria, \"Times New Roman\", serif, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "size": "54px"
+    },
+    {
+      "text": "Deploy anything\nwithout the complexity",
+      "font": "\"IBM Plex Serif\", Georgia, Cambria, \"Times New Roman\", serif, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "size": "36px"
+    },
+    {
+      "text": "Instant networking.\nZero setup.",
+      "font": "\"IBM Plex Serif\", Georgia, Cambria, \"Times New Roman\", serif, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "size": "36px"
+    },
+    {
+      "text": "Grow big\nwithout the growing pains",
+      "font": "\"IBM Plex Serif\", Georgia, Cambria, \"Times New Roman\", serif, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "size": "36px"
+    },
+    {
+      "text": "Logs, metrics, and traces in one place. Clarity without the chaos.",
+      "font": "\"IBM Plex Serif\", Georgia, Cambria, \"Times New Roman\", serif, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "size": "36px"
+    },
+    {
+      "text": "Finally, a development workflow that actually flows.",
+      "font": "\"IBM Plex Serif\", Georgia, Cambria, \"Times New Roman\", serif, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "size": "36px"
+    },
+    {
+      "text": "Trusted by the best in business",
+      "font": "\"IBM Plex Serif\", Georgia, Cambria, \"Times New Roman\", serif, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "size": "40px"
+    },
+    {
+      "text": "0+ deploys per month (and counting)",
+      "font": "\"IBM Plex Serif\", Georgia, Cambria, \"Times New Roman\", serif, ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "size": "40px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://railway.com/secret-landing/hero/bg-train-day.webp",
+      "width": 1440,
+      "height": 1440
+    },
+    {
+      "alt": "",
+      "src": "https://railway.com/secret-landing/hero/bg-train-dusk.webp",
+      "width": 1440,
+      "height": 1440
+    },
+    {
+      "alt": "Mem0",
+      "src": "https://cms.railway.com/media/verified-svg-55adc553-a82e-4065-87b6-4b2dc19af180-mem0-logo-white.svg",
+      "width": 3760,
+      "height": 1050
+    },
+    {
+      "alt": "Polymarket",
+      "src": "https://cms.railway.com/media/verified-svg-7c025dab-611b-4c09-9112-38d1df9acac7-logo-white.svg",
+      "width": 911,
+      "height": 168
+    },
+    {
+      "alt": "",
+      "src": "https://railway.com/secret-landing/build-and-deploy/maskgroup-forest.webp",
+      "width": 1696,
+      "height": 1250
+    },
+    {
+      "alt": "",
+      "src": "https://railway.com/secret-landing/build-and-deploy/maskgroup-forest.webp",
+      "width": 1696,
+      "height": 1250
+    },
+    {
+      "alt": "",
+      "src": "https://railway.com/secret-landing/trust/testimonial-avatar-bilt.webp",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "",
+      "src": "https://railway.com/secret-landing/trust/testimonial-avatar-g2x.webp",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "",
+      "src": "https://railway.com/secret-landing/trust/testimonial-avatar-mappa.webp",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "",
+      "src": "https://railway.com/landing-2/trains/station-floor--dark.svg",
+      "width": 2135,
+      "height": 210
+    }
+  ]
+}

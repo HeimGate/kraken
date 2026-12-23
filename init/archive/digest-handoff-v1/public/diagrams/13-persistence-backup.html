@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>13-persistence-backup · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/13-persistence-backup.mmd?raw=1" download="13-persistence-backup.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 13-persistence-backup.mmd</div>
+      
+      <div class="document-prose"><h1>13-persistence-backup</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    subgraph A[&quot;머신 A&quot;]
+        SERVER[&quot;Infra Server · Job과 예약&quot;] --&gt; STATE[&quot;로컬 SQLite · 설정 · 작업 이력&quot;]
+        MGMT[&quot;관리 앱&quot;] --&gt; AVOL[&quot;A의 전용 영구 디렉터리&quot;]
+    end
+    subgraph B[&quot;머신 B&quot;]
+        DB[&quot;DB · 상태를 가진 제품&quot;] --&gt; BVOL[&quot;B의 전용 영구 디렉터리&quot;]
+        EXPORT[&quot;제품별 Export 또는 일관성 있는 Snapshot&quot;]
+        STAGE[&quot;백업 산출물 · 검증 상태&quot;]
+        DB --&gt; EXPORT --&gt; STAGE
+    end
+    SERVER -.-&gt;|&quot;SSH 등으로 작업 지시&quot;| EXPORT
+    STAGE --&gt;|&quot;업로드&quot;| REPO[&quot;백업 Repository · S3 또는 Drive&quot;]
+    REPO --&gt;|&quot;복원 입력&quot;| RESTORE[&quot;별도 복원 대상 · 데이터 검증&quot;]
+    SERVER -.-&gt;|&quot;명시적인 이관 Job&quot;| MIGRATE[&quot;데이터 이관 · 별도 계획&quot;]
+    BVOL --&gt; MIGRATE
+    MIGRATE --&gt; CVOL[&quot;목적지 머신의 영구 디렉터리&quot;]
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

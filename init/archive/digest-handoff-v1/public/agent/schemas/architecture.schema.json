@@ -1,0 +1,765 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "architecture.schema.json",
+  "title": "Kraken Architecture Model 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "configuration",
+    "hosts",
+    "groups",
+    "networks",
+    "components",
+    "endpoints",
+    "connections",
+    "dependencies",
+    "persistence",
+    "providers",
+    "management",
+    "routes",
+    "bindings",
+    "scenarios",
+    "requirementRefs"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "modelVersion",
+        "simulationOnly",
+        "sources",
+        "verificationScope"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "modelVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "simulationOnly": {
+          "const": true
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verificationScope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "configuration": {
+      "type": "object",
+      "required": [
+        "topology",
+        "hybrid",
+        "bindings",
+        "externalObjectStorage",
+        "externalWebRuntime",
+        "additions",
+        "plugins",
+        "placements",
+        "managementDisabled",
+        "disabledConnections",
+        "detachedMemberships"
+      ],
+      "properties": {
+        "topology": {
+          "enum": [
+            "single-host",
+            "tiered"
+          ]
+        },
+        "hybrid": {
+          "type": "boolean"
+        },
+        "hostTelemetry": {
+          "type": "boolean"
+        },
+        "dataOrigins": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "externalObjectStorage": {
+          "type": "boolean"
+        },
+        "externalWebRuntime": {
+          "type": "boolean"
+        },
+        "bindings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "additions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "plugins": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "placements": {
+          "type": "object"
+        },
+        "managementDisabled": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disabledConnections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "detachedMemberships": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "hosts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "roles",
+          "swarmRole",
+          "availability"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "swarmRole": {
+            "enum": [
+              "manager",
+              "worker"
+            ]
+          },
+          "availability": {
+            "const": "active"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "hostIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hostIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "networks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "memberIds",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "const": "overlay"
+          },
+          "memberIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "runtime",
+          "role",
+          "group",
+          "zone",
+          "hostId",
+          "networkIds",
+          "replicas",
+          "stateful",
+          "description",
+          "implementationStatus",
+          "supportStatus",
+          "requirementRefs",
+          "diagramRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runtime": {
+            "enum": [
+              "host-service",
+              "swarm-service",
+              "external"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hostId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "networkIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replicas": {
+            "const": 1
+          },
+          "stateful": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "implementationStatus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supportStatus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definitionStatus": {
+            "enum": [
+              "specified",
+              "example",
+              "assumption"
+            ]
+          },
+          "assumptionRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirementRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "diagramRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "componentId",
+          "purpose",
+          "protocol",
+          "port",
+          "kind",
+          "address",
+          "verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "componentId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protocol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "kind": {
+            "enum": [
+              "listener",
+              "outbound",
+              "api",
+              "internal",
+              "external"
+            ]
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sourceEndpointId",
+          "targetEndpointId",
+          "purpose",
+          "protocol",
+          "networkId",
+          "transport",
+          "preconditions",
+          "assumptionRefs",
+          "requirementRefs",
+          "diagramRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceEndpointId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetEndpointId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protocol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "networkId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transport": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptionRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirementRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "diagramRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceId",
+          "targetId",
+          "type"
+        ],
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "persistence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "componentId",
+          "hostId",
+          "path",
+          "mode",
+          "migrationCondition"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "componentId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hostId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "migrationCondition": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "engine",
+          "protocols",
+          "capabilities",
+          "configSchema",
+          "management",
+          "implementationStatus"
+        ]
+      }
+    },
+    "management": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "targetId",
+          "type",
+          "adapterId",
+          "appId",
+          "routeId",
+          "path",
+          "status",
+          "sharing",
+          "uiApi",
+          "websocket"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "embedded",
+              "companion",
+              "external-link",
+              "none"
+            ]
+          },
+          "adapterId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "appId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "routeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sharing": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uiApi": {
+            "type": "boolean"
+          },
+          "websocket": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "connectionIds",
+          "requirementRefs",
+          "diagramRefs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "connectionIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirementRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "diagramRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "serviceId",
+          "logicalResourceId",
+          "providerId",
+          "instanceId",
+          "protocol",
+          "compatible",
+          "lifecycle"
+        ],
+        "properties": {
+          "serviceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "logicalResourceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "providerId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "instanceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protocol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "compatible": {
+            "type": "boolean"
+          },
+          "lifecycle": {
+            "enum": [
+              "managed",
+              "reference"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "learningGoal",
+          "preconditions",
+          "commands"
+        ]
+      }
+    },
+    "requirementRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "elementIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "elementIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

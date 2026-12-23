@@ -1,0 +1,37 @@
+/* Asgard · Eclipse / 식
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-09-eclipse.html */
+:root {
+  color-scheme: dark;
+  --canvas: #090909;
+  --surface: #151515;
+  --raised: #222224;
+  --sidebar: #0E0E0F;
+  --ink: #F0F1F3;
+  --muted: #A9ADB7;
+  --line: #343438;
+  --control: #72757E;
+  --accent: #CFD8E8;
+  --soft: #292D35;
+  --cta: #ECEEF3;
+  --on-cta: #1C2028;
+  --selection: #292B30;
+  --font-ui: 'Pretendard Variable', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 7px;
+  --radius-control: 7px;
+  --navigation-width: 72px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

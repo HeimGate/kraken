@@ -1,0 +1,191 @@
+{
+  "title": "Notion Calendar",
+  "url": "https://www.notion.com/product/calendar",
+  "capturedAt": "2026-10-30T07:27:25.173Z",
+  "fonts": [
+    [
+      "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      746
+    ],
+    [
+      "\"Lyon Text\", Georgia, YuMincho, \"Yu Mincho\", \"Hiragino Mincho ProN\", \"Hiragino Mincho Pro\", \"Songti TC\", \"Songti SC\", SimSun, \"Nanum Myeongjo\", NanumMyeongjo, Batang, serif",
+      1
+    ]
+  ],
+  "colors": [
+    [
+      "rgba(0, 0, 0, 0.898)",
+      509
+    ],
+    [
+      "rgba(0, 0, 0, 0.95)",
+      120
+    ],
+    [
+      "rgb(9, 127, 232)",
+      29
+    ],
+    [
+      "rgb(0, 117, 222)",
+      27
+    ],
+    [
+      "rgba(0, 0, 0, 0.54)",
+      20
+    ],
+    [
+      "rgb(25, 25, 24)",
+      13
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgb(246, 245, 244)",
+      20
+    ],
+    [
+      "rgb(255, 255, 255)",
+      11
+    ],
+    [
+      "rgb(221, 252, 250)",
+      4
+    ],
+    [
+      "rgb(255, 235, 227)",
+      3
+    ],
+    [
+      "rgb(255, 233, 211)",
+      3
+    ],
+    [
+      "rgb(247, 229, 255)",
+      3
+    ]
+  ],
+  "headings": [
+    {
+      "text": "It’s time.",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "64px"
+    },
+    {
+      "text": "Time management, simplified.",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "42px"
+    },
+    {
+      "text": "See your schedule at a glance",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "18px"
+    },
+    {
+      "text": "Built-in scheduling",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "18px"
+    },
+    {
+      "text": "Work across time zones",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "18px"
+    },
+    {
+      "text": "Modern design",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "18px"
+    },
+    {
+      "text": "Available in 12 languages",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "18px"
+    },
+    {
+      "text": "Fully integrated with your Notion workspace.",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "42px"
+    },
+    {
+      "text": "Manage your time and work, together.",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "18px"
+    },
+    {
+      "text": "Connect and create Notion docs",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "18px"
+    },
+    {
+      "text": "Update project timelines",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "18px"
+    },
+    {
+      "text": "Work and life, playing nice.",
+      "font": "NotionInter, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "size": "42px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F1781840952-7b4dc9ed34839d2b3c5ef56aab728623987ccd35d5638537ef1bfcf8b6f5ebe5-d_1920x1080&w=1920&q=100",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2F7t9TzEqVMWWGDDV16opOa5%2F61eb8f1d0acfc631ef1fbe55b363c026%2Fmenu-bar.png&w=2048&q=75",
+      "width": 2048,
+      "height": 1016
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2F7CUCqIDKDDaYS7FhSLkUnr%2Fd7e7d666b65e89b817698a22352e30a7%2Fscheduler.png&w=1080&q=75",
+      "width": 1000,
+      "height": 720
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2F1FU6kB86yojxolWSpiCKuv%2F4c5a0eab251067dce8be3ae5bc457bc1%2Ftimezones.png&w=1080&q=75",
+      "width": 1000,
+      "height": 720
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2F2ItBjFZd3R2I67mzVoTASl%2F72d8bd113282cacf75c742070e510e18%2Fcommand-bar.png&w=1080&q=75",
+      "width": 1000,
+      "height": 720
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2F3oLwa8mf6lT7IBMPvGirYY%2Fa13ec16030a7bba31efbbfdd6720b07c%2Flanguages.png&w=1080&q=75",
+      "width": 1000,
+      "height": 720
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2FgkcayL4vNST8B6DESuxHG%2Fed9a881ac193f2b57e3b7257aa68bd03%2Fnotion-db-integration.png&w=3840&q=75",
+      "width": 3000,
+      "height": 1470
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2FtjfBU988Yt1GbizqyKgTI%2F3b4bd91ddb03b2dcc8446dad31104ff4%2Fconnect-docs.png&w=1080&q=75",
+      "width": 1000,
+      "height": 544
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2F3gsh1imLdjdG5xSZ3Tuq7L%2Fc74e3b3cb334171f0b2e296a44850a67%2Ftime-drag.png&w=1080&q=75",
+      "width": 1000,
+      "height": 544
+    },
+    {
+      "alt": "",
+      "src": "https://www.notion.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fspoqsaf9291f%2F7EWqLAfUzISdAyar5OfCmC%2F8bb13a2cfa74b429be771d66f1cc6570%2Fpersonal-block-events.png&w=1920&q=75",
+      "width": 1920,
+      "height": 1108
+    }
+  ]
+}

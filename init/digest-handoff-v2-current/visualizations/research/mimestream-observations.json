@@ -1,0 +1,54 @@
+{
+  "title": "Mimestream | A native macOS email client for Gmail",
+  "url": "https://mimestream.com/",
+  "capturedAt": "2026-10-30T07:33:42.682Z",
+  "headings": [
+    "Made for Mac. Optimized for Gmail.",
+    "Powered by the Gmail API",
+    "Soar through your Inbox with powerful triage features",
+    "Inbox Categories",
+    "Labels",
+    "Filters",
+    "Calendar Invitation Responses",
+    "All your Gmail accounts in one place"
+  ],
+  "font": "system-ui, -apple-system, \"system-ui\", Helvetica, Arial, sans-serif",
+  "images": [
+    {
+      "alt": "",
+      "src": "https://mimestream.com/assets/images/hero.png"
+    },
+    {
+      "alt": "",
+      "src": "https://mimestream.com/assets/icons/gmail.png"
+    },
+    {
+      "alt": "",
+      "src": "https://mimestream.com/assets/images/categorized-inbox.png"
+    },
+    {
+      "alt": "",
+      "src": "https://mimestream.com/assets/images/labels.png"
+    },
+    {
+      "alt": "",
+      "src": "https://mimestream.com/assets/images/server-side-filters.png"
+    },
+    {
+      "alt": "",
+      "src": "https://mimestream.com/assets/images/calendar-banner.png"
+    },
+    {
+      "alt": "",
+      "src": "https://mimestream.com/assets/images/profiles.png"
+    },
+    {
+      "alt": "",
+      "src": "https://mimestream.com/assets/images/compose-window.png"
+    },
+    {
+      "alt": "X",
+      "src": "https://mimestream.com/assets/icons/social-x.svg"
+    }
+  ]
+}

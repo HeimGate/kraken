@@ -1,0 +1,13 @@
+flowchart TD
+    CLI["CLI"] --> API["Infra Server · 공통 API"]
+    WEB["Web Console"] --> API
+    TUI["TUI"] --> API
+    API --> CORE["검증 · 변경 계획 · 영구 Job"]
+    CORE --> STATE["로컬 SQLite · 설정 · 작업 이력"]
+    CORE --> ADAPTER["제품 · 배포 · 관리 어댑터"]
+    ADAPTER --> SWARM["Swarm Manager API"]
+    ADAPTER --> KUMA["Kuma CP API"]
+    ADAPTER --> HOST["호스트 작업 · SSH"]
+    ADAPTER --> EXTERNAL["외부 제공자 API"]
+    SWARM --> RUNNING["배포된 서비스"]
+    USER["서비스 사용자"] --> RUNNING

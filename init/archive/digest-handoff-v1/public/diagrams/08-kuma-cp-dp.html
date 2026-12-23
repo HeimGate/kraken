@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>08-kuma-cp-dp · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/08-kuma-cp-dp.mmd?raw=1" download="08-kuma-cp-dp.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 08-kuma-cp-dp.mmd</div>
+      
+      <div class="document-prose"><h1>08-kuma-cp-dp</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    ADMIN[&quot;관리자 · WireGuard&quot;] --&gt; TRAEFIK
+    subgraph A[&quot;머신 A · .mgmt&quot;]
+        TRAEFIK[&quot;관리용 Traefik&quot;] --&gt;|&quot;관리 요청&quot;| MDP[&quot;mgmt-dp&quot;]
+    end
+    subgraph B[&quot;머신 B · .mesh-control&quot;]
+        subgraph CP[&quot;kuma-cp · 하나의 서버&quot;]
+            API[&quot;내장 GUI/API · 5681 또는 5682&quot;]
+            XDS[&quot;Bootstrap · xDS · 인증서 · 5678&quot;]
+        end
+        PG[&quot;kuma-postgres · 로컬 영구 데이터&quot;]
+        API --&gt;|&quot;설정 저장 · 조회&quot;| PG
+        XDS --&gt;|&quot;설정 조회&quot;| PG
+        DDP[&quot;database-dp · .database에도 연결&quot;]
+    end
+    SDP[&quot;머신 C · svc-dp · .svc-*에도 연결&quot;]
+    MDP --&gt;|&quot;MeshExternalService · 관리 HTTPS&quot;| API
+    MDP -.-&gt;|&quot;자기 설정 연결 · 직접&quot;| XDS
+    DDP -.-&gt;|&quot;자기 설정 연결 · 직접&quot;| XDS
+    SDP -.-&gt;|&quot;자기 설정 연결 · 직접&quot;| XDS
+    MDP --&gt;|&quot;DP 간 데이터 · Mesh mTLS&quot;| DDP
+    SDP --&gt;|&quot;DP 간 데이터 · Mesh mTLS&quot;| DDP
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

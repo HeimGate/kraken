@@ -1,0 +1,446 @@
+[
+  {
+    "schemaVersion": "1.0",
+    "id": "S-05:0001",
+    "scenarioId": "S-05",
+    "sequence": 1,
+    "virtualTimeMs": 400,
+    "kind": "binding.validated",
+    "correlationId": "example-s-05-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "svc-a"
+    ],
+    "purpose": "database",
+    "result": "simulated-success",
+    "messageKey": "binding.validated",
+    "messageArgs": {},
+    "title": "서비스 A의 DB 요구 확인",
+    "message": "postgresql 프로토콜과 transactions 기능을 확인합니다. 서비스 B의 Binding은 변경하지 않습니다.",
+    "requirementRefs": [
+      "R-60",
+      "R-64",
+      "R-65",
+      "R-66",
+      "R-70"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-05:0002",
+    "scenarioId": "S-05",
+    "sequence": 2,
+    "virtualTimeMs": 800,
+    "kind": "provider.referenced",
+    "correlationId": "example-s-05-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "external-postgres"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "provider.referenced",
+    "messageArgs": {},
+    "title": "external-postgres 참조 계획",
+    "message": "reference 제공자는 기존 자원의 연결 정보만 참조합니다. 실제 계정 생성·삭제 요청은 실행하지 않습니다.",
+    "requirementRefs": [
+      "R-60",
+      "R-64",
+      "R-65",
+      "R-66",
+      "R-70"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "configuration": {
+        "topology": "tiered",
+        "hybrid": true,
+        "bindings": {
+          "svc-a": "external-postgres",
+          "svc-b": "local-postgres"
+        },
+        "externalObjectStorage": false,
+        "externalWebRuntime": false,
+        "hostTelemetry": false,
+        "dataOrigins": {},
+        "managementDisabled": [],
+        "additions": [],
+        "plugins": [],
+        "placements": {},
+        "disabledConnections": [],
+        "detachedMemberships": []
+      },
+      "configurationDiff": [
+        {
+          "kind": "added",
+          "id": "external-postgres",
+          "before": null,
+          "after": {
+            "id": "external-postgres",
+            "name": "외부 PostgreSQL",
+            "description": "선택한 서비스에서만 사용하는 reference DB 예시입니다. 등록 해제는 원본 삭제가 아닙니다.",
+            "role": "database",
+            "runtime": "external",
+            "group": "external",
+            "zone": "external",
+            "hostId": null,
+            "networkIds": [],
+            "replicas": 1,
+            "stateful": false,
+            "definitionStatus": "example",
+            "providerId": "external-example",
+            "lifecycle": "reference",
+            "implementationStatus": "simulation-only",
+            "supportStatus": "reference-example",
+            "requirementRefs": [
+              "R-12",
+              "R-66",
+              "R-71",
+              "R-72"
+            ],
+            "diagramRefs": [
+              "D-05"
+            ],
+            "engine": "postgresql",
+            "pluginId": "builtin/postgres",
+            "logicalResourceId": "main-db"
+          },
+          "message": "외부 PostgreSQL 추가 (external)"
+        },
+        {
+          "kind": "connection",
+          "id": "svc-a-dp-to-external-db",
+          "before": null,
+          "after": {
+            "id": "svc-a-dp-to-external-db",
+            "sourceEndpointId": "svc-a-dp.egress.postgres",
+            "targetEndpointId": "external-postgres.database",
+            "purpose": "database",
+            "protocol": "postgresql",
+            "networkId": null,
+            "transport": "external-tls",
+            "preconditions": [
+              "endpoint-exists",
+              "protocol-compatible",
+              "persistent-data-placement",
+              "explicit-external-or-host-route"
+            ],
+            "assumptionRefs": [
+              "data-migration"
+            ],
+            "requirementRefs": [
+              "R-41",
+              "R-45",
+              "R-65"
+            ],
+            "diagramRefs": [
+              "D-06"
+            ]
+          },
+          "message": "svc-a-dp-to-external-db 연결 추가"
+        },
+        {
+          "kind": "connection",
+          "id": "svc-a-dp-to-database-dp",
+          "before": {
+            "id": "svc-a-dp-to-database-dp",
+            "sourceEndpointId": "svc-a-dp.egress.postgres",
+            "targetEndpointId": "database-dp.inbound.svc-a",
+            "purpose": "database",
+            "protocol": "postgresql",
+            "networkId": "net-mesh-control",
+            "transport": "mesh-mtls",
+            "preconditions": [
+              "endpoint-exists",
+              "protocol-compatible",
+              "persistent-data-placement",
+              "network-membership"
+            ],
+            "assumptionRefs": [
+              "shared-dp"
+            ],
+            "requirementRefs": [
+              "R-41",
+              "R-45",
+              "R-65"
+            ],
+            "diagramRefs": [
+              "D-06"
+            ]
+          },
+          "after": null,
+          "message": "svc-a-dp-to-database-dp 연결 제거"
+        },
+        {
+          "kind": "connection",
+          "id": "database-dp-to-svc-a-db",
+          "before": {
+            "id": "database-dp-to-svc-a-db",
+            "sourceEndpointId": "database-dp.backend.svc-a",
+            "targetEndpointId": "app-postgres.database",
+            "purpose": "database",
+            "protocol": "postgresql",
+            "networkId": "net-database",
+            "transport": "explicit-listener",
+            "preconditions": [
+              "endpoint-exists",
+              "protocol-compatible",
+              "persistent-data-placement",
+              "network-membership"
+            ],
+            "assumptionRefs": [],
+            "requirementRefs": [
+              "R-41",
+              "R-45",
+              "R-65"
+            ],
+            "diagramRefs": [
+              "D-06"
+            ]
+          },
+          "after": null,
+          "message": "database-dp-to-svc-a-db 연결 제거"
+        },
+        {
+          "kind": "binding",
+          "id": "svc-a",
+          "before": {
+            "serviceId": "svc-a",
+            "logicalResourceId": "svc-a-database",
+            "providerId": "local-postgres",
+            "instanceId": "app-postgres",
+            "protocol": "postgresql",
+            "compatible": true,
+            "supported": true,
+            "lifecycle": "managed"
+          },
+          "after": {
+            "serviceId": "svc-a",
+            "logicalResourceId": "svc-a-database",
+            "providerId": "external-postgres",
+            "instanceId": "external-postgres",
+            "protocol": "postgresql",
+            "compatible": true,
+            "supported": true,
+            "lifecycle": "reference"
+          },
+          "message": "svc-a: app-postgres → external-postgres"
+        },
+        {
+          "kind": "migration-required",
+          "id": "svc-a-database",
+          "before": "app-postgres",
+          "after": "external-postgres",
+          "message": "Binding 변경은 데이터 변환·이관이 아닙니다. 원본 DB를 보존합니다."
+        },
+        {
+          "kind": "management",
+          "id": "management-external-postgres",
+          "before": null,
+          "after": {
+            "id": "management-external-postgres",
+            "targetId": "external-postgres",
+            "type": "external-link",
+            "adapterId": "pgadmin",
+            "appId": null,
+            "routeId": "manage-external-postgres",
+            "path": "external-reference://external-postgres/console",
+            "status": "simulated-planned · 연결 미검증",
+            "sharing": "multi-target",
+            "uiApi": true,
+            "websocket": "unverified",
+            "requirementRefs": [
+              "R-50",
+              "R-51",
+              "R-55",
+              "R-57",
+              "R-58"
+            ]
+          },
+          "message": "external-postgres external-link 관리 추가"
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-05:0003",
+    "scenarioId": "S-05",
+    "sequence": 3,
+    "virtualTimeMs": 1200,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-05-1",
+    "sourceEndpointId": "svc-a.database",
+    "targetEndpointId": "svc-a-dp.outbound.postgres",
+    "connectionId": "svc-a-to-dp-db",
+    "resourceIds": [
+      "svc-a",
+      "svc-a-dp"
+    ],
+    "purpose": "database",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "svc-a",
+      "target": "svc-a-dp",
+      "networkId": "net-svc-a",
+      "routeId": "database-request",
+      "transport": "explicit-listener",
+      "protocol": "postgresql"
+    },
+    "title": "서비스 A → svc-a-dp",
+    "message": "DB 연결을 서비스 A에서 svc-a-dp(으)로 전달합니다. .svc-a Overlay · explicit-listener. ",
+    "requirementRefs": [
+      "R-60",
+      "R-64",
+      "R-65",
+      "R-66",
+      "R-70",
+      "R-41",
+      "R-45"
+    ],
+    "assumptionRefs": [
+      "data-migration",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-05:0004",
+    "scenarioId": "S-05",
+    "sequence": 4,
+    "virtualTimeMs": 1600,
+    "kind": "request.forwarded",
+    "correlationId": "example-s-05-1",
+    "sourceEndpointId": "svc-a-dp.egress.postgres",
+    "targetEndpointId": "external-postgres.database",
+    "connectionId": "svc-a-dp-to-external-db",
+    "resourceIds": [
+      "svc-a-dp",
+      "external-postgres"
+    ],
+    "purpose": "database",
+    "result": "simulated-success",
+    "messageKey": "request.forwarded",
+    "messageArgs": {
+      "source": "svc-a-dp",
+      "target": "external-postgres",
+      "networkId": null,
+      "routeId": "database-request",
+      "transport": "external-tls",
+      "protocol": "postgresql"
+    },
+    "title": "svc-a-dp → 외부 PostgreSQL",
+    "message": "DB 연결을 svc-a-dp에서 외부 PostgreSQL(으)로 전달합니다. external-tls. ",
+    "requirementRefs": [
+      "R-60",
+      "R-64",
+      "R-65",
+      "R-66",
+      "R-70",
+      "R-41",
+      "R-45"
+    ],
+    "assumptionRefs": [
+      "data-migration",
+      "shared-dp"
+    ],
+    "simulationOnly": true,
+    "direction": "forward",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-05:0005",
+    "scenarioId": "S-05",
+    "sequence": 5,
+    "virtualTimeMs": 2000,
+    "kind": "binding.changed",
+    "correlationId": "example-s-05-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "svc-a",
+      "external-postgres",
+      "app-postgres",
+      "svc-b"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "binding.changed",
+    "messageArgs": {},
+    "title": "Binding과 관리 항목의 Diff",
+    "message": "외부 자원은 Swarm 호스트나 DP로 표현하지 않습니다. 외부 콘솔은 external-link이며 로컬 DB와 서비스 B는 보존합니다.",
+    "requirementRefs": [
+      "R-60",
+      "R-64",
+      "R-65",
+      "R-66",
+      "R-70"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {}
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "S-05:0006",
+    "scenarioId": "S-05",
+    "sequence": 6,
+    "virtualTimeMs": 2400,
+    "kind": "data.migration-required",
+    "correlationId": "example-s-05-1",
+    "sourceEndpointId": null,
+    "targetEndpointId": null,
+    "connectionId": null,
+    "resourceIds": [
+      "app-postgres",
+      "external-postgres"
+    ],
+    "purpose": "control",
+    "result": "simulated-success",
+    "messageKey": "data.migration-required",
+    "messageArgs": {
+      "sourceInstanceId": "app-postgres",
+      "targetInstanceId": "external-postgres"
+    },
+    "title": "연결 변경과 데이터 이관을 분리",
+    "message": "원본 DB를 보존했습니다. Binding 변경으로 데이터가 자동 복사되거나 SQL이 변환되지 않습니다.",
+    "requirementRefs": [
+      "R-60",
+      "R-64",
+      "R-65",
+      "R-66",
+      "R-70"
+    ],
+    "assumptionRefs": [
+      "data-migration"
+    ],
+    "simulationOnly": true,
+    "direction": "none",
+    "patch": {
+      "migration": "required"
+    }
+  }
+]

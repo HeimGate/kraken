@@ -1,0 +1,67 @@
+[
+  {
+    "id": "simulation-only",
+    "status": "assumption",
+    "message": "모든 상태와 시간은 합성 데이터다. Docker·DB·외부 계정에 접근하거나 변경하지 않는다."
+  },
+  {
+    "id": "shared-dp",
+    "status": "unverified",
+    "message": "공유 Kuma DP의 다중 Listener/Backend/Outbound와 Swarm 주소 처리는 고정 버전에서 실제 통합 검증이 필요하다."
+  },
+  {
+    "id": "cp-management",
+    "status": "unverified",
+    "message": "mgmt-dp → CP 관리 API는 MeshExternalService와 명시적 Outbound를 가정한다. 관리 HTTPS와 DP 간 mTLS는 다르다."
+  },
+  {
+    "id": "host-telemetry-example",
+    "status": "assumption",
+    "message": "R-24의 호스트 수집은 조건부다. 기본은 미선택이며, 사용자가 선택한 예시에만 OTel 호스트 프로세스를 배치한다. 제품·설치 방식·호스트 수신 경로는 미확정이다."
+  },
+  {
+    "id": "observability-adapters",
+    "status": "unverified",
+    "message": "D-09의 수집·조회 경로는 기존 공유 DP를 명시해 네트워크 조건을 검사한다. 제품별 Exporter·수신 프로토콜·TLS·설정은 미검증이며 adapter-defined는 미정인 프로토콜을 뜻한다."
+  },
+  {
+    "id": "host-bridge",
+    "status": "assumption",
+    "message": "관리 프록시가 호스트 Infra Server의 내부 endpoint에 도달하도록 명시적 호스트 경로가 설정되었다고 가정한다. 자동 Overlay 가입은 없다."
+  },
+  {
+    "id": "running-services",
+    "status": "assumption",
+    "message": "Infra Server가 멈춰도 이미 구성된 Swarm·DP·CP·서비스와 네트워크는 유지되는 상황을 가정한다."
+  },
+  {
+    "id": "management-adapters",
+    "status": "unverified",
+    "message": "관리 도구 공유, 기준 URL, UI/API/WebSocket과 TLS의 실제 제품 호환성은 검증하지 않았다. 메뉴 상태는 시뮬레이션 계획이다."
+  },
+  {
+    "id": "management-auth",
+    "status": "unverified",
+    "message": "정상 관리 경로는 Keycloak 인증과 접근 정책이 구성되었다는 전제다. 공개 로그인과 관리 API를 구분하지만 실제 프록시의 Admin API 차단·로그인·인가 정책은 통합 검증하지 않았다."
+  },
+  {
+    "id": "descriptor-only",
+    "status": "unsupported",
+    "message": "AcmeDB와 등록한 사용자 Descriptor는 선언과 폼만 제공한다. 실제 배포·관측·관리 실행 어댑터를 설치하지 않는다."
+  },
+  {
+    "id": "data-migration",
+    "status": "assumption",
+    "message": "호스트/Provider 변경은 데이터 이동이 아니다. 제품별 일관성 있는 Export·업로드·복원 검증이 별도로 필요하다."
+  },
+  {
+    "id": "ports",
+    "status": "unverified",
+    "message": "Kuma 포트는 원문 기본값 예시(5682/5678)다. 다른 포트는 Adapter 미정(null)이며 실제 제품 버전이나 배포 이미지 버전을 지정하지 않았다."
+  },
+  {
+    "id": "agent-contract",
+    "status": "assumption",
+    "message": "/agent 데이터는 설명 사이트의 버전 계약이다. 실제 Infra Server /v1 API와 상주 Job 실행기는 구현하지 않는다."
+  }
+]

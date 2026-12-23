@@ -1,0 +1,78 @@
+{
+  "id": "S-01",
+  "version": "1.1.0",
+  "title": "머신 배치 전환",
+  "shortTitle": "배치 전환",
+  "learningGoal": "논리 자원과 Overlay를 유지하면서 실행 위치와 선택한 호스트 수집 예시를 재계산합니다.",
+  "modelVersionRange": "1.1.x",
+  "routeIds": [],
+  "resourceIds": [
+    "app-postgres"
+  ],
+  "preconditions": [
+    "모델의 모든 참조가 존재한다.",
+    "경로의 연결·네트워크·프로토콜 조건을 충족한다."
+  ],
+  "assumptions": [
+    "data-migration"
+  ],
+  "verificationScope": "결정적 모델 시뮬레이션 · 제품 통합 미검증",
+  "parametersSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "targetTopology": {
+        "type": "string",
+        "title": "대상 배치",
+        "enum": [
+          "single-host",
+          "tiered"
+        ]
+      },
+      "pluginId": {
+        "type": "string",
+        "title": "추가할 플러그인"
+      },
+      "providerId": {
+        "type": "string",
+        "title": "대상 Provider 또는 등록 자원 ID"
+      },
+      "targetHostId": {
+        "type": "string",
+        "title": "이관 대상",
+        "enum": [
+          "machine-a",
+          "machine-b",
+          "machine-c"
+        ]
+      }
+    }
+  },
+  "defaultParameters": {},
+  "commands": [
+    "resolve-topology",
+    "compare-placement",
+    "mark-migration"
+  ],
+  "expectedAssertions": [
+    "모든 이벤트는 simulationOnly=true다.",
+    "같은 입력은 같은 이벤트와 최종 상태를 만든다.",
+    "모델에 없는 연결은 실패한다."
+  ],
+  "failureCases": [
+    "connection-missing",
+    "network-membership-missing",
+    "protocol-incompatible"
+  ],
+  "requirementRefs": [
+    "R-10",
+    "R-11",
+    "R-14",
+    "R-24"
+  ],
+  "diagramRefs": [
+    "D-03",
+    "D-04",
+    "D-13"
+  ]
+}

@@ -1,0 +1,22 @@
+flowchart TD
+    ADMIN["관리자 · WireGuard"] --> TRAEFIK
+    subgraph A["머신 A · .mgmt"]
+        TRAEFIK["관리용 Traefik"] -->|"관리 요청"| MDP["mgmt-dp"]
+    end
+    subgraph B["머신 B · .mesh-control"]
+        subgraph CP["kuma-cp · 하나의 서버"]
+            API["내장 GUI/API · 5681 또는 5682"]
+            XDS["Bootstrap · xDS · 인증서 · 5678"]
+        end
+        PG["kuma-postgres · 로컬 영구 데이터"]
+        API -->|"설정 저장 · 조회"| PG
+        XDS -->|"설정 조회"| PG
+        DDP["database-dp · .database에도 연결"]
+    end
+    SDP["머신 C · svc-dp · .svc-*에도 연결"]
+    MDP -->|"MeshExternalService · 관리 HTTPS"| API
+    MDP -.->|"자기 설정 연결 · 직접"| XDS
+    DDP -.->|"자기 설정 연결 · 직접"| XDS
+    SDP -.->|"자기 설정 연결 · 직접"| XDS
+    MDP -->|"DP 간 데이터 · Mesh mTLS"| DDP
+    SDP -->|"DP 간 데이터 · Mesh mTLS"| DDP

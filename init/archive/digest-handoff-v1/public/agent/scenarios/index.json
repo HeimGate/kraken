@@ -1,0 +1,58 @@
+[
+  {
+    "id": "S-01",
+    "title": "머신 배치 전환",
+    "version": "1.1.0",
+    "url": "/agent/scenarios/S-01.json",
+    "eventsUrl": "/agent/scenarios/S-01.events.json"
+  },
+  {
+    "id": "S-02",
+    "title": "사용자 요청과 DB 연결",
+    "version": "1.1.0",
+    "url": "/agent/scenarios/S-02.json",
+    "eventsUrl": "/agent/scenarios/S-02.events.json"
+  },
+  {
+    "id": "S-03",
+    "title": "관리 기능 자동 구성",
+    "version": "1.1.0",
+    "url": "/agent/scenarios/S-03.json",
+    "eventsUrl": "/agent/scenarios/S-03.events.json"
+  },
+  {
+    "id": "S-04",
+    "title": "Kuma 관리 요청과 xDS",
+    "version": "1.1.0",
+    "url": "/agent/scenarios/S-04.json",
+    "eventsUrl": "/agent/scenarios/S-04.events.json"
+  },
+  {
+    "id": "S-05",
+    "title": "DB 제공자와 플러그인 변경",
+    "version": "1.1.0",
+    "url": "/agent/scenarios/S-05.json",
+    "eventsUrl": "/agent/scenarios/S-05.events.json"
+  },
+  {
+    "id": "S-06",
+    "title": "서버 관측과 브라우저 Replay",
+    "version": "1.1.0",
+    "url": "/agent/scenarios/S-06.json",
+    "eventsUrl": "/agent/scenarios/S-06.events.json"
+  },
+  {
+    "id": "S-07",
+    "title": "Infra Server 중단",
+    "version": "1.1.0",
+    "url": "/agent/scenarios/S-07.json",
+    "eventsUrl": "/agent/scenarios/S-07.events.json"
+  },
+  {
+    "id": "S-08",
+    "title": "데이터 이관과 백업",
+    "version": "1.1.0",
+    "url": "/agent/scenarios/S-08.json",
+    "eventsUrl": "/agent/scenarios/S-08.events.json"
+  }
+]

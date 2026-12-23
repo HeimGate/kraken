@@ -1,0 +1,128 @@
+[
+  {
+    "fontLoaded": true,
+    "height": 910,
+    "scrollWidth": 768,
+    "theme": "light",
+    "view": "서비스",
+    "width": 768,
+    "viewKey": "services"
+  },
+  {
+    "fontLoaded": true,
+    "height": 1050,
+    "scrollWidth": 390,
+    "theme": "light",
+    "view": "서비스",
+    "width": 390,
+    "viewKey": "services"
+  },
+  {
+    "fontLoaded": true,
+    "height": 1028,
+    "scrollWidth": 320,
+    "theme": "light",
+    "view": "서비스",
+    "width": 320,
+    "viewKey": "services"
+  },
+  {
+    "fontLoaded": true,
+    "height": 979,
+    "scrollWidth": 768,
+    "theme": "light",
+    "view": "연결 지도",
+    "width": 768,
+    "viewKey": "map"
+  },
+  {
+    "fontLoaded": true,
+    "height": 1302,
+    "scrollWidth": 390,
+    "theme": "light",
+    "view": "연결 지도",
+    "width": 390,
+    "viewKey": "map"
+  },
+  {
+    "fontLoaded": true,
+    "height": 1282,
+    "scrollWidth": 320,
+    "theme": "light",
+    "view": "연결 지도",
+    "width": 320,
+    "viewKey": "map"
+  },
+  {
+    "fontLoaded": true,
+    "height": 910,
+    "scrollWidth": 768,
+    "theme": "dark",
+    "view": "서비스",
+    "width": 768,
+    "viewKey": "services"
+  },
+  {
+    "fontLoaded": true,
+    "height": 1050,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "view": "서비스",
+    "width": 390,
+    "viewKey": "services"
+  },
+  {
+    "fontLoaded": true,
+    "height": 1028,
+    "scrollWidth": 320,
+    "theme": "dark",
+    "view": "서비스",
+    "width": 320,
+    "viewKey": "services"
+  },
+  {
+    "fontLoaded": true,
+    "height": 979,
+    "scrollWidth": 768,
+    "theme": "dark",
+    "view": "연결 지도",
+    "width": 768,
+    "viewKey": "map"
+  },
+  {
+    "fontLoaded": true,
+    "height": 1302,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "view": "연결 지도",
+    "width": 390,
+    "viewKey": "map"
+  },
+  {
+    "fontLoaded": true,
+    "height": 1282,
+    "scrollWidth": 320,
+    "theme": "dark",
+    "view": "연결 지도",
+    "width": 320,
+    "viewKey": "map"
+  },
+  {
+    "scrollWidth": 320,
+    "theme": "dark",
+    "view": "서버",
+    "width": 320
+  },
+  {
+    "scrollWidth": 320,
+    "theme": "dark",
+    "view": "작업 기록",
+    "width": 320
+  },
+  {
+    "scrollWidth": 320,
+    "theme": "dark",
+    "view": "화면 설정",
+    "width": 320
+  }
+]

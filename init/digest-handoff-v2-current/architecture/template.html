@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Kraken 아키텍처 한눈에</title>
+  <style>
+    :root{--ink:#203449;--muted:#52677c;--line:#d4dfe8;--paper:#fff;--surface:#f4f7fa;--blue:#285c94;--teal:#217264;--violet:#73528f;--amber:#906018}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}button,a,input{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button,a{touch-action:manipulation}a{color:var(--blue);text-underline-offset:4px}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,.diagram-viewport:focus-visible{outline:3px solid #6397d0;outline-offset:4px}
+    .wrap{max-width:1240px;margin:auto;padding:0 32px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-size:23px;letter-spacing:-.6px;font-weight:750;text-decoration:none;color:var(--ink)}nav{display:flex;flex-wrap:wrap;gap:24px}nav a{font-size:14px;text-decoration:none;color:var(--muted)}.intro{padding:52px 0 34px}.intro h1{margin:0 0 15px;font-size:clamp(30px,4vw,46px);line-height:1.2;letter-spacing:-1.3px;font-weight:700}.intro p{margin:0;max-width:760px;font-size:18px;color:var(--muted)}.intro-note{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:14px;color:var(--muted)}.intro-note span{display:flex;gap:8px;align-items:center}.intro-note b{display:inline-block;width:24px;height:2px;background:var(--muted)}.intro-note b.dashed{height:0;border-top:2px dashed var(--blue);background:none}
+    .section{padding:36px 0 48px;border-top:1px solid var(--line)}.section-title{margin-bottom:23px;max-width:820px}.section-title h2{font-size:27px;line-height:1.35;letter-spacing:-.6px;margin:0 0 9px}.section-title p{margin:0;color:var(--muted)}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;padding:20px 24px;background:var(--surface);margin-bottom:26px;border-radius:10px}.control-group{display:flex;flex-wrap:wrap;align-items:center;gap:13px}.control-label{font-size:14px;color:var(--muted)}.segmented{display:flex;gap:4px;padding:4px;border:1px solid var(--line);background:var(--paper);border-radius:8px}.segmented button{border:0;background:none;border-radius:5px;min-height:42px;padding:8px 18px;color:var(--muted)}.segmented button[aria-pressed=true]{background:var(--blue);color:white}.hybrid-label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.hybrid-label input{accent-color:var(--amber);width:20px;height:20px;margin:0}.hybrid-label small{font-size:14px;color:var(--muted)}
+    .diagram-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}.diagram-heading h3{font-size:22px;line-height:1.4;margin:0 0 7px;letter-spacing:-.3px}.diagram-heading p{max-width:790px;margin:0;font-size:15px;color:var(--muted)}.exports{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}.exports button{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:7px 12px;font-size:13px;min-height:38px}.exports button:hover{background:var(--surface)}.exports button:disabled{opacity:.55;cursor:wait}.diagram-viewport{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:10px;background:#fff}.diagram-viewport svg{display:block;width:100%;height:auto;min-width:900px}.config-panel[hidden]{display:none}.legend{display:flex;flex-wrap:wrap;gap:12px 25px;margin:16px 0 0;font-size:14px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:8px}.legend i{width:9px;height:9px;background:var(--blue);border-radius:2px}.legend .platform i{background:var(--teal)}.legend .workloads i{background:var(--violet)}.legend .external i{background:var(--amber)}.diagram-note{margin:14px 0 0;font-size:14px;color:var(--muted)}.mobile-hint{display:none}.reader-note{margin-top:22px;padding-left:18px;border-left:3px solid var(--blue);max-width:900px}.reader-note p{margin:0}.principles{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:24px}.principles h3{margin:0 0 8px;font-size:18px}.principles p{margin:0;color:var(--muted);font-size:15px}footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:14px}footer .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer p{margin:12px 0 0;max-width:880px}footer a{color:var(--muted)}#export-status{min-height:0;font-size:14px;color:var(--muted);margin-top:8px}#export-status:empty{display:none}.skip{position:absolute;left:16px;top:-100px;background:white;padding:12px;z-index:5}.skip:focus{top:12px}
+    @media(max-width:960px){.diagram-heading{flex-wrap:wrap}.mobile-hint{display:block}.wrap{padding:0 22px}}
+    @media(max-width:600px){.wrap{padding:0 16px}.topbar{align-items:flex-start;gap:16px}.brand{font-size:21px}nav{gap:8px 14px;justify-content:flex-end}nav a{font-size:13px}.intro{padding:36px 0 28px}.intro h1{letter-spacing:-.9px}.intro p{font-size:16px}.controls{padding:16px;gap:18px}.control-group{width:100%}.segmented{flex:1}.segmented button{flex:1;padding:8px 12px}.hybrid-label{flex-wrap:wrap}.hybrid-label small{margin-left:30px;flex-basis:100%}.section{padding:28px 0 36px}.section-title h2{font-size:24px}.principles{grid-template-columns:1fr;gap:22px}.diagram-heading h3{font-size:21px}.exports button{min-height:44px;padding:8px 14px}.legend{gap:10px 18px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .terms{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin:26px 0 0}.terms dt{font-weight:650;font-size:16px}.terms dd{margin:5px 0 0;color:var(--muted);font-size:15px;max-width:520px}.terms code{font-size:.95em}.terms dt span{font-weight:400;color:var(--muted)}
+    @media(max-width:600px){.terms{grid-template-columns:1fr;gap:18px}}
+    select{font:inherit;max-width:100%}.journey-controls{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:24px 0 14px}.journey-picker{display:grid;gap:7px;flex:1;max-width:740px;font-size:14px;color:var(--muted)}.journey-picker select{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);padding:11px 36px 11px 12px;min-height:48px;font-size:16px}.journey-context{font-size:15px;color:var(--muted);max-width:990px}.journey-context p{margin:7px 0}.journey-context .scope{font-size:14px}.playback{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:17px 0;margin-top:16px;border-top:1px solid var(--line)}.playback button{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:8px 13px;min-height:42px;border-radius:6px}.playback button:disabled{opacity:.4;cursor:default}.playback #flow-play{background:var(--blue);border-color:var(--blue);color:white;min-width:105px}.playback label{display:flex;align-items:center;gap:12px;flex:1;min-width:200px;color:var(--muted);font-size:14px}.playback input{flex:1;width:100%;accent-color:var(--blue)}.step-counter{font-variant-numeric:tabular-nums;min-width:65px;color:var(--muted);font-size:14px}.flow-explanation{background:var(--surface);border-left:4px solid var(--blue);padding:20px 22px;margin-bottom:20px}.flow-step-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}.flow-step-heading h3{margin:0;font-size:21px;line-height:1.45}.flow-step-heading span{font-size:13px;color:var(--blue);font-weight:650}.flow-explanation p{font-size:15px;margin:10px 0 0;max-width:1000px}.flow-screen{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 12px;margin-top:14px}.flow-screen span{font-size:13px;color:var(--muted)}.flow-screen strong{font-size:16px;color:var(--ink);font-weight:600}.flow-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:14px;margin:17px 0 0}.flow-meta dt{font-size:12px;color:var(--muted)}.flow-meta dd{margin:2px 0 0;overflow-wrap:anywhere}.flow-map[hidden]{display:none}.flow-caption{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0;font-size:14px;color:var(--muted)}.flow-caption strong{color:var(--blue)}.flow-note{font-size:14px;color:var(--muted);padding-left:14px;border-left:2px solid var(--line);margin:16px 0 0}.ui-table-scroll{overflow-x:auto;overscroll-behavior:contain}.ui-table{border-collapse:collapse;width:100%;font-size:14px}.ui-table th,.ui-table td{text-align:left;border-bottom:1px solid var(--line);padding:15px 12px;vertical-align:top}.ui-table thead th{font-weight:500;font-size:13px;color:var(--muted)}.ui-table tbody th{font-size:15px;font-weight:600;min-width:150px}.ui-table code{font-size:13px;white-space:nowrap}.ui-table td:nth-child(2){min-width:170px}.ui-table td:nth-child(3){min-width:105px}.ui-table td:nth-child(4){min-width:225px}.flow-link{font:inherit;color:var(--blue);background:none;border:1px solid var(--line);border-radius:5px;padding:7px 11px;white-space:nowrap;min-height:38px}.flow-link:hover{background:var(--surface)}.ui-atlas{margin-top:24px}.ui-atlas summary{cursor:pointer;color:var(--blue);padding:10px 0;font-size:15px}.ui-atlas .exports{margin:10px 0 14px}.flow-provenance{font-size:13px;color:var(--muted);margin:12px 0 0}
+    @media(max-width:600px){.flow-meta{grid-template-columns:1fr}.flow-explanation{padding:16px}.flow-step-heading h3{font-size:19px}.playback{gap:10px}.playback label{flex-basis:100%;min-width:0}.playback button,.flow-link{min-height:44px}.journey-picker{min-width:0;width:100%;flex-basis:100%}.journey-controls .exports{width:100%}.ui-table{font-size:13px}.ui-table tbody th{min-width:125px}.flow-caption{font-size:13px}}
+    .journey-scope{margin-top:8px;font-size:14px}.journey-scope summary{cursor:pointer;color:var(--blue);padding:5px 0}.playback{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+    .map-dialog{width:calc(100vw - 32px);max-width:1600px;max-height:calc(100dvh - 32px);padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}.map-dialog::backdrop{background:rgb(24 42 60 / .5)}.map-dialog-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}.map-dialog h3{font-size:19px;margin:0}.map-dialog .map-zoom{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.map-dialog button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:7px 12px}.map-dialog output{font-size:14px;min-width:45px;text-align:center}.map-dialog-canvas{overflow:auto;max-height:calc(100dvh - 160px);background:white}.map-dialog-canvas svg{display:block;max-width:none;height:auto}.map-dialog-canvas text{user-select:text}
+    .keyboard-hint{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:13px;color:var(--muted);margin:10px 0}.keyboard-hint kbd{font:inherit;border:1px solid var(--line);border-radius:3px;padding:0 5px;color:var(--ink)}.keyboard-hint span{margin-left:8px}
+    @media print{@page{size:A4 landscape;margin:12mm}.wrap{max-width:none;padding:0}nav,.controls,.exports,.mobile-hint,.intro-note,#export-status{display:none!important}.intro{padding:20px 0}.intro h1{font-size:30px}.config-panel[hidden]{display:block!important}.config-panel{break-before:page}.diagram-heading{margin-top:14px}.section{padding:16px 0;border:0;break-before:page}.section:first-of-type{break-before:auto}.diagram-viewport{border:0;overflow:visible}.diagram-viewport svg{min-width:0;width:100%;max-height:155mm}.config-panel .diagram-viewport svg{max-height:140mm}.principles{break-inside:avoid}.diagram-note{margin-top:8px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#overview">전체 아키텍처로 이동</a>
+  <div class="wrap">
+    <header class="topbar"><a class="brand" href="#top">kraken</a><nav aria-label="문서 탐색"><a href="#overview">전체 아키텍처</a><a href="#journey">사용 흐름</a><a href="#management">관리 UI 위치</a><a href="#configuration">배치 형태</a><a href="#channels">Docker 채널</a></nav></header>
+    <main id="top">
+      <div class="intro">
+        <h1>Kraken 아키텍처</h1>
+        <p>전체 구조를 먼저 보고, 사용자와 관리자의 흐름을 따라갑니다.<br>머신 배치·네트워크·UI의 상주 위치를 같은 그림에서 살펴보세요.</p>
+        <div class="intro-note"><span><b></b>배치도 실선: 논리적 자원 연결</span><span><b class="dashed"></b>배치도 점선: 배포 제어</span><span>목표 설계 기준 · 실제 배포 상태 아님</span></div>
+      </div>
+
+      <section class="section" id="overview" aria-labelledby="overview-heading">
+        <div class="diagram-heading"><div class="section-title"><h2 id="overview-heading">전체 아키텍처 한눈에</h2><p>기본 Tiered 구성입니다. 네트워크마다 상주하는 관리 UI·API를 라벨로 표시했습니다. 별도 관리 앱과 원제품 내장 UI, 호스트 실행을 구분합니다.</p></div><!-- OVERVIEW_TOOLBAR --></div>
+        <div class="diagram-viewport" role="region" aria-label="머신 A B C와 모든 네트워크 영역을 함께 보는 전체 아키텍처" tabindex="0"><!-- OVERVIEW_DIAGRAM --></div>
+        <p class="diagram-note">전체 지도는 항상 펼쳐둡니다. 아래에서 개별 흐름을 재생하거나 Single Host·Hybrid 배치를 비교할 수 있습니다. 좁은 화면에서는 그림을 좌우로 이동해 보세요.</p>
+        <dl class="terms" aria-label="그림에서 쓰는 약어">
+          <div><dt id="term-dp">DP · Data Plane <span>(데이터 플레인)</span></dt><dd>실제 요청과 데이터를 전달하는 부분입니다. 여기서는 Kuma가 관리하는 Envoy 프록시이며, <code>svc-dp</code>는 서비스 영역의 DP를 뜻합니다.</dd></div>
+          <div><dt id="term-cp">CP · Control Plane <span>(컨트롤 플레인)</span></dt><dd>DP에 라우팅·인증서·정책 등의 설정을 제공하는 부분입니다. 이 설계에서는 <strong>Kuma CP</strong>가 담당합니다.</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" id="journey" aria-labelledby="journey-heading">
+        <div class="section-title"><h2 id="journey-heading">화면의 조작이 서버 사이에서 어떻게 이어질까요.</h2><p>시나리오를 선택하고 다음 단계로 이동해 보세요. UI가 있는 곳, 지금 요청을 보내는 주체, 결과가 돌아오는 경로를 함께 표시합니다.</p></div>
+        <div class="journey-controls">
+          <label class="journey-picker">따라볼 사용 장면<select id="flow-select" aria-describedby="flow-keyboard-help"><!-- FLOW_OPTIONS --></select></label>
+          <div class="exports"><button type="button" id="flow-open">지도 크게 보기</button><button type="button" data-export="svg" data-flow-export data-diagram="flow-postgres">현재 흐름 SVG 저장</button><button type="button" data-export="png" data-flow-export data-diagram="flow-postgres">PNG 저장</button></div>
+        </div>
+        <div class="journey-context"><p id="flow-intro"></p><details class="journey-scope"><summary>진입 조건·설계 기준</summary><p class="scope" id="flow-condition"></p><p class="scope">위치는 Tiered의 A/B/C 기준입니다. Single Host에서도 같은 논리 경로를 유지합니다. 설계를 따라보는 재생이며 실제 접속·배포를 실행하지 않습니다.</p></details></div>
+        <p class="keyboard-hint" id="flow-keyboard-help"><kbd>←</kbd><kbd>→</kbd> 단계 이동 · <kbd>↑</kbd><kbd>↓</kbd> 시나리오 전환 <span>선택 상자·슬라이더에서는 기본 키 동작</span></p>
+        <div class="playback" aria-label="사용 흐름 재생">
+          <button type="button" id="flow-previous" aria-keyshortcuts="ArrowLeft">이전</button><button type="button" id="flow-play" aria-pressed="false">흐름 재생</button><button type="button" id="flow-next" aria-keyshortcuts="ArrowRight">다음</button><span class="step-counter" id="flow-counter"></span>
+          <label for="flow-position">단계<input type="range" id="flow-position" min="0" max="1" value="0"></label>
+        </div>
+        <div class="flow-explanation">
+          <div class="flow-step-heading" aria-live="polite" aria-atomic="true"><span id="flow-phase"></span><h3 id="flow-step-title"></h3></div>
+          <p id="flow-detail"></p>
+          <div class="flow-screen"><span>지금 보이는 화면</span><strong id="flow-screen"></strong></div>
+          <dl class="flow-meta"><div><dt>보내는 쪽</dt><dd id="flow-sender"></dd></div><div><dt>받는 쪽</dt><dd id="flow-receiver"></dd></div><div><dt>오가는 내용</dt><dd id="flow-payload"></dd></div><div><dt>연결·프로토콜</dt><dd id="flow-protocol"></dd></div></dl>
+        </div>
+        <div class="diagram-viewport" role="region" aria-label="선택한 사용 흐름의 서비스·네트워크 지도" tabindex="0"><!-- FLOW_DIAGRAMS --></div>
+        <div class="flow-caption"><span><strong>진한 선:</strong> 현재 요청·응답 방향</span><span><strong>진한 상자:</strong> 지금 통신하는 구성 요소</span><span><strong>UI 상주:</strong> 화면을 제공하는 서버의 실제 위치</span><span>좁은 화면에서는 좌우로 이동하거나 ‘지도 크게 보기’를 사용하세요.</span></div>
+        <p class="flow-note" id="flow-note"></p><p class="flow-provenance" id="flow-references"></p>
+        <noscript><p>단계 재생에는 JavaScript가 필요합니다. 아래 관리 UI 위치와 배치·요청 도해는 그대로 읽을 수 있습니다.</p></noscript>
+      </section>
+
+      <section class="section" id="management" aria-labelledby="management-heading">
+        <div class="section-title"><h2 id="management-heading">관리 주소와 UI의 상주 위치는 다릅니다.</h2><p>관리자는 WireGuard → 관리 Traefik으로 들어옵니다. 별도 관리 앱은 .mgmt에 실행되고, 제품 내장 UI는 실제 제품의 네트워크에 남습니다.</p></div>
+        <div class="ui-table-scroll"><table class="ui-table"><thead><tr><th scope="col">관리 화면</th><th scope="col">UI가 실제로 있는 곳</th><th scope="col">형태</th><th scope="col">화면 뒤의 대상</th><th scope="col">접속·조회 경로</th></tr></thead><tbody><!-- MANAGEMENT_ROWS --></tbody></table></div>
+        <p class="diagram-note">Kraken Console은 Infra Server가 정적 UI도 제공하는 예시입니다. 호스트 서비스에 접근할 경로가 필요하며 .mgmt Overlay에 자동 가입하지 않습니다. 외부 제공자의 Console은 외부에 남고 Kraken은 링크·연동 상태를 제공합니다.</p>
+        <details class="ui-atlas"><summary>관리 화면 상주 위치를 그림으로 보기</summary><!-- MANAGEMENT_TOOLBAR --><div class="diagram-viewport" role="region" aria-label="관리 UI의 실제 상주 위치 지도" tabindex="0"><!-- MANAGEMENT_DIAGRAM --></div></details>
+      </section>
+
+      <section class="section" id="configuration" aria-labelledby="configuration-heading">
+        <div class="section-title"><h2 id="configuration-heading">실행 머신을 정하고, 외부 자원을 선택합니다.</h2><p>Single Host와 Tiered는 배치 방식입니다. Hybrid 외부 연동은 두 방식 모두에 추가할 수 있습니다.</p></div>
+        <div class="controls" aria-label="아키텍처 구성 선택">
+          <div class="control-group"><span class="control-label" id="topology-label">머신 배치</span><div class="segmented" role="group" aria-labelledby="topology-label"><button type="button" data-topology="single-host" aria-pressed="true">Single Host</button><button type="button" data-topology="tiered" aria-pressed="false">Tiered</button></div></div>
+          <label class="hybrid-label"><input id="hybrid" type="checkbox">Hybrid 외부 연동 <small>서비스별 DB·파일·실행 환경 선택</small></label>
+        </div>
+        <p class="diagram-note mobile-hint">그림의 글자 크기를 유지했습니다. 좁은 화면에서는 그림을 좌우로 이동해 보세요.</p>
+        <div id="configuration-panels" aria-live="polite">
+          <!-- CONFIGURATION_DIAGRAMS -->
+        </div>
+        <div class="legend" aria-label="역할 색상"><span><i></i>ops 운영·관리</span><span class="platform"><i></i>platform 공통 기반</span><span class="workloads"><i></i>workloads 서비스</span><span class="external"><i></i>외부 서비스</span></div>
+        <p class="diagram-note">Hybrid 그림은 서비스 A의 DB·파일만 외부로 연결한 예시입니다. 서비스 B와 Kuma·Keycloak 전용 DB는 내부에 남습니다. 실제 통신 홉은 아래 요청 경로를 따릅니다.</p>
+      </section>
+
+      <section class="section" id="channels" aria-labelledby="channels-heading">
+        <div class="diagram-heading"><div class="section-title"><h2 id="channels-heading">채널은 머신과 별개인 네트워크 영역입니다.</h2><p>선은 요청 흐름이 아니라 DP의 네트워크 소속입니다. 각 공유 DP는 자기 영역과 공통 Overlay 양쪽에 연결됩니다.</p></div><!-- NETWORK_TOOLBAR --></div>
+        <div class="diagram-viewport" role="region" aria-label="Docker Overlay 네트워크 영역과 공유 DP 소속" tabindex="0"><!-- NETWORK_DIAGRAM --></div>
+        <div class="reader-note"><p><strong>.mesh-control은 두 역할을 함께 합니다.</strong> 각 DP가 Kuma CP에서 설정을 받는 연결과, DP끼리 데이터를 주고받는 연결이 같은 Overlay를 사용합니다.</p></div>
+        <p class="diagram-note">일반 앱과 DB를 모두 공통 Overlay에 넣는 구성은 아닙니다. 같은 영역 안의 직접 통신은 허용하며, 모든 통신이 자동으로 DP를 통과한다고 가정하지 않습니다.</p>
+      </section>
+
+      <section class="section" id="traffic" aria-labelledby="traffic-heading">
+        <div class="diagram-heading"><div class="section-title"><h2 id="traffic-heading">사용자 요청, 관리 요청, 설정 연결을 구분합니다.</h2><p>공개 서비스와 관리 화면은 각각 별도 Traefik을 사용합니다. Kuma CP의 설정 연결은 각 DP에서 직접 맺습니다.</p></div><!-- PATHS_TOOLBAR --></div>
+        <div class="diagram-viewport" role="region" aria-label="사용자 요청, DB 요청, 관리 요청과 직접 xDS 연결" tabindex="0"><!-- PATHS_DIAGRAM --></div>
+        <p class="diagram-note">응답은 기존 연결을 따라 돌아옵니다. Keycloak의 사용자 인증·앱의 권한 검사와 Mesh mTLS는 별개입니다.</p>
+      </section>
+
+      <section class="section" id="principles" aria-labelledby="principles-heading">
+        <div class="section-title"><h2 id="principles-heading">배치가 달라져도 유지하는 원칙</h2></div>
+        <div class="principles">
+          <div><h3>제어 서버는 하나</h3><p>Infra Server·SQLite와 Swarm Manager는 각각 하나입니다. 일반 서비스 replica 1이 기본이며, 호스트 수집을 선택하면 노드별 수집기를 별도로 고려합니다.</p></div>
+          <div><h3>배치 변경과 데이터 이동은 별도</h3><p>데이터는 기본적으로 /srv/homeinfra 아래 로컬 디렉터리에 보존합니다. 서비스를 다른 머신에 놓는 것만으로 볼륨이 이동하지 않습니다.</p></div>
+          <div><h3>관리 기능은 제품 정의에서 생성</h3><p>내장 UI, 별도 관리 앱, 외부 콘솔 링크, 미지원 상태를 구분합니다. 관리를 해제해도 원본 DB와 데이터는 보존합니다.</p></div>
+          <div><h3>실제 호환성 검증은 남아 있음</h3><p>영역별 공유 Kuma DP의 다중 Listener·Outbound, Swarm 주소 처리와 제품 관리 UI/API 연결은 버전을 고정한 실제 검증이 필요합니다.</p></div>
+        </div>
+      </section>
+    </main>
+    <footer><div class="footer-row"><span>Kraken 아키텍처 가이드</span><a href="init/archive/digest-handoff-v1/public/docs/PRODUCT_SPEC.html">제품 요구사항 원문</a></div><p>원본 기준: init/archive/handoff의 PRODUCT_SPEC, ARCHITECTURE 및 Mermaid 도면. 이 문서는 설계 설명용이며 실제 머신·Docker·외부 계정에 접속하지 않습니다.</p><div id="export-status" role="status" aria-live="polite"></div></footer>
+  </div>
+  <dialog id="flow-dialog" class="map-dialog" aria-labelledby="flow-dialog-title"><div class="map-dialog-header"><h3 id="flow-dialog-title">현재 단계의 지도</h3><div class="map-zoom"><button type="button" id="flow-zoom-out" aria-label="지도 축소">−</button><output id="flow-zoom-value">100%</output><button type="button" id="flow-zoom-in" aria-label="지도 확대">+</button><button type="button" id="flow-dialog-close">닫기</button></div></div><div id="flow-dialog-canvas" class="map-dialog-canvas"></div></dialog>
+  <script type="application/json" id="flow-data"><!-- FLOW_DATA --></script>
+  <script><!-- FLOW_SCRIPT --></script>
+  <script>
+    (() => {
+      let topology = 'single-host';
+      const hybrid = document.getElementById('hybrid');
+      const update = () => {
+        const selected = topology + (hybrid.checked ? '-hybrid' : '');
+        document.querySelectorAll('.config-panel').forEach(panel => { panel.hidden = panel.id !== selected; });
+        document.querySelectorAll('[data-topology]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.topology === topology)));
+      };
+      document.querySelectorAll('[data-topology]').forEach(button => button.addEventListener('click', () => { topology = button.dataset.topology; update(); }));
+      hybrid.addEventListener('change', update);
+      const status = document.getElementById('export-status');
+      const download = (blob, name) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      };
+      document.querySelectorAll('[data-export]').forEach(button => button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          const name = button.dataset.diagram;
+          const svg = document.querySelector(`svg[aria-labelledby="${name}-title ${name}-desc"]`);
+          const source = new XMLSerializer().serializeToString(svg);
+          const blob = new Blob([source], {type:'image/svg+xml;charset=utf-8'});
+          if (button.dataset.export === 'svg') {
+            download(blob, `kraken-${name}.svg`);
+          } else {
+            const url = URL.createObjectURL(blob);
+            try {
+              const image = new Image();
+              const loaded = new Promise((resolve, reject) => { image.onload = resolve; image.onerror = () => reject(new Error('그림을 읽지 못했습니다.')); });
+              image.src = url; await loaded;
+              const canvas = document.createElement('canvas');
+              canvas.width = svg.viewBox.baseVal.width * 2; canvas.height = svg.viewBox.baseVal.height * 2;
+              const context = canvas.getContext('2d');
+              context.drawImage(image, 0, 0, canvas.width, canvas.height);
+              const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+              if (!png) throw new Error('PNG를 생성하지 못했습니다.');
+              download(png, button.dataset.filename || `kraken-${name}.png`);
+            } finally { URL.revokeObjectURL(url); }
+          }
+          status.textContent = `${name} ${button.dataset.export.toUpperCase()} 저장을 시작했습니다.`;
+        } catch (error) { status.textContent = `저장하지 못했습니다: ${error.message}`; }
+        finally { button.disabled = false; }
+      }));
+    })();
+  </script>
+</body>
+</html>

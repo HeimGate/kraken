@@ -1,0 +1,17 @@
+flowchart TD
+    CLIENT["공통 Client · REST · SSE"] --> API["API · 인증 · 접근 제어"]
+    subgraph PROCESS["Infra Server · 하나의 프로세스"]
+        API --> VALIDATE["표준 모델 · 설정 검증"]
+        VALIDATE --> PLAN["Planner · Diff · 작업 의존성"]
+        PLAN --> JOB["영구 Job · 실행 잠금 · 재시도"]
+        JOB --> EXEC["Executor · 작업 실행"]
+        EXEC --> PLUGIN["Provider Registry · 어댑터"]
+        OBSERVE["Observer · 실제 상태 조회"] --> PLUGIN
+        PLAN --> DB["SQLite · Revision · 자원 · Job · Event"]
+        JOB --> DB
+        OBSERVE --> DB
+        DB --> STREAM["이벤트 스트림"]
+        STREAM --> API
+        SCHEDULE["Scheduler · 백업 작업 예약"] --> JOB
+    end
+    PLUGIN --> TARGET["Docker · Kuma · 제품 API · 호스트 · 외부 서비스"]

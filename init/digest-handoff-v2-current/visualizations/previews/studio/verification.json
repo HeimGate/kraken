@@ -1,0 +1,382 @@
+[
+  {
+    "id": "moonlight",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 982
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 982
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 1091
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1425
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1480
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": true,
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  },
+  {
+    "id": "orbit",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 993
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 993
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 1003
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1341
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1335
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": "Traefik",
+    "searchWorks": "not present",
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  },
+  {
+    "id": "glacier",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 853
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 853
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 1173
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1277
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1314
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": "Traefik",
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  },
+  {
+    "id": "amethyst",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 863
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 863
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 924
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1102
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1097
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": true,
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  },
+  {
+    "id": "silver",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 869
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 869
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 863
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1392
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1460
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": true,
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  },
+  {
+    "id": "polar",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 1053
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 1053
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 1035
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1217
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1255
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": true,
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 2
+  },
+  {
+    "id": "halo",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 893
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 893
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 893
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 841
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 899
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": true,
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  },
+  {
+    "id": "dusk",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 933
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 933
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 1020
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1603
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1637
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": true,
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  },
+  {
+    "id": "eclipse",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 879
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 879
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 1226
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1723
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1739
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": true,
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  },
+  {
+    "id": "bifrost",
+    "dimensions": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 863
+      },
+      {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "height": 863
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "height": 966
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 1002
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "height": 1020
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "detailVisible": true,
+    "searchWorks": true,
+    "serversVisible": 3,
+    "jobsVisible": 3,
+    "settingsPersist": true,
+    "addedVisible": 1
+  }
+]

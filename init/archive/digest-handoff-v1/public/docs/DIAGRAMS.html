@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>아키텍처 다이어그램 · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/docs/DIAGRAMS.md?raw=1" download="DIAGRAMS.md">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout">
+    <aside class="document-toc"><strong>이 문서의 내용</strong><nav aria-label="문서 목차"><a class="toc-depth-2" href="#section-2">읽는 방법</a>
+<a class="toc-depth-2" href="#section-3">그림 목록</a>
+<a class="toc-depth-2" href="#D-01">D-01. 툴과 관리 대상의 전체 관계</a>
+<a class="toc-depth-2" href="#D-02">D-02. Infra Server 내부 모듈</a>
+<a class="toc-depth-2" href="#D-03">D-03. Single Host 물리 배치</a>
+<a class="toc-depth-2" href="#D-04">D-04. Tiered 머신 A·B·C 배치</a>
+<a class="toc-depth-2" href="#D-05">D-05. Hybrid 외부 서비스 연결</a>
+<a class="toc-depth-2" href="#D-06">D-06. 사용자 요청과 DB 연결 경로</a>
+<a class="toc-depth-2" href="#D-07">D-07. 동적 관리 앱과 내장 콘솔 경로</a>
+<a class="toc-depth-2" href="#D-08">D-08. Kuma 관리 API·xDS·DP 데이터 연결 구분</a>
+<a class="toc-depth-2" href="#D-09">D-09. 서버 관측과 브라우저 Replay 파이프라인</a>
+<a class="toc-depth-2" href="#D-10">D-10. DB 벤더 추가와 동적 설정·관리 생성</a>
+<a class="toc-depth-2" href="#D-11">D-11. Plan·Apply·영구 Job과 재접속</a>
+<a class="toc-depth-2" href="#D-12">D-12. 최초 설치와 복구 의존성</a>
+<a class="toc-depth-2" href="#D-13">D-13. 영구 데이터·백업·머신 이관</a></nav></aside>
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / DIAGRAMS.md</div>
+      <details class="mobile-toc"><summary>목차 보기</summary><nav aria-label="모바일 문서 목차"><a class="toc-depth-2" href="#section-2">읽는 방법</a>
+<a class="toc-depth-2" href="#section-3">그림 목록</a>
+<a class="toc-depth-2" href="#D-01">D-01. 툴과 관리 대상의 전체 관계</a>
+<a class="toc-depth-2" href="#D-02">D-02. Infra Server 내부 모듈</a>
+<a class="toc-depth-2" href="#D-03">D-03. Single Host 물리 배치</a>
+<a class="toc-depth-2" href="#D-04">D-04. Tiered 머신 A·B·C 배치</a>
+<a class="toc-depth-2" href="#D-05">D-05. Hybrid 외부 서비스 연결</a>
+<a class="toc-depth-2" href="#D-06">D-06. 사용자 요청과 DB 연결 경로</a>
+<a class="toc-depth-2" href="#D-07">D-07. 동적 관리 앱과 내장 콘솔 경로</a>
+<a class="toc-depth-2" href="#D-08">D-08. Kuma 관리 API·xDS·DP 데이터 연결 구분</a>
+<a class="toc-depth-2" href="#D-09">D-09. 서버 관측과 브라우저 Replay 파이프라인</a>
+<a class="toc-depth-2" href="#D-10">D-10. DB 벤더 추가와 동적 설정·관리 생성</a>
+<a class="toc-depth-2" href="#D-11">D-11. Plan·Apply·영구 Job과 재접속</a>
+<a class="toc-depth-2" href="#D-12">D-12. 최초 설치와 복구 의존성</a>
+<a class="toc-depth-2" href="#D-13">D-13. 영구 데이터·백업·머신 이관</a></nav></details>
+      <div class="document-prose"><h1 id="section-1">아키텍처 다이어그램</h1>
+<p>이 문서는 개발 Agent가 구현 전 읽어야 하는 구조 계약이다. PRODUCT_SPEC의 요구사항과 함께 해석한다. 구현의 제약 때문에 구조를 바꾸려면 근거를 확인하고 명세·그림·검수 항목을 함께 갱신한다.</p>
+<h2 id="section-2">읽는 방법</h2>
+<ul>
+<li>사각형이 프로세스·모듈·영역 중 무엇을 의미하는지는 각 그림의 범위를 따른다. 모듈이나 영역 상자마다 별도 컨테이너를 만들지 않는다.</li>
+<li>동일한 이름의 구성 요소가 여러 그림에 반복되면 같은 인스턴스를 다른 관점으로 보여주는 것이다.</li>
+<li>실선의 의미는 라벨과 그림의 범위를 따른다. 점선은 배포·설정 등 제어 관계를 표시한다.</li>
+<li>구체적인 제품 목록은 PRODUCT_SPEC 4절을 따른다. 네트워크 소속과 실행 머신은 별개다.</li>
+<li>mmd 파일이 편집 원본이다. 이 문서는 scripts/build_diagram_docs.py로 다시 생성한다.</li>
+<li>다이어그램은 목표 구조다. 실제 배포 성공이나 공유 DP 호환성 검증을 완료했다는 뜻이 아니다.</li>
+</ul>
+<h2 id="section-3">그림 목록</h2>
+<div class="document-table" tabindex="0" role="region" aria-label="문서 표"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>구조</th>
+<th>범위</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D-01</td>
+<td>툴과 관리 대상의 전체 관계</td>
+<td>논리적 호출 구조</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td>Infra Server 내부 모듈</td>
+<td>단일 프로세스 내부</td>
+</tr>
+<tr>
+<td>D-03</td>
+<td>Single Host 물리 배치</td>
+<td>머신 한 대의 배치</td>
+</tr>
+<tr>
+<td>D-04</td>
+<td>Tiered 머신 A·B·C 배치</td>
+<td>물리 배치와 영역 간 관계</td>
+</tr>
+<tr>
+<td>D-05</td>
+<td>Hybrid 외부 서비스 연결</td>
+<td>자체 자원과 외부 자원 사이의 계약</td>
+</tr>
+<tr>
+<td>D-06</td>
+<td>사용자 요청과 DB 연결 경로</td>
+<td>데이터 요청 경로</td>
+</tr>
+<tr>
+<td>D-07</td>
+<td>동적 관리 앱과 내장 콘솔 경로</td>
+<td>정상 관리 접속 경로</td>
+</tr>
+<tr>
+<td>D-08</td>
+<td>Kuma 관리 API·xDS·DP 데이터 연결 구분</td>
+<td>서로 다른 세 가지 연결</td>
+</tr>
+<tr>
+<td>D-09</td>
+<td>서버 관측과 브라우저 Replay 파이프라인</td>
+<td>데이터 수집·저장·조회</td>
+</tr>
+<tr>
+<td>D-10</td>
+<td>DB 벤더 추가와 동적 설정·관리 생성</td>
+<td>플러그인 확장 흐름</td>
+</tr>
+<tr>
+<td>D-11</td>
+<td>Plan·Apply·영구 Job과 재접속</td>
+<td>요청 순서와 작업 수명</td>
+</tr>
+<tr>
+<td>D-12</td>
+<td>최초 설치와 복구 의존성</td>
+<td>초기 설치 단계</td>
+</tr>
+<tr>
+<td>D-13</td>
+<td>영구 데이터·백업·머신 이관</td>
+<td>데이터 위치와 작업 실행 위치</td>
+</tr>
+</tbody></table>
+</div><h2 id="D-01">D-01. 툴과 관리 대상의 전체 관계</h2>
+<p>범위: 논리적 호출 구조. 관련 요구사항: R-01, R-02, R-03, R-04.</p>
+<p>CLI·TUI·Web Console은 같은 Infra Server API를 사용한다. 실제 서비스의 사용자 요청은 Infra Server를 경유하지 않는다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    CLI[&quot;CLI&quot;] --&gt; API[&quot;Infra Server · 공통 API&quot;]
+    WEB[&quot;Web Console&quot;] --&gt; API
+    TUI[&quot;TUI&quot;] --&gt; API
+    API --&gt; CORE[&quot;검증 · 변경 계획 · 영구 Job&quot;]
+    CORE --&gt; STATE[&quot;로컬 SQLite · 설정 · 작업 이력&quot;]
+    CORE --&gt; ADAPTER[&quot;제품 · 배포 · 관리 어댑터&quot;]
+    ADAPTER --&gt; SWARM[&quot;Swarm Manager API&quot;]
+    ADAPTER --&gt; KUMA[&quot;Kuma CP API&quot;]
+    ADAPTER --&gt; HOST[&quot;호스트 작업 · SSH&quot;]
+    ADAPTER --&gt; EXTERNAL[&quot;외부 제공자 API&quot;]
+    SWARM --&gt; RUNNING[&quot;배포된 서비스&quot;]
+    USER[&quot;서비스 사용자&quot;] --&gt; RUNNING
+</code></pre>
+</figure><ul>
+<li>서버의 SQLite와 배포한 제품의 DB는 별개다.</li>
+<li>네트워크 프록시와 인증 세부 경로는 D-06과 D-07을 본다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/01-system-context.html">01-system-context.mmd</a></p>
+<h2 id="D-02">D-02. Infra Server 내부 모듈</h2>
+<p>범위: 단일 프로세스 내부. 관련 요구사항: R-03, R-80, R-81, R-82, R-83, R-86.</p>
+<p>API·Planner·Job·Observer·Scheduler는 하나의 서버 프로세스 안의 모듈이다. 사각형마다 별도 서비스나 DB를 배포하지 않는다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    CLIENT[&quot;공통 Client · REST · SSE&quot;] --&gt; API[&quot;API · 인증 · 접근 제어&quot;]
+    subgraph PROCESS[&quot;Infra Server · 하나의 프로세스&quot;]
+        API --&gt; VALIDATE[&quot;표준 모델 · 설정 검증&quot;]
+        VALIDATE --&gt; PLAN[&quot;Planner · Diff · 작업 의존성&quot;]
+        PLAN --&gt; JOB[&quot;영구 Job · 실행 잠금 · 재시도&quot;]
+        JOB --&gt; EXEC[&quot;Executor · 작업 실행&quot;]
+        EXEC --&gt; PLUGIN[&quot;Provider Registry · 어댑터&quot;]
+        OBSERVE[&quot;Observer · 실제 상태 조회&quot;] --&gt; PLUGIN
+        PLAN --&gt; DB[&quot;SQLite · Revision · 자원 · Job · Event&quot;]
+        JOB --&gt; DB
+        OBSERVE --&gt; DB
+        DB --&gt; STREAM[&quot;이벤트 스트림&quot;]
+        STREAM --&gt; API
+        SCHEDULE[&quot;Scheduler · 백업 작업 예약&quot;] --&gt; JOB
+    end
+    PLUGIN --&gt; TARGET[&quot;Docker · Kuma · 제품 API · 호스트 · 외부 서비스&quot;]
+</code></pre>
+</figure><ul>
+<li>상태 저장은 로컬 SQLite 한 개를 기본으로 한다.</li>
+<li>Provider는 실제 관측과 제품별 처리를 담당하고 공통 엔진이 배치와 소유권을 관리한다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/02-server-internals.html">02-server-internals.mmd</a></p>
+<h2 id="D-03">D-03. Single Host 물리 배치</h2>
+<p>범위: 머신 한 대의 배치. 관련 요구사항: R-10, R-20, R-22, R-30, R-36.</p>
+<p>ops·platform·workloads 역할과 네트워크 구분을 유지하면서 실행 머신만 한 대로 합친다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    ADMIN[&quot;관리자&quot;] --&gt; VPN[&quot;WireGuard 접속&quot;]
+    USER[&quot;서비스 사용자&quot;] --&gt; CF[&quot;Cloudflare Tunnel&quot;]
+    subgraph HOST[&quot;머신 1대 · Single Host&quot;]
+        SERVER[&quot;호스트 서비스 · Infra Server · 로컬 SQLite&quot;]
+        MANAGER[&quot;Docker Engine · Swarm Manager&quot;]
+        OPS[&quot;ops · .bastion · .mgmt&quot;]
+        PLATFORM[&quot;platform · 공통 인프라 영역&quot;]
+        WORK[&quot;workloads · .svc-* · 서비스 App&quot;]
+        SERVER -.-&gt;|&quot;배포 제어&quot;| MANAGER
+        MANAGER -.-&gt; OPS
+        MANAGER -.-&gt; PLATFORM
+        MANAGER -.-&gt; WORK
+        OPS --&gt;|&quot;정상 관리 경로&quot;| SERVER
+        OPS --&gt;|&quot;제품 관리 경로&quot;| PLATFORM
+        PLATFORM --&gt;|&quot;공개 게이트웨이 요청&quot;| WORK
+        WORK --&gt;|&quot;인증 · DB · 수집&quot;| PLATFORM
+    end
+    VPN --&gt; OPS
+    CF --&gt; PLATFORM
+</code></pre>
+</figure><ul>
+<li>영역 상자는 여러 구성 요소를 묶은 것이며 컨테이너 한 개를 뜻하지 않는다.</li>
+<li>Infra Server는 호스트 서비스이고 나머지 컨테이너를 Swarm이 실행한다.</li>
+<li>공통 인프라 목록은 PRODUCT_SPEC 4절의 표를 따른다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/03-single-host.html">03-single-host.mmd</a></p>
+<h2 id="D-04">D-04. Tiered 머신 A·B·C 배치</h2>
+<p>범위: 물리 배치와 영역 간 관계. 관련 요구사항: R-11, R-13, R-20, R-23, R-30, R-35, R-36.</p>
+<p>A는 ops와 Manager, B는 공통 인프라 Worker, C는 서비스 Worker다. CP는 B의 기본 배치이며 관리 프록시와 독립 관리 앱은 A에 둔다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    ADMIN[&quot;관리자&quot;] --&gt; MGMT
+    USER[&quot;서비스 사용자&quot;] --&gt; EDGE
+    subgraph A[&quot;머신 A · ops&quot;]
+        SERVER[&quot;Infra Server · SQLite · 호스트 서비스&quot;]
+        MANAGER[&quot;Docker Engine · Swarm Manager&quot;]
+        MGMT[&quot;.bastion · .mgmt · WireGuard · 관리 앱&quot;]
+        MGMT --&gt;|&quot;관리 API&quot;| SERVER
+        SERVER -.-&gt;|&quot;배포 제어&quot;| MANAGER
+    end
+    subgraph B[&quot;머신 B · platform · Swarm Worker&quot;]
+        EDGE[&quot;.edge · cloudflared · 공개용 Traefik · edge-dp&quot;]
+        CORE[&quot;.auth-secret · .database · 인증 · DB · 저장소&quot;]
+        CONTROL[&quot;.mesh-control · Kuma CP · 전용 PostgreSQL&quot;]
+        OBS[&quot;.agent · .agg · 수집 · 관측 저장소&quot;]
+    end
+    subgraph C[&quot;머신 C · workloads · Swarm Worker&quot;]
+        APPS[&quot;.svc-* · 서비스 App · 영역별 공유 svc-dp&quot;]
+    end
+    MANAGER -.-&gt;|&quot;Swarm 스케줄링&quot;| CORE
+    MANAGER -.-&gt;|&quot;Swarm 스케줄링&quot;| APPS
+    EDGE --&gt;|&quot;서비스 요청&quot;| APPS
+    EDGE --&gt;|&quot;로그인 요청&quot;| CORE
+    EDGE --&gt;|&quot;브라우저 수집 데이터&quot;| OBS
+    APPS --&gt;|&quot;인증 · 데이터 요청&quot;| CORE
+    APPS --&gt;|&quot;로그 · 트레이스&quot;| OBS
+    MGMT --&gt;|&quot;관리 경로&quot;| CORE
+    MGMT --&gt;|&quot;조회&quot;| OBS
+    SERVER -.-&gt;|&quot;Kuma 설정&quot;| CONTROL
+</code></pre>
+</figure><ul>
+<li>공개 사용자 요청은 Cloudflare Tunnel을 거쳐 .edge로 들어온다. 그래프의 사용자 선은 이 경로를 요약한다.</li>
+<li>점선은 제어 관계의 일부를 요약한 것이다. Manager가 다른 플랫폼 요소도 관리한다.</li>
+<li>.mesh-control은 A와 C의 DP도 연결되는 Overlay다. 네트워크가 B에 한정되는 것은 아니다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/04-tiered.html">04-tiered.mmd</a></p>
+<h2 id="D-05">D-05. Hybrid 외부 서비스 연결</h2>
+<p>범위: 자체 자원과 외부 자원 사이의 계약. 관련 요구사항: R-12, R-60, R-66, R-70, R-71, R-72, R-73.</p>
+<p>머신 배치를 바꾸지 않고 서비스별 DB·Object Storage·실행 환경을 선택한다. 기본 저장소와 백업 저장소는 독립된 자원이다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    subgraph SELF[&quot;자체 인프라 · Single Host 또는 Tiered&quot;]
+        SERVER[&quot;Infra Server · 설정 · 자원 연결&quot;]
+        APP[&quot;서비스 App&quot;]
+        LOCALDB[&quot;로컬 DB · 지정한 서비스에서 사용&quot;]
+        BACKUP[&quot;원본 데이터에 접근하는 백업 작업&quot;]
+        CONSOLE[&quot;.mgmt · 관리 목록&quot;]
+        APP --&gt; LOCALDB
+        SERVER -.-&gt; APP
+        SERVER -.-&gt; BACKUP
+        SERVER -.-&gt; CONSOLE
+    end
+    subgraph EXTERNAL[&quot;외부 서비스 · Swarm에 포함되지 않음&quot;]
+        DATABASE[&quot;외부 DB · 예: Supabase PostgreSQL&quot;]
+        OBJECT[&quot;기본 파일 저장소 · 예: S3&quot;]
+        REPO[&quot;백업 Repository · 예: S3 또는 Drive&quot;]
+        WEB[&quot;외부 실행 앱 · 예: Vercel&quot;]
+    end
+    APP --&gt;|&quot;선택한 자원 Binding&quot;| DATABASE
+    APP --&gt;|&quot;파일 저장 · 조회&quot;| OBJECT
+    BACKUP --&gt;|&quot;일관성 있는 백업본 업로드&quot;| REPO
+    WEB --&gt;|&quot;앱 API 요청&quot;| APP
+    CONSOLE --&gt;|&quot;외부 콘솔 링크&quot;| DATABASE
+    SERVER -.-&gt;|&quot;연결 · 지원하는 수명주기 작업&quot;| DATABASE
+</code></pre>
+</figure><ul>
+<li>외부 앱에서 자체 앱으로 가는 HTTP 요청은 기존 .edge 공개 API 경로를 사용하며 Overlay에 직접 가입하지 않는다.</li>
+<li>외부 콘솔은 .mgmt로 옮겨지는 것이 아니라 링크와 연동 상태를 제공한다.</li>
+<li>reference 자원을 등록 해제해도 실제 외부 자원을 삭제하지 않는다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/05-hybrid.html">05-hybrid.mmd</a></p>
+<h2 id="D-06">D-06. 사용자 요청과 DB 연결 경로</h2>
+<p>범위: 데이터 요청 경로. 관련 요구사항: R-35, R-41, R-44, R-45, R-46, R-90, R-91.</p>
+<p>공개 요청은 edge-dp와 해당 서비스의 공유 DP를 거쳐 App에 전달된다. App의 DB 연결은 같은 svc-dp의 별도 Outbound를 사용한다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    BROWSER[&quot;사용자 브라우저&quot;] --&gt; CF[&quot;Cloudflare&quot;]
+    subgraph EDGE[&quot;.edge&quot;]
+        TUNNEL[&quot;cloudflared&quot;] --&gt; TRAEFIK[&quot;공개용 Traefik&quot;]
+        TRAEFIK --&gt; EDP[&quot;edge-dp · Envoy&quot;]
+    end
+    subgraph SVC[&quot;.svc-a&quot;]
+        SDP[&quot;공유 svc-a-dp · Inbound와 Outbound&quot;]
+        APP[&quot;서비스 App&quot;]
+        SDP --&gt;|&quot;Inbound · 앱 요청&quot;| APP
+        APP --&gt;|&quot;Outbound · DB 요청&quot;| SDP
+    end
+    subgraph DATABASE[&quot;.database&quot;]
+        DDP[&quot;database-dp&quot;] --&gt; DB[&quot;업무 DB&quot;]
+    end
+    subgraph AUTH[&quot;.auth-secret&quot;]
+        ADP[&quot;auth-dp&quot;] --&gt; KC[&quot;Keycloak · 로그인 엔드포인트&quot;]
+    end
+    CF --&gt; TUNNEL
+    EDP --&gt;|&quot;앱 경로&quot;| SDP
+    EDP --&gt;|&quot;로그인 경로&quot;| ADP
+    SDP --&gt;|&quot;DB Outbound 경로&quot;| DDP
+</code></pre>
+</figure><ul>
+<li>svc-dp 상자 하나가 Inbound와 Outbound를 함께 가진다. 같은 App을 위해 DP 두 개를 배포하는 그림이 아니다.</li>
+<li>응답은 사용한 연결을 통해 돌아오며 그림에는 요청 방향을 표시한다.</li>
+<li>영역 내부 직접 통신은 허용한다. 그림이 모든 통신의 강제 경유를 뜻하지 않는다.</li>
+<li>Keycloak 로그인 흐름과 앱의 실제 인가 검사는 별도 기능이다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/06-public-request.html">06-public-request.mmd</a></p>
+<h2 id="D-07">D-07. 동적 관리 앱과 내장 콘솔 경로</h2>
+<p>범위: 정상 관리 접속 경로. 관련 요구사항: R-50, R-51, R-52, R-54, R-55, R-56, R-57, R-58.</p>
+<p>Companion은 A에 실행하고 DB 프로토콜로 대상에 연결한다. Embedded는 실제 제품의 UI/API로 브라우저 요청을 전달한다. 관리 목록은 등록한 구성 요소에서 생성한다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    ADMIN[&quot;관리자 · WireGuard&quot;] --&gt; TRAEFIK
+    subgraph A[&quot;머신 A · .mgmt&quot;]
+        TRAEFIK[&quot;관리용 Traefik&quot;]
+        MENU[&quot;툴 Console · 동적 관리 목록&quot;]
+        TOOL[&quot;Companion 관리 앱 · 대상별 또는 공유&quot;]
+        MDP[&quot;mgmt-dp&quot;]
+        TRAEFIK --&gt; MENU
+        TRAEFIK --&gt; TOOL
+        TRAEFIK --&gt;|&quot;Embedded UI/API 요청&quot;| MDP
+        TOOL --&gt;|&quot;제품 접속 프로토콜&quot;| MDP
+    end
+    subgraph B[&quot;머신 B · 실제 제품&quot;]
+        DDP[&quot;database-dp&quot;] --&gt; DB[&quot;Redis · PostgreSQL&quot;]
+        DDP --&gt; RUST[&quot;RustFS · 내장 Console/API&quot;]
+        AGGDP[&quot;agg-dp&quot;] --&gt; MONGO[&quot;MongoDB&quot;]
+        AUTHDP[&quot;auth-dp&quot;] --&gt; VAULT[&quot;Vault · 내장 UI/API&quot;]
+    end
+    MDP --&gt; DDP
+    MDP --&gt; AGGDP
+    MDP --&gt; AUTHDP
+    MENU --&gt;|&quot;External-link&quot;| EXTERNAL[&quot;외부 제공자 Console&quot;]
+    REGISTRY[&quot;구성 요소 · 관리 어댑터 정의&quot;] -.-&gt;|&quot;앱 · 연결 · 경로 · 메뉴 계획&quot;| MENU
+</code></pre>
+</figure><ul>
+<li>여기의 Console은 메뉴를 제공한다. 링크 클릭 시 모든 제품의 요청을 Infra Server가 프록시하는 구조는 아니다.</li>
+<li>같은 database-dp가 업무 DB와 RustFS 관리 엔드포인트를 함께 처리할 수 있도록 Listener를 구분한다.</li>
+<li>초기 관리 도구 후보는 Redis Insight·mongo-express·pgAdmin이며 실제 설치는 지원하는 어댑터에 따른다.</li>
+<li>GUI만 전달하지 말고 GUI가 호출하는 API와 기준 URL도 함께 구성한다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/07-dynamic-management.html">07-dynamic-management.mmd</a></p>
+<h2 id="D-08">D-08. Kuma 관리 API·xDS·DP 데이터 연결 구분</h2>
+<p>범위: 서로 다른 세 가지 연결. 관련 요구사항: R-40, R-41, R-42, R-43, R-44, R-47, R-48, R-49.</p>
+<p>GUI/API와 xDS는 같은 kuma-cp 프로세스가 제공하는 인터페이스다. 관리 요청은 mgmt-dp를 거치고 DP 자체의 설정 연결은 CP로 직접 연결한다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    ADMIN[&quot;관리자 · WireGuard&quot;] --&gt; TRAEFIK
+    subgraph A[&quot;머신 A · .mgmt&quot;]
+        TRAEFIK[&quot;관리용 Traefik&quot;] --&gt;|&quot;관리 요청&quot;| MDP[&quot;mgmt-dp&quot;]
+    end
+    subgraph B[&quot;머신 B · .mesh-control&quot;]
+        subgraph CP[&quot;kuma-cp · 하나의 서버&quot;]
+            API[&quot;내장 GUI/API · 5681 또는 5682&quot;]
+            XDS[&quot;Bootstrap · xDS · 인증서 · 5678&quot;]
+        end
+        PG[&quot;kuma-postgres · 로컬 영구 데이터&quot;]
+        API --&gt;|&quot;설정 저장 · 조회&quot;| PG
+        XDS --&gt;|&quot;설정 조회&quot;| PG
+        DDP[&quot;database-dp · .database에도 연결&quot;]
+    end
+    SDP[&quot;머신 C · svc-dp · .svc-*에도 연결&quot;]
+    MDP --&gt;|&quot;MeshExternalService · 관리 HTTPS&quot;| API
+    MDP -.-&gt;|&quot;자기 설정 연결 · 직접&quot;| XDS
+    DDP -.-&gt;|&quot;자기 설정 연결 · 직접&quot;| XDS
+    SDP -.-&gt;|&quot;자기 설정 연결 · 직접&quot;| XDS
+    MDP --&gt;|&quot;DP 간 데이터 · Mesh mTLS&quot;| DDP
+    SDP --&gt;|&quot;DP 간 데이터 · Mesh mTLS&quot;| DDP
+</code></pre>
+</figure><ul>
+<li>실선의 관리 HTTPS와 DP 간 Mesh mTLS는 다른 연결이다. CP에 DP를 새로 붙이는 그림이 아니다.</li>
+<li>포트는 기본값이며 실제 고정 제품 버전에서 확인한다. 관리 TLS를 구성했다면 5682를 사용한다.</li>
+<li>mgmt-dp는 .mgmt와 .mesh-control, database-dp는 .database와 .mesh-control, svc-dp는 .svc-*와 .mesh-control에 연결한다.</li>
+<li>공유 게이트웨이는 구현 전 고정 Kuma 버전과 Swarm 주소 처리 검증이 필요하다. 일반 Sidecar 자동 주입으로 간주하지 않는다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/08-kuma-cp-dp.html">08-kuma-cp-dp.mmd</a></p>
+<h2 id="D-09">D-09. 서버 관측과 브라우저 Replay 파이프라인</h2>
+<p>범위: 데이터 수집·저장·조회. 관련 요구사항: R-24, R-32, R-33, R-34.</p>
+<p>서버 로그·트레이스·메트릭과 브라우저 로그·Replay의 저장 및 조회 경로를 분리한다. Replay 데이터는 ClickHouse에, HyperDX 앱 상태는 MongoDB에 저장한다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    HOST[&quot;호스트별 OTel Agent · 서버 계측&quot;] --&gt; SC[&quot;.agent · 서버용 OTel Collector&quot;]
+    SC --&gt;|&quot;로그&quot;| LOKI[&quot;.agg · Loki&quot;]
+    SC --&gt;|&quot;트레이스&quot;| TEMPO[&quot;.agg · Tempo&quot;]
+    PROM[&quot;.agg · Prometheus&quot;] --&gt;|&quot;메트릭 수집&quot;| SC
+    GRAFANA[&quot;.mgmt · Grafana&quot;] --&gt; PROM
+    GRAFANA --&gt; LOKI
+    GRAFANA --&gt; TEMPO
+    SDK[&quot;브라우저 · ClickStack SDK&quot;] --&gt; EDGE[&quot;기존 .edge · 수집 전용 경로&quot;]
+    EDGE --&gt; CC[&quot;.agent · ClickStack Collector&quot;]
+    CC --&gt;|&quot;클라이언트 로그 · Replay 이벤트&quot;| CH[&quot;.agg · ClickHouse&quot;]
+    HYPERDX[&quot;.mgmt · HyperDX&quot;] --&gt;|&quot;조회 · Replay&quot;| CH
+    HYPERDX --&gt;|&quot;사용자 · 대시보드 등 앱 상태&quot;| MONGO[&quot;.agg · MongoDB&quot;]
+    ADMIN[&quot;관리자 · 기존 .mgmt 접속&quot;] --&gt; GRAFANA
+    ADMIN --&gt; HYPERDX
+</code></pre>
+</figure><ul>
+<li>이 그림에서는 기존 공유 DP와 관리 프록시를 생략하고 파이프라인에 집중한다.</li>
+<li>Collector의 메트릭 노출·Aggregation과 Prometheus 수집 대상은 호스트 구분을 유지하도록 제품 설정으로 생성한다.</li>
+<li>HyperDX에 서버 트레이스까지 함께 표시하려면 별도 Export와 Trace Context 연동이 필요하다.</li>
+<li>ClickStack Collector 설정 동기화 같은 제어 연결은 이 데이터 그림에서 생략한다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/09-observability.html">09-observability.mmd</a></p>
+<h2 id="D-10">D-10. DB 벤더 추가와 동적 설정·관리 생성</h2>
+<p>범위: 플러그인 확장 흐름. 관련 요구사항: R-50, R-60, R-61, R-62, R-63, R-64, R-65.</p>
+<p>새 벤더를 Provider로 등록하면 스키마와 지원 기능을 읽어 폼·검증·배포·관리·백업 계획에 연결한다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    PACKAGE[&quot;신규 DB Provider 패키지&quot;] --&gt; REGISTRY[&quot;플러그인 등록 · 버전 · 지원 기능&quot;]
+    REGISTRY --&gt; SCHEMA[&quot;설정 Schema · UI 힌트&quot;]
+    SCHEMA --&gt; FORM[&quot;CLI 입력 검증 · Web 설정 폼&quot;]
+    FORM --&gt; VALIDATE[&quot;제품 검증 · Binding 호환성 검사&quot;]
+    REGISTRY --&gt;|&quot;제품별 Validate와 Plan&quot;| VALIDATE
+    VALIDATE --&gt; PLAN[&quot;공통 Plan · 배치 · 의존성&quot;]
+    PLAN --&gt; DEPLOY[&quot;자체 배포 또는 외부 자원 연결&quot;]
+    PLAN --&gt; CONNECT[&quot;Secret · 접속 정보 · DP 경로&quot;]
+    PLAN --&gt; MGMT[&quot;.mgmt 관리 앱 또는 내장 UI 경로&quot;]
+    PLAN --&gt; BACKUP[&quot;지원하는 백업 · 복원 작업&quot;]
+    OBSERVE[&quot;Provider Observe · 실제 상태&quot;] --&gt; REGISTRY
+</code></pre>
+</figure><ul>
+<li>백업·복원처럼 선택적인 기능은 지원할 때만 생성한다.</li>
+<li>플러그인은 역할별 머신을 하드코딩하지 않는다. 공통 엔진이 토폴로지에 따라 배치한다.</li>
+<li>가상 Descriptor를 등록한 것과 실제 배포 어댑터가 준비된 상태를 구분한다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/10-plugin-extension.html">10-plugin-extension.mmd</a></p>
+<h2 id="D-11">D-11. Plan·Apply·영구 Job과 재접속</h2>
+<p>범위: 요청 순서와 작업 수명. 관련 요구사항: R-80, R-81, R-82, R-83.</p>
+<p>Plan 생성은 변경을 실행하지 않는다. Apply는 Job ID를 반환하고 실행기가 별도로 작업을 수행한다. 클라이언트 재접속 시 저장한 상태와 이벤트를 조회한다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">sequenceDiagram
+    participant C as CLI 또는 Web
+    participant A as 서버 API
+    participant S as 영구 상태
+    participant E as Job 실행기
+    participant P as 실제 제공자
+    C-&gt;&gt;A: Spec과 기준 Revision으로 Plan 요청
+    A-&gt;&gt;S: 현재 Revision과 관측 상태 조회
+    S--&gt;&gt;A: 기준 상태
+    A-&gt;&gt;S: 부작용 없는 Plan 저장
+    A--&gt;&gt;C: 변경 계획
+    C-&gt;&gt;A: Plan 적용과 요청 ID
+    A-&gt;&gt;S: Revision 검사와 Job 생성
+    A--&gt;&gt;C: 202와 Job ID
+    E-&gt;&gt;S: Job 인수와 체크포인트 조회
+    loop 작업 단계
+        E-&gt;&gt;P: 관측 후 필요한 작업 실행
+        P--&gt;&gt;E: 실행 결과
+        E-&gt;&gt;S: 상태와 이벤트 저장
+    end
+    Note over C,E: 클라이언트 연결이 끊겨도 서버 작업은 계속됨
+    C-&gt;&gt;A: Job 조회 또는 SSE 재연결
+    A-&gt;&gt;S: 상태와 이후 이벤트 조회
+    S--&gt;&gt;A: 작업 기록
+    A--&gt;&gt;C: 진행 상황과 최종 결과
+</code></pre>
+</figure><ul>
+<li>Revision 충돌이면 Job 적용 전에 중단한다.</li>
+<li>서버 재시작 복구는 체크포인트와 실제 상태 관측으로 수행한다. 모든 외부 작업의 exactly-once 실행을 뜻하지 않는다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/11-job-lifecycle.html">11-job-lifecycle.mmd</a></p>
+<h2 id="D-12">D-12. 최초 설치와 복구 의존성</h2>
+<p>범위: 초기 설치 단계. 관련 요구사항: R-36, R-47, R-48, R-84, R-85.</p>
+<p>Infra Server의 최초 설치와 로컬 접근은 Docker·Keycloak·Traefik·Kuma 정상 동작에 의존하지 않는다. 정상 관리 경로를 만든 후에도 로컬 복구 접근을 유지한다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    CLI[&quot;설치 CLI · SSH&quot;] --&gt; HOST[&quot;호스트 준비 · 경로 · 서비스 설치&quot;]
+    HOST --&gt; SERVER[&quot;Infra Server · systemd · SQLite&quot;]
+    LOCAL[&quot;로컬 CLI · Unix Socket · 복구 접근&quot;] --&gt; SERVER
+    SERVER --&gt; SWARM[&quot;Docker Swarm · Manager와 Worker&quot;]
+    SWARM --&gt; CP[&quot;Kuma CP · 전용 PostgreSQL&quot;]
+    SWARM --&gt; KC[&quot;Keycloak · 전용 PostgreSQL&quot;]
+    CP --&gt; DP[&quot;공유 DP · 초기 설정 연결&quot;]
+    DP --&gt; ROUTES[&quot;.mgmt · 관리 Traefik · 정상 관리 경로&quot;]
+    KC --&gt; LOGIN[&quot;정상 관리 로그인 설정&quot;]
+    ROUTES --&gt; NORMAL[&quot;Web Console · 원격 Client&quot;]
+    LOGIN --&gt; NORMAL
+    NORMAL --&gt;|&quot;정상 운영 API&quot;| SERVER
+</code></pre>
+</figure><ul>
+<li>CP와 Keycloak의 PostgreSQL은 각각 별도 단일 인스턴스다.</li>
+<li>실제 제품별 전체 시작 DAG는 Planner가 계산한다. 이 그림은 순환 의존을 피하는 핵심 선행 조건을 표시한다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/12-bootstrap-recovery.html">12-bootstrap-recovery.mmd</a></p>
+<h2 id="D-13">D-13. 영구 데이터·백업·머신 이관</h2>
+<p>범위: 데이터 위치와 작업 실행 위치. 관련 요구사항: R-14, R-22, R-73, R-74, R-75, R-76.</p>
+<p>로컬 데이터는 실제 실행 호스트의 전용 디렉터리에 저장한다. 중앙 서버는 작업을 지시하고 해당 원본에 접근할 수 있는 위치에서 백업을 만든다.</p>
+<figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code class="language-mermaid">flowchart TD
+    subgraph A[&quot;머신 A&quot;]
+        SERVER[&quot;Infra Server · Job과 예약&quot;] --&gt; STATE[&quot;로컬 SQLite · 설정 · 작업 이력&quot;]
+        MGMT[&quot;관리 앱&quot;] --&gt; AVOL[&quot;A의 전용 영구 디렉터리&quot;]
+    end
+    subgraph B[&quot;머신 B&quot;]
+        DB[&quot;DB · 상태를 가진 제품&quot;] --&gt; BVOL[&quot;B의 전용 영구 디렉터리&quot;]
+        EXPORT[&quot;제품별 Export 또는 일관성 있는 Snapshot&quot;]
+        STAGE[&quot;백업 산출물 · 검증 상태&quot;]
+        DB --&gt; EXPORT --&gt; STAGE
+    end
+    SERVER -.-&gt;|&quot;SSH 등으로 작업 지시&quot;| EXPORT
+    STAGE --&gt;|&quot;업로드&quot;| REPO[&quot;백업 Repository · S3 또는 Drive&quot;]
+    REPO --&gt;|&quot;복원 입력&quot;| RESTORE[&quot;별도 복원 대상 · 데이터 검증&quot;]
+    SERVER -.-&gt;|&quot;명시적인 이관 Job&quot;| MIGRATE[&quot;데이터 이관 · 별도 계획&quot;]
+    BVOL --&gt; MIGRATE
+    MIGRATE --&gt; CVOL[&quot;목적지 머신의 영구 디렉터리&quot;]
+</code></pre>
+</figure><ul>
+<li>B의 경로를 A의 로컬 경로로 읽을 수 있다고 가정하지 않는다.</li>
+<li>원본 DB 백업과 Infra Server 자체 SQLite의 백업은 각자 일관성 있는 방법을 사용한다.</li>
+<li>머신 이관은 제품별 정지·Snapshot·Export 등으로 일관성을 확보하는 별도 Job이다. 실행 중 DB 파일을 그대로 복사하는 기본 동작이 아니다.</li>
+<li>Repository 업로드 성공과 실제 복원 검증 성공은 별도로 기록한다.</li>
+</ul>
+<p>편집 원본: <a href="../diagrams/13-persistence-backup.html">13-persistence-backup.mmd</a></p>
+</div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

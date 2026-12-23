@@ -1,0 +1,111 @@
+{
+  "candidates": [
+    {
+      "id": "golden-hall",
+      "localFonts": [
+        "SUIT",
+        "Bodoni Moda",
+        "Bodoni Moda"
+      ],
+      "mobileWidths": [
+        {
+          "width": 390,
+          "scroll": 390
+        },
+        {
+          "width": 320,
+          "scroll": 320
+        }
+      ]
+    },
+    {
+      "id": "frost-observatory",
+      "localFonts": [
+        "Manrope",
+        "Manrope",
+        "Manrope",
+        "Gothic A1",
+        "Gothic A1",
+        "Gothic A1"
+      ],
+      "mobileWidths": [
+        {
+          "width": 390,
+          "scroll": 390
+        },
+        {
+          "width": 320,
+          "scroll": 320
+        }
+      ]
+    },
+    {
+      "id": "mimir-archive",
+      "localFonts": [
+        "SUIT",
+        "Instrument Serif",
+        "Hahmlet",
+        "Hahmlet"
+      ],
+      "mobileWidths": [
+        {
+          "width": 390,
+          "scroll": 390
+        },
+        {
+          "width": 320,
+          "scroll": 320
+        }
+      ]
+    },
+    {
+      "id": "bifrost-studio",
+      "localFonts": [
+        "SUIT",
+        "Syne",
+        "Syne",
+        "Syne"
+      ],
+      "mobileWidths": [
+        {
+          "width": 390,
+          "scroll": 390
+        },
+        {
+          "width": 320,
+          "scroll": 320
+        }
+      ]
+    },
+    {
+      "id": "ironwood-workshop",
+      "localFonts": [
+        "Barlow Condensed",
+        "Barlow Condensed",
+        "Barlow Condensed",
+        "IBM Plex Sans KR",
+        "IBM Plex Sans KR",
+        "IBM Plex Sans KR"
+      ],
+      "mobileWidths": [
+        {
+          "width": 390,
+          "scroll": 390
+        },
+        {
+          "width": 320,
+          "scroll": 320
+        }
+      ]
+    }
+  ],
+  "gallery": "5 candidate switches, token dialogs and mobile viewport passed from file URL",
+  "errors": [],
+  "interactionChecks": {
+    "golden-hall": "create / detail / complete / filter / search / tokens / copy / download passed",
+    "frost-observatory": "create / detail / complete / filter / search / tokens / copy / download passed",
+    "mimir-archive": "create / detail / complete / filter / search / tokens / copy / download passed",
+    "bifrost-studio": "create / detail / complete / filter / search / tokens / copy / download passed",
+    "ironwood-workshop": "create / detail / complete / filter / search / tokens / copy / download passed"
+  }
+}

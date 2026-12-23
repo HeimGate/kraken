@@ -1,0 +1,964 @@
+{
+  "schemaVersion": "1.0",
+  "modelVersion": "1.1.0",
+  "scenarioVersion": "1.1.0",
+  "configuration": {
+    "topology": "tiered",
+    "hybrid": false,
+    "bindings": {
+      "svc-a": "local-postgres",
+      "svc-b": "local-postgres"
+    },
+    "externalObjectStorage": false,
+    "externalWebRuntime": false,
+    "hostTelemetry": false,
+    "dataOrigins": {},
+    "managementDisabled": [],
+    "additions": [],
+    "plugins": [],
+    "placements": {},
+    "disabledConnections": [],
+    "detachedMemberships": []
+  },
+  "scenarioId": "S-02",
+  "parameters": {},
+  "step": 5,
+  "selectedId": "svc-a-dp",
+  "view": "hosts",
+  "expandedZones": [
+    "edge",
+    "svc-a"
+  ],
+  "events": [
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0001",
+      "scenarioId": "S-02",
+      "sequence": 1,
+      "virtualTimeMs": 400,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "browser.http",
+      "targetEndpointId": "cloudflare.http",
+      "connectionId": "browser-to-cloudflare",
+      "resourceIds": [
+        "browser",
+        "cloudflare"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "browser",
+        "target": "cloudflare",
+        "networkId": null,
+        "routeId": "public-request",
+        "transport": "internet-tls",
+        "protocol": "https"
+      },
+      "title": "사용자 브라우저 → Cloudflare",
+      "message": "사용자 요청을 사용자 브라우저에서 Cloudflare(으)로 전달합니다. internet-tls. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35",
+        "R-90",
+        "R-91",
+        "R-92"
+      ],
+      "assumptionRefs": [
+        "simulation-only"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0002",
+      "scenarioId": "S-02",
+      "sequence": 2,
+      "virtualTimeMs": 800,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "cloudflare.tunnel",
+      "targetEndpointId": "cloudflared.tunnel",
+      "connectionId": "cloudflare-to-tunnel",
+      "resourceIds": [
+        "cloudflare",
+        "cloudflared"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "cloudflare",
+        "target": "cloudflared",
+        "networkId": null,
+        "routeId": "public-request",
+        "transport": "cloudflare-tunnel",
+        "protocol": "https"
+      },
+      "title": "Cloudflare → cloudflared",
+      "message": "사용자 요청을 Cloudflare에서 cloudflared(으)로 전달합니다. cloudflare-tunnel. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35",
+        "R-90",
+        "R-91",
+        "R-92"
+      ],
+      "assumptionRefs": [
+        "simulation-only"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0003",
+      "scenarioId": "S-02",
+      "sequence": 3,
+      "virtualTimeMs": 1200,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "cloudflared.http",
+      "targetEndpointId": "public-traefik.http",
+      "connectionId": "tunnel-to-public-traefik",
+      "resourceIds": [
+        "cloudflared",
+        "public-traefik"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "cloudflared",
+        "target": "public-traefik",
+        "networkId": "net-edge",
+        "routeId": "public-request",
+        "transport": "explicit-listener",
+        "protocol": "http"
+      },
+      "title": "cloudflared → 공개 Traefik",
+      "message": "사용자 요청을 cloudflared에서 공개 Traefik(으)로 전달합니다. .edge Overlay · explicit-listener. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35",
+        "R-90",
+        "R-91",
+        "R-92"
+      ],
+      "assumptionRefs": [
+        "simulation-only"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0004",
+      "scenarioId": "S-02",
+      "sequence": 4,
+      "virtualTimeMs": 1600,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "public-traefik.app",
+      "targetEndpointId": "edge-dp.inbound.http",
+      "connectionId": "public-traefik-to-edge-dp",
+      "resourceIds": [
+        "public-traefik",
+        "edge-dp"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "public-traefik",
+        "target": "edge-dp",
+        "networkId": "net-edge",
+        "routeId": "public-request",
+        "transport": "explicit-listener",
+        "protocol": "http"
+      },
+      "title": "공개 Traefik → edge-dp",
+      "message": "사용자 요청을 공개 Traefik에서 edge-dp(으)로 전달합니다. .edge Overlay · explicit-listener. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35",
+        "R-90",
+        "R-91",
+        "R-92"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0005",
+      "scenarioId": "S-02",
+      "sequence": 5,
+      "virtualTimeMs": 2000,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "edge-dp.outbound.svc-a",
+      "targetEndpointId": "svc-a-dp.inbound.http",
+      "connectionId": "edge-dp-to-svc-a-dp",
+      "resourceIds": [
+        "edge-dp",
+        "svc-a-dp"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "edge-dp",
+        "target": "svc-a-dp",
+        "networkId": "net-mesh-control",
+        "routeId": "public-request",
+        "transport": "mesh-mtls",
+        "protocol": "http"
+      },
+      "title": "edge-dp → svc-a-dp",
+      "message": "사용자 요청을 edge-dp에서 svc-a-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0006",
+      "scenarioId": "S-02",
+      "sequence": 6,
+      "virtualTimeMs": 2400,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "svc-a-dp.backend.http",
+      "targetEndpointId": "svc-a.http",
+      "connectionId": "svc-a-dp-to-app",
+      "resourceIds": [
+        "svc-a-dp",
+        "svc-a"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "svc-a-dp",
+        "target": "svc-a",
+        "networkId": "net-svc-a",
+        "routeId": "public-request",
+        "transport": "explicit-listener",
+        "protocol": "http"
+      },
+      "title": "svc-a-dp → 서비스 A",
+      "message": "사용자 요청을 svc-a-dp에서 서비스 A(으)로 전달합니다. .svc-a Overlay · explicit-listener. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0007",
+      "scenarioId": "S-02",
+      "sequence": 7,
+      "virtualTimeMs": 2800,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "svc-a.database",
+      "targetEndpointId": "svc-a-dp.outbound.postgres",
+      "connectionId": "svc-a-to-dp-db",
+      "resourceIds": [
+        "svc-a",
+        "svc-a-dp"
+      ],
+      "purpose": "database",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "svc-a",
+        "target": "svc-a-dp",
+        "networkId": "net-svc-a",
+        "routeId": "database-request",
+        "transport": "explicit-listener",
+        "protocol": "postgresql"
+      },
+      "title": "서비스 A → svc-a-dp",
+      "message": "DB 연결을 서비스 A에서 svc-a-dp(으)로 전달합니다. .svc-a Overlay · explicit-listener. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-65"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0008",
+      "scenarioId": "S-02",
+      "sequence": 8,
+      "virtualTimeMs": 3200,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "svc-a-dp.egress.postgres",
+      "targetEndpointId": "database-dp.inbound.svc-a",
+      "connectionId": "svc-a-dp-to-database-dp",
+      "resourceIds": [
+        "svc-a-dp",
+        "database-dp"
+      ],
+      "purpose": "database",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "svc-a-dp",
+        "target": "database-dp",
+        "networkId": "net-mesh-control",
+        "routeId": "database-request",
+        "transport": "mesh-mtls",
+        "protocol": "postgresql"
+      },
+      "title": "svc-a-dp → database-dp",
+      "message": "DB 연결을 svc-a-dp에서 database-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-65"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0009",
+      "scenarioId": "S-02",
+      "sequence": 9,
+      "virtualTimeMs": 3600,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "database-dp.backend.svc-a",
+      "targetEndpointId": "app-postgres.database",
+      "connectionId": "database-dp-to-svc-a-db",
+      "resourceIds": [
+        "database-dp",
+        "app-postgres"
+      ],
+      "purpose": "database",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "database-dp",
+        "target": "app-postgres",
+        "networkId": "net-database",
+        "routeId": "database-request",
+        "transport": "explicit-listener",
+        "protocol": "postgresql"
+      },
+      "title": "database-dp → app-postgres",
+      "message": "DB 연결을 database-dp에서 app-postgres(으)로 전달합니다. .database Overlay · explicit-listener. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-65"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0010",
+      "scenarioId": "S-02",
+      "sequence": 10,
+      "virtualTimeMs": 4000,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "app-postgres.database",
+      "targetEndpointId": "database-dp.backend.svc-a",
+      "connectionId": "database-dp-to-svc-a-db",
+      "resourceIds": [
+        "app-postgres",
+        "database-dp"
+      ],
+      "purpose": "database",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "app-postgres",
+        "target": "database-dp",
+        "networkId": "net-database",
+        "routeId": "database-request",
+        "transport": "explicit-listener",
+        "protocol": "postgresql"
+      },
+      "title": "app-postgres → database-dp",
+      "message": "응답을 app-postgres에서 database-dp(으)로 전달합니다. .database Overlay · explicit-listener. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-65"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0011",
+      "scenarioId": "S-02",
+      "sequence": 11,
+      "virtualTimeMs": 4400,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "database-dp.inbound.svc-a",
+      "targetEndpointId": "svc-a-dp.egress.postgres",
+      "connectionId": "svc-a-dp-to-database-dp",
+      "resourceIds": [
+        "database-dp",
+        "svc-a-dp"
+      ],
+      "purpose": "database",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "database-dp",
+        "target": "svc-a-dp",
+        "networkId": "net-mesh-control",
+        "routeId": "database-request",
+        "transport": "mesh-mtls",
+        "protocol": "postgresql"
+      },
+      "title": "database-dp → svc-a-dp",
+      "message": "응답을 database-dp에서 svc-a-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-65"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0012",
+      "scenarioId": "S-02",
+      "sequence": 12,
+      "virtualTimeMs": 4800,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "svc-a-dp.outbound.postgres",
+      "targetEndpointId": "svc-a.database",
+      "connectionId": "svc-a-to-dp-db",
+      "resourceIds": [
+        "svc-a-dp",
+        "svc-a"
+      ],
+      "purpose": "database",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "svc-a-dp",
+        "target": "svc-a",
+        "networkId": "net-svc-a",
+        "routeId": "database-request",
+        "transport": "explicit-listener",
+        "protocol": "postgresql"
+      },
+      "title": "svc-a-dp → 서비스 A",
+      "message": "응답을 svc-a-dp에서 서비스 A(으)로 전달합니다. .svc-a Overlay · explicit-listener. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-65"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0013",
+      "scenarioId": "S-02",
+      "sequence": 13,
+      "virtualTimeMs": 5200,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "svc-a.http",
+      "targetEndpointId": "svc-a-dp.backend.http",
+      "connectionId": "svc-a-dp-to-app",
+      "resourceIds": [
+        "svc-a",
+        "svc-a-dp"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "svc-a",
+        "target": "svc-a-dp",
+        "networkId": "net-svc-a",
+        "routeId": "public-request",
+        "transport": "explicit-listener",
+        "protocol": "http"
+      },
+      "title": "서비스 A → svc-a-dp",
+      "message": "응답을 서비스 A에서 svc-a-dp(으)로 전달합니다. .svc-a Overlay · explicit-listener. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0014",
+      "scenarioId": "S-02",
+      "sequence": 14,
+      "virtualTimeMs": 5600,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "svc-a-dp.inbound.http",
+      "targetEndpointId": "edge-dp.outbound.svc-a",
+      "connectionId": "edge-dp-to-svc-a-dp",
+      "resourceIds": [
+        "svc-a-dp",
+        "edge-dp"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "svc-a-dp",
+        "target": "edge-dp",
+        "networkId": "net-mesh-control",
+        "routeId": "public-request",
+        "transport": "mesh-mtls",
+        "protocol": "http"
+      },
+      "title": "svc-a-dp → edge-dp",
+      "message": "응답을 svc-a-dp에서 edge-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0015",
+      "scenarioId": "S-02",
+      "sequence": 15,
+      "virtualTimeMs": 6000,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "edge-dp.inbound.http",
+      "targetEndpointId": "public-traefik.app",
+      "connectionId": "public-traefik-to-edge-dp",
+      "resourceIds": [
+        "edge-dp",
+        "public-traefik"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "edge-dp",
+        "target": "public-traefik",
+        "networkId": "net-edge",
+        "routeId": "public-request",
+        "transport": "explicit-listener",
+        "protocol": "http"
+      },
+      "title": "edge-dp → 공개 Traefik",
+      "message": "응답을 edge-dp에서 공개 Traefik(으)로 전달합니다. .edge Overlay · explicit-listener. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35",
+        "R-90",
+        "R-91",
+        "R-92"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0016",
+      "scenarioId": "S-02",
+      "sequence": 16,
+      "virtualTimeMs": 6400,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "public-traefik.http",
+      "targetEndpointId": "cloudflared.http",
+      "connectionId": "tunnel-to-public-traefik",
+      "resourceIds": [
+        "public-traefik",
+        "cloudflared"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "public-traefik",
+        "target": "cloudflared",
+        "networkId": "net-edge",
+        "routeId": "public-request",
+        "transport": "explicit-listener",
+        "protocol": "http"
+      },
+      "title": "공개 Traefik → cloudflared",
+      "message": "응답을 공개 Traefik에서 cloudflared(으)로 전달합니다. .edge Overlay · explicit-listener. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35",
+        "R-90",
+        "R-91",
+        "R-92"
+      ],
+      "assumptionRefs": [
+        "simulation-only"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0017",
+      "scenarioId": "S-02",
+      "sequence": 17,
+      "virtualTimeMs": 6800,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "cloudflared.tunnel",
+      "targetEndpointId": "cloudflare.tunnel",
+      "connectionId": "cloudflare-to-tunnel",
+      "resourceIds": [
+        "cloudflared",
+        "cloudflare"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "cloudflared",
+        "target": "cloudflare",
+        "networkId": null,
+        "routeId": "public-request",
+        "transport": "cloudflare-tunnel",
+        "protocol": "https"
+      },
+      "title": "cloudflared → Cloudflare",
+      "message": "응답을 cloudflared에서 Cloudflare(으)로 전달합니다. cloudflare-tunnel. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35",
+        "R-90",
+        "R-91",
+        "R-92"
+      ],
+      "assumptionRefs": [
+        "simulation-only"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "S-02:0018",
+      "scenarioId": "S-02",
+      "sequence": 18,
+      "virtualTimeMs": 7200,
+      "kind": "response.returned",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "cloudflare.http",
+      "targetEndpointId": "browser.http",
+      "connectionId": "browser-to-cloudflare",
+      "resourceIds": [
+        "cloudflare",
+        "browser"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "response.returned",
+      "messageArgs": {
+        "source": "cloudflare",
+        "target": "browser",
+        "networkId": null,
+        "routeId": "public-request",
+        "transport": "internet-tls",
+        "protocol": "https"
+      },
+      "title": "Cloudflare → 사용자 브라우저",
+      "message": "응답을 Cloudflare에서 사용자 브라우저(으)로 전달합니다. internet-tls. 기존 연결의 응답이며 새 DP나 배포를 만들지 않습니다.",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35",
+        "R-90",
+        "R-91",
+        "R-92"
+      ],
+      "assumptionRefs": [
+        "simulation-only"
+      ],
+      "simulationOnly": true,
+      "direction": "response",
+      "patch": {}
+    }
+  ],
+  "state": {
+    "step": 5,
+    "activeResourceIds": [
+      "edge-dp",
+      "svc-a-dp"
+    ],
+    "activeConnectionId": "edge-dp-to-svc-a-dp",
+    "currentEvent": {
+      "schemaVersion": "1.0",
+      "id": "S-02:0005",
+      "scenarioId": "S-02",
+      "sequence": 5,
+      "virtualTimeMs": 2000,
+      "kind": "request.forwarded",
+      "correlationId": "example-s-02-1",
+      "sourceEndpointId": "edge-dp.outbound.svc-a",
+      "targetEndpointId": "svc-a-dp.inbound.http",
+      "connectionId": "edge-dp-to-svc-a-dp",
+      "resourceIds": [
+        "edge-dp",
+        "svc-a-dp"
+      ],
+      "purpose": "application-request",
+      "result": "simulated-success",
+      "messageKey": "request.forwarded",
+      "messageArgs": {
+        "source": "edge-dp",
+        "target": "svc-a-dp",
+        "networkId": "net-mesh-control",
+        "routeId": "public-request",
+        "transport": "mesh-mtls",
+        "protocol": "http"
+      },
+      "title": "edge-dp → svc-a-dp",
+      "message": "사용자 요청을 edge-dp에서 svc-a-dp(으)로 전달합니다. .mesh-control Overlay · DP 간 Mesh mTLS. ",
+      "requirementRefs": [
+        "R-04",
+        "R-41",
+        "R-44",
+        "R-45",
+        "R-35"
+      ],
+      "assumptionRefs": [
+        "simulation-only",
+        "shared-dp"
+      ],
+      "simulationOnly": true,
+      "direction": "forward",
+      "patch": {}
+    },
+    "simulatedStatus": "simulated-success",
+    "controlAvailable": true,
+    "requestAvailable": true,
+    "migration": "not-started",
+    "backupExport": "not-started",
+    "backupUpload": "not-started",
+    "restoreVerification": "not-started",
+    "completedEventIds": [
+      "S-02:0001",
+      "S-02:0002",
+      "S-02:0003",
+      "S-02:0004",
+      "S-02:0005"
+    ],
+    "facts": {}
+  },
+  "diff": [],
+  "assumptions": [
+    "simulation-only",
+    "shared-dp"
+  ],
+  "limitations": [
+    {
+      "id": "simulation-only",
+      "status": "assumption",
+      "message": "모든 상태와 시간은 합성 데이터다. Docker·DB·외부 계정에 접근하거나 변경하지 않는다."
+    },
+    {
+      "id": "shared-dp",
+      "status": "unverified",
+      "message": "공유 Kuma DP의 다중 Listener/Backend/Outbound와 Swarm 주소 처리는 고정 버전에서 실제 통합 검증이 필요하다."
+    },
+    {
+      "id": "cp-management",
+      "status": "unverified",
+      "message": "mgmt-dp → CP 관리 API는 MeshExternalService와 명시적 Outbound를 가정한다. 관리 HTTPS와 DP 간 mTLS는 다르다."
+    },
+    {
+      "id": "host-telemetry-example",
+      "status": "assumption",
+      "message": "R-24의 호스트 수집은 조건부다. 기본은 미선택이며, 사용자가 선택한 예시에만 OTel 호스트 프로세스를 배치한다. 제품·설치 방식·호스트 수신 경로는 미확정이다."
+    },
+    {
+      "id": "observability-adapters",
+      "status": "unverified",
+      "message": "D-09의 수집·조회 경로는 기존 공유 DP를 명시해 네트워크 조건을 검사한다. 제품별 Exporter·수신 프로토콜·TLS·설정은 미검증이며 adapter-defined는 미정인 프로토콜을 뜻한다."
+    },
+    {
+      "id": "host-bridge",
+      "status": "assumption",
+      "message": "관리 프록시가 호스트 Infra Server의 내부 endpoint에 도달하도록 명시적 호스트 경로가 설정되었다고 가정한다. 자동 Overlay 가입은 없다."
+    },
+    {
+      "id": "running-services",
+      "status": "assumption",
+      "message": "Infra Server가 멈춰도 이미 구성된 Swarm·DP·CP·서비스와 네트워크는 유지되는 상황을 가정한다."
+    },
+    {
+      "id": "management-adapters",
+      "status": "unverified",
+      "message": "관리 도구 공유, 기준 URL, UI/API/WebSocket과 TLS의 실제 제품 호환성은 검증하지 않았다. 메뉴 상태는 시뮬레이션 계획이다."
+    },
+    {
+      "id": "management-auth",
+      "status": "unverified",
+      "message": "정상 관리 경로는 Keycloak 인증과 접근 정책이 구성되었다는 전제다. 공개 로그인과 관리 API를 구분하지만 실제 프록시의 Admin API 차단·로그인·인가 정책은 통합 검증하지 않았다."
+    },
+    {
+      "id": "descriptor-only",
+      "status": "unsupported",
+      "message": "AcmeDB와 등록한 사용자 Descriptor는 선언과 폼만 제공한다. 실제 배포·관측·관리 실행 어댑터를 설치하지 않는다."
+    },
+    {
+      "id": "data-migration",
+      "status": "assumption",
+      "message": "호스트/Provider 변경은 데이터 이동이 아니다. 제품별 일관성 있는 Export·업로드·복원 검증이 별도로 필요하다."
+    },
+    {
+      "id": "ports",
+      "status": "unverified",
+      "message": "Kuma 포트는 원문 기본값 예시(5682/5678)다. 다른 포트는 Adapter 미정(null)이며 실제 제품 버전이나 배포 이미지 버전을 지정하지 않았다."
+    },
+    {
+      "id": "agent-contract",
+      "status": "assumption",
+      "message": "/agent 데이터는 설명 사이트의 버전 계약이다. 실제 Infra Server /v1 API와 상주 Job 실행기는 구현하지 않는다."
+    }
+  ]
+}

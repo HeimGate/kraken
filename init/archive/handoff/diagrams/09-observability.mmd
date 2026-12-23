@@ -1,0 +1,15 @@
+flowchart TD
+    HOST["호스트별 OTel Agent · 서버 계측"] --> SC[".agent · 서버용 OTel Collector"]
+    SC -->|"로그"| LOKI[".agg · Loki"]
+    SC -->|"트레이스"| TEMPO[".agg · Tempo"]
+    PROM[".agg · Prometheus"] -->|"메트릭 수집"| SC
+    GRAFANA[".mgmt · Grafana"] --> PROM
+    GRAFANA --> LOKI
+    GRAFANA --> TEMPO
+    SDK["브라우저 · ClickStack SDK"] --> EDGE["기존 .edge · 수집 전용 경로"]
+    EDGE --> CC[".agent · ClickStack Collector"]
+    CC -->|"클라이언트 로그 · Replay 이벤트"| CH[".agg · ClickHouse"]
+    HYPERDX[".mgmt · HyperDX"] -->|"조회 · Replay"| CH
+    HYPERDX -->|"사용자 · 대시보드 등 앱 상태"| MONGO[".agg · MongoDB"]
+    ADMIN["관리자 · 기존 .mgmt 접속"] --> GRAFANA
+    ADMIN --> HYPERDX

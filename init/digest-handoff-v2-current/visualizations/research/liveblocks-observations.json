@@ -1,0 +1,85 @@
+{
+  "title": "Liveblocks | Realtime and sync for the agentic web",
+  "url": "https://liveblocks.io/",
+  "capturedAt": "2026-10-30T07:30:07.008Z",
+  "body": "suisse, \"suisse Fallback\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+  "headings": [
+    "Realtime sync for\ncollaborative apps",
+    "Realtime sync for\ncollaborative apps",
+    "Unlock the secret sauce behind world‑class products. In just a few lines of code.",
+    "Realtime infrastructure for collaborative AI.",
+    "Build engaging agentic apps.",
+    "First‑class developer experience.",
+    "A platform you can trust at scale.",
+    "Turn your product into the space where people and AI collaborate"
+  ],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://liveblocks.io/images/homepage/hero-3d/hero-loading-fallback.webp",
+      "width": 2048,
+      "height": 1280
+    },
+    {
+      "alt": "Annotations like Google Docs",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Fannotations-like-google-docs.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "Inbox like Linear",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Finbox-like-linear.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "AI agents like Notion",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Fai-like-notion.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "Co-editing like Google Docs",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Fco-editing-like-google-docs.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "Multiplayer like Figma",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Fmultiplayer-like-figma.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "Comments like Notion",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Fcomments-like-notion.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "3D tools like Spline",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2F3d-tools-like-spline.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "Whiteboard like Miro",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Fwhiteboard-like-miro.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "Creative tools like Canva",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Fcreative-tools-like-canva.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "alt": "AI companion like Microsoft Copilot",
+      "src": "https://liveblocks.io/_next/image?url=%2Fimages%2Fproduct-use-cases%2Fai-companion-like-microsoft-copilot.png&w=640&q=90",
+      "width": 640,
+      "height": 640
+    }
+  ],
+  "text": "Product\nUse cases\nSolutions\nResources\nDocs\nPricing\nSign in\nGet started\nNew\n\nIntroducing Liveblocks Sync\n\nRealtime sync for\ncollaborative apps\n\nKeep your application data in sync as people and AI agents work together, with automatic conflict resolution built in.\n\nGet started for free\nInstall with AI\nRealtime sync for\ncollaborative apps\n\nKeep your application data in sync as people and AI agents work together, with automatic conflict resolution built in.\n\nGet started for free\nInstall with AI\nAI agent\nTrusted by leading engineering, product, and design teams\nMeet our customers\nUnlock the secret sauce behind world‑class products. In just a few lines of code.\nAnnotations\nlike Google Docs\nInbox\nlike Linear\nAI agents\nlike Notion\nCo-editing\nlike Google Docs\nMultiplayer\nlike Figma\nComments\nlike Notion\n3D tools\nlike Spline\nWhiteboard\nlike Miro\nSpreadsheets\nlike Google Sheets\nCreative tools\nlike Canva\nAI companion\nlike Microsoft Copilot\nRealtime infrastructure for collaborative AI.\n\nWhen people and AI agents work on the same data, concurrency becomes the problem. Liveblocks keeps everything in sync so updates stay consistent.\n\nPersistent shared data\n\nData is stored and synced across sessions. No backend to manage.\n\nGlobal edge network\n\nRealtime rooms runs close to your users. Low latency everywhere.\n\nConflict resolution\n\nConcurrent edits are merged automatically. Powered by CRDTs.\n\nRealtime collaboration\n\nSee changes instantly with synced data, presence, and events.\n\nOffline support\n\nKe"
+}

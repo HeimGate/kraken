@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>10-plugin-extension · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/10-plugin-extension.mmd?raw=1" download="10-plugin-extension.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 10-plugin-extension.mmd</div>
+      
+      <div class="document-prose"><h1>10-plugin-extension</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    PACKAGE[&quot;신규 DB Provider 패키지&quot;] --&gt; REGISTRY[&quot;플러그인 등록 · 버전 · 지원 기능&quot;]
+    REGISTRY --&gt; SCHEMA[&quot;설정 Schema · UI 힌트&quot;]
+    SCHEMA --&gt; FORM[&quot;CLI 입력 검증 · Web 설정 폼&quot;]
+    FORM --&gt; VALIDATE[&quot;제품 검증 · Binding 호환성 검사&quot;]
+    REGISTRY --&gt;|&quot;제품별 Validate와 Plan&quot;| VALIDATE
+    VALIDATE --&gt; PLAN[&quot;공통 Plan · 배치 · 의존성&quot;]
+    PLAN --&gt; DEPLOY[&quot;자체 배포 또는 외부 자원 연결&quot;]
+    PLAN --&gt; CONNECT[&quot;Secret · 접속 정보 · DP 경로&quot;]
+    PLAN --&gt; MGMT[&quot;.mgmt 관리 앱 또는 내장 UI 경로&quot;]
+    PLAN --&gt; BACKUP[&quot;지원하는 백업 · 복원 작업&quot;]
+    OBSERVE[&quot;Provider Observe · 실제 상태&quot;] --&gt; REGISTRY
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

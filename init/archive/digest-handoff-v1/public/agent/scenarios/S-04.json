@@ -1,0 +1,83 @@
+{
+  "id": "S-04",
+  "version": "1.1.0",
+  "title": "Kuma 관리 요청과 xDS",
+  "shortTitle": "관리와 xDS",
+  "learningGoal": "같은 CP의 관리 API와 직접 xDS 연결, DP 간 데이터 연결을 구분합니다.",
+  "modelVersionRange": "1.1.x",
+  "routeIds": [
+    "kuma-management",
+    "svc-xds",
+    "mesh-data"
+  ],
+  "resourceIds": [
+    "kuma-cp",
+    "mgmt-dp",
+    "svc-a-dp"
+  ],
+  "preconditions": [
+    "모델의 모든 참조가 존재한다.",
+    "경로의 연결·네트워크·프로토콜 조건을 충족한다."
+  ],
+  "assumptions": [
+    "shared-dp",
+    "cp-management"
+  ],
+  "verificationScope": "결정적 모델 시뮬레이션 · 제품 통합 미검증",
+  "parametersSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "targetTopology": {
+        "type": "string",
+        "title": "대상 배치",
+        "enum": [
+          "single-host",
+          "tiered"
+        ]
+      },
+      "pluginId": {
+        "type": "string",
+        "title": "추가할 플러그인"
+      },
+      "providerId": {
+        "type": "string",
+        "title": "대상 Provider 또는 등록 자원 ID"
+      },
+      "targetHostId": {
+        "type": "string",
+        "title": "이관 대상",
+        "enum": [
+          "machine-a",
+          "machine-b",
+          "machine-c"
+        ]
+      }
+    }
+  },
+  "defaultParameters": {},
+  "commands": [
+    "admin-request",
+    "connect-xds",
+    "mesh-data"
+  ],
+  "expectedAssertions": [
+    "모든 이벤트는 simulationOnly=true다.",
+    "같은 입력은 같은 이벤트와 최종 상태를 만든다.",
+    "모델에 없는 연결은 실패한다."
+  ],
+  "failureCases": [
+    "connection-missing",
+    "network-membership-missing",
+    "protocol-incompatible"
+  ],
+  "requirementRefs": [
+    "R-43",
+    "R-44",
+    "R-47",
+    "R-48"
+  ],
+  "diagramRefs": [
+    "D-08"
+  ]
+}

@@ -1,0 +1,365 @@
+[
+  {
+    "id": "golden-hall",
+    "number": "01",
+    "name": "황동의 전당",
+    "english": "Golden Hall",
+    "file": "asgard-01-golden-hall.html",
+    "description": "검게 산화된 금속과 은은한 황동. 길게 뻗은 세리프 워드마크와 건축 도면으로 만든 엄숙한 작업 공간.",
+    "keywords": [
+      "건축적인",
+      "절제된 금속",
+      "어두운 테마"
+    ],
+    "fonts": [
+      "Bodoni Moda",
+      "SUIT"
+    ],
+    "colors": {
+      "bg": "#1D1C19",
+      "surface": "#25241F",
+      "raised": "#302E27",
+      "text": "#F1EADD",
+      "muted": "#B5AFA2",
+      "border": "#49463B",
+      "control": "#8B8473",
+      "accent": "#C6A66C",
+      "accent-hover": "#DCC08D",
+      "accent-active": "#B99A62",
+      "on-accent": "#252116",
+      "secondary": "#A8B6A2",
+      "success": "#B3C99C",
+      "warning": "#E3BD78",
+      "danger": "#EAA79B",
+      "focus": "#EAD2A3"
+    },
+    "display": "'Bodoni Moda',Georgia,serif",
+    "body": "SUIT,system-ui,sans-serif",
+    "displayWeight": 500,
+    "headingWeight": 500,
+    "radii": [
+      2,
+      2,
+      999
+    ],
+    "space": [
+      4,
+      8,
+      12,
+      20,
+      32,
+      48,
+      72
+    ],
+    "shadow": "0 18px 48px rgb(0 0 0 / 0.24)",
+    "duration": [
+      140,
+      240
+    ],
+    "scheme": "dark"
+  },
+  {
+    "id": "frost-observatory",
+    "number": "02",
+    "name": "빙하 관측소",
+    "english": "Frost Observatory",
+    "file": "asgard-02-frost-observatory.html",
+    "description": "얼음빛 회백색과 선명한 코발트. 좌표와 지도의 질서를 가져온, 넓고 명료한 인터페이스.",
+    "keywords": [
+      "차가운 백색",
+      "정밀한 지도",
+      "선명한 코발트"
+    ],
+    "fonts": [
+      "Manrope",
+      "Gothic A1"
+    ],
+    "colors": {
+      "bg": "#EDF2F6",
+      "surface": "#FFFFFF",
+      "raised": "#E3EBF2",
+      "text": "#183148",
+      "muted": "#53697D",
+      "border": "#CCD7E0",
+      "control": "#708396",
+      "accent": "#244EDB",
+      "accent-hover": "#1E42BC",
+      "accent-active": "#173697",
+      "on-accent": "#FFFFFF",
+      "secondary": "#BDD8E8",
+      "success": "#236850",
+      "warning": "#80581A",
+      "danger": "#AF3948",
+      "focus": "#244EDB"
+    },
+    "display": "Manrope,system-ui,sans-serif",
+    "body": "'Gothic A1',system-ui,sans-serif",
+    "displayWeight": 700,
+    "headingWeight": 600,
+    "radii": [
+      6,
+      12,
+      999
+    ],
+    "space": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      40,
+      64
+    ],
+    "shadow": "0 12px 36px rgb(29 61 86 / 0.08)",
+    "duration": [
+      120,
+      200
+    ],
+    "scheme": "light"
+  },
+  {
+    "id": "mimir-archive",
+    "number": "03",
+    "name": "미미르의 서고",
+    "english": "Mímir Archive",
+    "file": "asgard-03-mimir-archive.html",
+    "description": "회분홍 종이와 포도주빛 잉크. 한국어 명조의 개성과 넉넉한 행간을 살린, 기록을 위한 서고.",
+    "keywords": [
+      "문학적인",
+      "회분홍 종이",
+      "차분한 와인"
+    ],
+    "fonts": [
+      "Instrument Serif",
+      "Hahmlet",
+      "SUIT"
+    ],
+    "colors": {
+      "bg": "#EEE8EB",
+      "surface": "#F8F4F5",
+      "raised": "#E5DADF",
+      "text": "#422A38",
+      "muted": "#6D5765",
+      "border": "#D5C7CF",
+      "control": "#87717D",
+      "accent": "#713B54",
+      "accent-hover": "#5F2E44",
+      "accent-active": "#4E2638",
+      "on-accent": "#FFF8FB",
+      "secondary": "#D2BEC8",
+      "success": "#356C5B",
+      "warning": "#86602C",
+      "danger": "#A44255",
+      "focus": "#713B54"
+    },
+    "display": "Hahmlet,Georgia,serif",
+    "body": "SUIT,system-ui,sans-serif",
+    "displayWeight": 500,
+    "headingWeight": 500,
+    "radii": [
+      4,
+      3,
+      999
+    ],
+    "space": [
+      4,
+      8,
+      12,
+      20,
+      28,
+      40,
+      64
+    ],
+    "shadow": "0 12px 36px rgb(66 42 56 / 0.08)",
+    "duration": [
+      160,
+      260
+    ],
+    "scheme": "light"
+  },
+  {
+    "id": "bifrost-studio",
+    "number": "04",
+    "name": "비프로스트 스튜디오",
+    "english": "Bifröst Studio",
+    "file": "asgard-04-bifrost-studio.html",
+    "description": "라일락과 살구, 짙은 가지색. 무지개 다리의 곡선을 옮긴, 밝고 유연한 협업 보드.",
+    "keywords": [
+      "조형적인 곡선",
+      "평면적인 색채",
+      "유연한 협업"
+    ],
+    "fonts": [
+      "Syne",
+      "SUIT"
+    ],
+    "colors": {
+      "bg": "#F2EFF8",
+      "surface": "#FCFAFE",
+      "raised": "#E6DFF1",
+      "text": "#342747",
+      "muted": "#6A587B",
+      "border": "#D5CADD",
+      "control": "#857295",
+      "accent": "#4B376B",
+      "accent-hover": "#3F2D5D",
+      "accent-active": "#33234E",
+      "on-accent": "#FFF9FF",
+      "secondary": "#CEBCE8",
+      "success": "#3C6C53",
+      "warning": "#80591F",
+      "danger": "#AA3E56",
+      "focus": "#71509C"
+    },
+    "display": "Syne,system-ui,sans-serif",
+    "body": "SUIT,system-ui,sans-serif",
+    "displayWeight": 800,
+    "headingWeight": 700,
+    "radii": [
+      12,
+      24,
+      999
+    ],
+    "space": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      56
+    ],
+    "shadow": "0 14px 36px rgb(65 41 92 / 0.07)",
+    "duration": [
+      160,
+      280
+    ],
+    "scheme": "light"
+  },
+  {
+    "id": "ironwood-workshop",
+    "number": "05",
+    "name": "세계수 공방",
+    "english": "Ironwood Workshop",
+    "file": "asgard-05-ironwood-workshop.html",
+    "description": "깊은 숲빛과 아마포색. 목판화처럼 새긴 세계수와 좁고 힘 있는 활자로 구성한 실용적인 작업대.",
+    "keywords": [
+      "목판화의 질감",
+      "깊은 숲빛",
+      "단단한 작업대"
+    ],
+    "fonts": [
+      "Barlow Condensed",
+      "IBM Plex Sans KR"
+    ],
+    "colors": {
+      "bg": "#E8E9DF",
+      "surface": "#F4F3EA",
+      "raised": "#DBDECC",
+      "text": "#263E32",
+      "muted": "#53654D",
+      "border": "#C4CBBA",
+      "control": "#6F8068",
+      "accent": "#2D5B42",
+      "accent-hover": "#234B36",
+      "accent-active": "#1B3D2B",
+      "on-accent": "#F7F3E3",
+      "secondary": "#BFC89B",
+      "success": "#2D6243",
+      "warning": "#7E5C25",
+      "danger": "#A44838",
+      "focus": "#2D5B42"
+    },
+    "display": "'Barlow Condensed',Impact,sans-serif",
+    "body": "'IBM Plex Sans KR',system-ui,sans-serif",
+    "displayWeight": 600,
+    "headingWeight": 600,
+    "radii": [
+      3,
+      6,
+      999
+    ],
+    "space": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      36,
+      56
+    ],
+    "shadow": "0 12px 32px rgb(32 63 45 / 0.09)",
+    "duration": [
+      100,
+      180
+    ],
+    "scheme": "light"
+  },
+  {
+    "id": "celestial-hall",
+    "number": "06",
+    "name": "우주의 전당",
+    "english": "Celestial Hall",
+    "file": "asgard-06-celestial-hall.html",
+    "description": "깊은 검정 위로 백색·청색·호박색 별빛이 흐르는 아홉 세계. 담백한 산세리프와 넓은 여백으로 만든 우주의 작업 공간.",
+    "keywords": [
+      "깊은 우주",
+      "입자로 흐르는 비프로스트",
+      "별자리로 잇는 아홉 세계"
+    ],
+    "fonts": [
+      "Manrope",
+      "SUIT"
+    ],
+    "colors": {
+      "bg": "#05090D",
+      "surface": "#0D141D",
+      "raised": "#151E29",
+      "text": "#F3F5F8",
+      "muted": "#A5AFBD",
+      "border": "#263242",
+      "control": "#65778C",
+      "accent": "#DEE9F6",
+      "accent-hover": "#FFFFFF",
+      "accent-active": "#C4D6EC",
+      "on-accent": "#0B1420",
+      "secondary": "#8AB8DF",
+      "success": "#9EC7B3",
+      "warning": "#DEBC91",
+      "danger": "#E5A5A7",
+      "focus": "#AFD2FF"
+    },
+    "display": "Manrope,system-ui,sans-serif",
+    "body": "SUIT,system-ui,sans-serif",
+    "displayWeight": 400,
+    "headingWeight": 500,
+    "radii": [
+      6,
+      10,
+      999
+    ],
+    "space": [
+      4,
+      8,
+      12,
+      20,
+      32,
+      48,
+      80
+    ],
+    "shadow": "0 20px 60px rgb(0 0 0 / 0.38)",
+    "duration": [
+      140,
+      240
+    ],
+    "scheme": "dark",
+    "cosmicTokens": {
+      "star-white": "#F8FBFF",
+      "star-cold": "#8AB8DF",
+      "star-warm": "#DDAF8D",
+      "star-opacity": 0.92,
+      "star-opacity-subdued": 0.38,
+      "orbit-duration": "1320s"
+    }
+  }
+]

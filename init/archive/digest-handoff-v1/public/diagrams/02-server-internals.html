@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>02-server-internals · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/02-server-internals.mmd?raw=1" download="02-server-internals.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 02-server-internals.mmd</div>
+      
+      <div class="document-prose"><h1>02-server-internals</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    CLIENT[&quot;공통 Client · REST · SSE&quot;] --&gt; API[&quot;API · 인증 · 접근 제어&quot;]
+    subgraph PROCESS[&quot;Infra Server · 하나의 프로세스&quot;]
+        API --&gt; VALIDATE[&quot;표준 모델 · 설정 검증&quot;]
+        VALIDATE --&gt; PLAN[&quot;Planner · Diff · 작업 의존성&quot;]
+        PLAN --&gt; JOB[&quot;영구 Job · 실행 잠금 · 재시도&quot;]
+        JOB --&gt; EXEC[&quot;Executor · 작업 실행&quot;]
+        EXEC --&gt; PLUGIN[&quot;Provider Registry · 어댑터&quot;]
+        OBSERVE[&quot;Observer · 실제 상태 조회&quot;] --&gt; PLUGIN
+        PLAN --&gt; DB[&quot;SQLite · Revision · 자원 · Job · Event&quot;]
+        JOB --&gt; DB
+        OBSERVE --&gt; DB
+        DB --&gt; STREAM[&quot;이벤트 스트림&quot;]
+        STREAM --&gt; API
+        SCHEDULE[&quot;Scheduler · 백업 작업 예약&quot;] --&gt; JOB
+    end
+    PLUGIN --&gt; TARGET[&quot;Docker · Kuma · 제품 API · 호스트 · 외부 서비스&quot;]
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

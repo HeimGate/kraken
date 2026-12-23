@@ -1,0 +1,165 @@
+.tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tree-toggle:hover:not(:disabled) {
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+}
+
+.graph-tools .graph-fullscreen-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-height: 34px;
+  margin-left: 5px;
+  padding: 7px 10px;
+  border: 1px solid #c3d2ee;
+  border-radius: 6px;
+  color: var(--cobalt);
+  background: var(--cobalt-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.graph-fullscreen-button:hover:not(:disabled) {
+  border-color: #9db7e3;
+  background: #dce7fc;
+}
+
+.graph-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--base);
+}
+
+.graph-expanded > .topbar,
+.graph-expanded > .skip-link,
+.graph-expanded .sidebar,
+.graph-expanded .workspace-heading,
+.graph-expanded .configuration-bar,
+.graph-expanded .quick-actions,
+.graph-expanded .workspace-footer {
+  display: none;
+}
+
+.graph-expanded .body-shell {
+  height: 100%;
+  min-height: 0;
+}
+
+.graph-expanded .workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+.graph-expanded .workbench {
+  position: relative;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.graph-expanded .exploration-main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.graph-expanded .graph-toolbar,
+.graph-expanded .graph-context,
+.graph-expanded .graph-footer {
+  flex-shrink: 0;
+}
+
+.graph-expanded .graph-viewport {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.graph-expanded .player {
+  flex: 0 0 auto;
+  max-height: 36vh;
+  max-height: 36dvh;
+  overflow: auto;
+}
+
+.graph-expanded .inspector {
+  height: 100%;
+  max-height: none;
+}
+
+@media (max-width: 1050px) {
+  .graph-expanded .inspector {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .graph-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    min-height: 54px;
+    padding: 9px 10px;
+  }
+
+  .graph-tools {
+    margin-left: auto;
+  }
+
+  .graph-expanded .graph-context {
+    padding-top: 10px;
+  }
+
+  .graph-expanded .player {
+    padding: 10px 12px 12px;
+  }
+
+  .graph-expanded .event-description p {
+    display: none;
+  }
+
+  .graph-expanded .scenario-selector small {
+    display: none;
+  }
+
+  .graph-expanded .timeline {
+    margin: 8px 0 12px;
+  }
+
+  .graph-expanded .player-bottom {
+    gap: 8px;
+  }
+
+  .graph-expanded .play-button {
+    width: 36px;
+    height: 36px;
+  }
+}

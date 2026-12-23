@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>의존성 버전과 라이선스 · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/docs/DEPENDENCIES.md?raw=1" download="DEPENDENCIES.md">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / DEPENDENCIES.md</div>
+      
+      <div class="document-prose"><h1 id="section-1">의존성 버전과 라이선스</h1>
+<p>2026-10-28 npm registry와 설치된 package.json을 확인하고 정확한 버전을 고정했다.</p>
+<div class="document-table" tabindex="0" role="region" aria-label="문서 표"><table>
+<thead>
+<tr>
+<th>라이브러리</th>
+<th>버전</th>
+<th>라이선스</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>react</td>
+<td>19.3.1</td>
+<td>MIT</td>
+<td>웹사이트 실행</td>
+</tr>
+<tr>
+<td>react-dom</td>
+<td>19.3.1</td>
+<td>MIT</td>
+<td>웹사이트 실행</td>
+</tr>
+<tr>
+<td>lucide-react</td>
+<td>1.63.0</td>
+<td>ISC</td>
+<td>웹사이트 실행</td>
+</tr>
+<tr>
+<td>@playwright/test</td>
+<td>1.64.1</td>
+<td>Apache-2.0</td>
+<td>개발/검증</td>
+</tr>
+<tr>
+<td>@types/react</td>
+<td>19.3.0</td>
+<td>MIT</td>
+<td>개발/검증</td>
+</tr>
+<tr>
+<td>@types/react-dom</td>
+<td>19.3.0</td>
+<td>MIT</td>
+<td>개발/검증</td>
+</tr>
+<tr>
+<td>@vitejs/plugin-react</td>
+<td>6.1.2</td>
+<td>MIT</td>
+<td>개발/검증</td>
+</tr>
+<tr>
+<td>ajv</td>
+<td>8.20.0</td>
+<td>MIT</td>
+<td>개발/검증</td>
+</tr>
+<tr>
+<td>typescript</td>
+<td>7.0.2</td>
+<td>Apache-2.0</td>
+<td>개발/검증</td>
+</tr>
+<tr>
+<td>vite</td>
+<td>8.3.5</td>
+<td>MIT</td>
+<td>개발/검증</td>
+</tr>
+<tr>
+<td>marked</td>
+<td>18.1.2</td>
+<td>MIT</td>
+<td>빌드 시 Markdown 문서 HTML 생성</td>
+</tr>
+</tbody></table>
+</div><p>Node.js 24.14.0 (MIT 및 번들 라이선스), npm 11.9.0 환경에서 구현했다. <code>package-lock.json</code>으로 전이 의존성을 고정한다. 그래픽 아이콘은 lucide-react(ISC)이며 외부 이미지나 폰트를 사이트 실행 중 다운로드하지 않는다. Uizard 디자인 참고 이미지는 검토만 했으며 배포 자산에 포함하지 않았다.</p>
+<p>인프라 제품과 관리 도구는 실제 이미지/버전/배포 라이선스를 고정하지 않았다. 이 사이트는 제품의 실행 코드나 컨테이너를 배포하지 않고 구조를 설명한다. Redis Insight/pgAdmin/mongo-express 등의 후보를 일괄적으로 같은 오픈소스 라이선스라고 주장하지 않는다. 실제 구현 시 고정 제품 버전의 라이선스와 지원 범위를 별도로 기록해야 한다.</p>
+</div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

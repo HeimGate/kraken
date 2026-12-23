@@ -1,0 +1,133 @@
+version: 1
+diagrams:
+  - id: D-01
+    file: 01-system-context.mmd
+    title: 툴과 관리 대상의 전체 관계
+    scope: 논리적 호출 구조
+    requirements: [R-01, R-02, R-03, R-04]
+    explanation: CLI·TUI·Web Console은 같은 Infra Server API를 사용한다. 실제 서비스의 사용자 요청은 Infra Server를 경유하지 않는다.
+    notes:
+      - 서버의 SQLite와 배포한 제품의 DB는 별개다.
+      - 네트워크 프록시와 인증 세부 경로는 D-06과 D-07을 본다.
+  - id: D-02
+    file: 02-server-internals.mmd
+    title: Infra Server 내부 모듈
+    scope: 단일 프로세스 내부
+    requirements: [R-03, R-80, R-81, R-82, R-83, R-86]
+    explanation: API·Planner·Job·Observer·Scheduler는 하나의 서버 프로세스 안의 모듈이다. 사각형마다 별도 서비스나 DB를 배포하지 않는다.
+    notes:
+      - 상태 저장은 로컬 SQLite 한 개를 기본으로 한다.
+      - Provider는 실제 관측과 제품별 처리를 담당하고 공통 엔진이 배치와 소유권을 관리한다.
+  - id: D-03
+    file: 03-single-host.mmd
+    title: Single Host 물리 배치
+    scope: 머신 한 대의 배치
+    requirements: [R-10, R-20, R-22, R-30, R-36]
+    explanation: ops·platform·workloads 역할과 네트워크 구분을 유지하면서 실행 머신만 한 대로 합친다.
+    notes:
+      - 영역 상자는 여러 구성 요소를 묶은 것이며 컨테이너 한 개를 뜻하지 않는다.
+      - Infra Server는 호스트 서비스이고 나머지 컨테이너를 Swarm이 실행한다.
+      - 공통 인프라 목록은 PRODUCT_SPEC 4절의 표를 따른다.
+  - id: D-04
+    file: 04-tiered.mmd
+    title: Tiered 머신 A·B·C 배치
+    scope: 물리 배치와 영역 간 관계
+    requirements: [R-11, R-13, R-20, R-23, R-30, R-35, R-36]
+    explanation: A는 ops와 Manager, B는 공통 인프라 Worker, C는 서비스 Worker다. CP는 B의 기본 배치이며 관리 프록시와 독립 관리 앱은 A에 둔다.
+    notes:
+      - 공개 사용자 요청은 Cloudflare Tunnel을 거쳐 .edge로 들어온다. 그래프의 사용자 선은 이 경로를 요약한다.
+      - 점선은 제어 관계의 일부를 요약한 것이다. Manager가 다른 플랫폼 요소도 관리한다.
+      - .mesh-control은 A와 C의 DP도 연결되는 Overlay다. 네트워크가 B에 한정되는 것은 아니다.
+  - id: D-05
+    file: 05-hybrid.mmd
+    title: Hybrid 외부 서비스 연결
+    scope: 자체 자원과 외부 자원 사이의 계약
+    requirements: [R-12, R-60, R-66, R-70, R-71, R-72, R-73]
+    explanation: 머신 배치를 바꾸지 않고 서비스별 DB·Object Storage·실행 환경을 선택한다. 기본 저장소와 백업 저장소는 독립된 자원이다.
+    notes:
+      - 외부 앱에서 자체 앱으로 가는 HTTP 요청은 기존 .edge 공개 API 경로를 사용하며 Overlay에 직접 가입하지 않는다.
+      - 외부 콘솔은 .mgmt로 옮겨지는 것이 아니라 링크와 연동 상태를 제공한다.
+      - reference 자원을 등록 해제해도 실제 외부 자원을 삭제하지 않는다.
+  - id: D-06
+    file: 06-public-request.mmd
+    title: 사용자 요청과 DB 연결 경로
+    scope: 데이터 요청 경로
+    requirements: [R-35, R-41, R-44, R-45, R-46, R-90, R-91]
+    explanation: 공개 요청은 edge-dp와 해당 서비스의 공유 DP를 거쳐 App에 전달된다. App의 DB 연결은 같은 svc-dp의 별도 Outbound를 사용한다.
+    notes:
+      - svc-dp 상자 하나가 Inbound와 Outbound를 함께 가진다. 같은 App을 위해 DP 두 개를 배포하는 그림이 아니다.
+      - 응답은 사용한 연결을 통해 돌아오며 그림에는 요청 방향을 표시한다.
+      - 영역 내부 직접 통신은 허용한다. 그림이 모든 통신의 강제 경유를 뜻하지 않는다.
+      - Keycloak 로그인 흐름과 앱의 실제 인가 검사는 별도 기능이다.
+  - id: D-07
+    file: 07-dynamic-management.mmd
+    title: 동적 관리 앱과 내장 콘솔 경로
+    scope: 정상 관리 접속 경로
+    requirements: [R-50, R-51, R-52, R-54, R-55, R-56, R-57, R-58]
+    explanation: Companion은 A에 실행하고 DB 프로토콜로 대상에 연결한다. Embedded는 실제 제품의 UI/API로 브라우저 요청을 전달한다. 관리 목록은 등록한 구성 요소에서 생성한다.
+    notes:
+      - 여기의 Console은 메뉴를 제공한다. 링크 클릭 시 모든 제품의 요청을 Infra Server가 프록시하는 구조는 아니다.
+      - 같은 database-dp가 업무 DB와 RustFS 관리 엔드포인트를 함께 처리할 수 있도록 Listener를 구분한다.
+      - 초기 관리 도구 후보는 Redis Insight·mongo-express·pgAdmin이며 실제 설치는 지원하는 어댑터에 따른다.
+      - GUI만 전달하지 말고 GUI가 호출하는 API와 기준 URL도 함께 구성한다.
+  - id: D-08
+    file: 08-kuma-cp-dp.mmd
+    title: Kuma 관리 API·xDS·DP 데이터 연결 구분
+    scope: 서로 다른 세 가지 연결
+    requirements: [R-40, R-41, R-42, R-43, R-44, R-47, R-48, R-49]
+    explanation: GUI/API와 xDS는 같은 kuma-cp 프로세스가 제공하는 인터페이스다. 관리 요청은 mgmt-dp를 거치고 DP 자체의 설정 연결은 CP로 직접 연결한다.
+    notes:
+      - 실선의 관리 HTTPS와 DP 간 Mesh mTLS는 다른 연결이다. CP에 DP를 새로 붙이는 그림이 아니다.
+      - 포트는 기본값이며 실제 고정 제품 버전에서 확인한다. 관리 TLS를 구성했다면 5682를 사용한다.
+      - mgmt-dp는 .mgmt와 .mesh-control, database-dp는 .database와 .mesh-control, svc-dp는 .svc-*와 .mesh-control에 연결한다.
+      - 공유 게이트웨이는 구현 전 고정 Kuma 버전과 Swarm 주소 처리 검증이 필요하다. 일반 Sidecar 자동 주입으로 간주하지 않는다.
+  - id: D-09
+    file: 09-observability.mmd
+    title: 서버 관측과 브라우저 Replay 파이프라인
+    scope: 데이터 수집·저장·조회
+    requirements: [R-24, R-32, R-33, R-34]
+    explanation: 서버 로그·트레이스·메트릭과 브라우저 로그·Replay의 저장 및 조회 경로를 분리한다. Replay 데이터는 ClickHouse에, HyperDX 앱 상태는 MongoDB에 저장한다.
+    notes:
+      - 이 그림에서는 기존 공유 DP와 관리 프록시를 생략하고 파이프라인에 집중한다.
+      - Collector의 메트릭 노출·Aggregation과 Prometheus 수집 대상은 호스트 구분을 유지하도록 제품 설정으로 생성한다.
+      - HyperDX에 서버 트레이스까지 함께 표시하려면 별도 Export와 Trace Context 연동이 필요하다.
+      - ClickStack Collector 설정 동기화 같은 제어 연결은 이 데이터 그림에서 생략한다.
+  - id: D-10
+    file: 10-plugin-extension.mmd
+    title: DB 벤더 추가와 동적 설정·관리 생성
+    scope: 플러그인 확장 흐름
+    requirements: [R-50, R-60, R-61, R-62, R-63, R-64, R-65]
+    explanation: 새 벤더를 Provider로 등록하면 스키마와 지원 기능을 읽어 폼·검증·배포·관리·백업 계획에 연결한다.
+    notes:
+      - 백업·복원처럼 선택적인 기능은 지원할 때만 생성한다.
+      - 플러그인은 역할별 머신을 하드코딩하지 않는다. 공통 엔진이 토폴로지에 따라 배치한다.
+      - 가상 Descriptor를 등록한 것과 실제 배포 어댑터가 준비된 상태를 구분한다.
+  - id: D-11
+    file: 11-job-lifecycle.mmd
+    title: Plan·Apply·영구 Job과 재접속
+    scope: 요청 순서와 작업 수명
+    requirements: [R-80, R-81, R-82, R-83]
+    explanation: Plan 생성은 변경을 실행하지 않는다. Apply는 Job ID를 반환하고 실행기가 별도로 작업을 수행한다. 클라이언트 재접속 시 저장한 상태와 이벤트를 조회한다.
+    notes:
+      - Revision 충돌이면 Job 적용 전에 중단한다.
+      - 서버 재시작 복구는 체크포인트와 실제 상태 관측으로 수행한다. 모든 외부 작업의 exactly-once 실행을 뜻하지 않는다.
+  - id: D-12
+    file: 12-bootstrap-recovery.mmd
+    title: 최초 설치와 복구 의존성
+    scope: 초기 설치 단계
+    requirements: [R-36, R-47, R-48, R-84, R-85]
+    explanation: Infra Server의 최초 설치와 로컬 접근은 Docker·Keycloak·Traefik·Kuma 정상 동작에 의존하지 않는다. 정상 관리 경로를 만든 후에도 로컬 복구 접근을 유지한다.
+    notes:
+      - CP와 Keycloak의 PostgreSQL은 각각 별도 단일 인스턴스다.
+      - 실제 제품별 전체 시작 DAG는 Planner가 계산한다. 이 그림은 순환 의존을 피하는 핵심 선행 조건을 표시한다.
+  - id: D-13
+    file: 13-persistence-backup.mmd
+    title: 영구 데이터·백업·머신 이관
+    scope: 데이터 위치와 작업 실행 위치
+    requirements: [R-14, R-22, R-73, R-74, R-75, R-76]
+    explanation: 로컬 데이터는 실제 실행 호스트의 전용 디렉터리에 저장한다. 중앙 서버는 작업을 지시하고 해당 원본에 접근할 수 있는 위치에서 백업을 만든다.
+    notes:
+      - B의 경로를 A의 로컬 경로로 읽을 수 있다고 가정하지 않는다.
+      - 원본 DB 백업과 Infra Server 자체 SQLite의 백업은 각자 일관성 있는 방법을 사용한다.
+      - 머신 이관은 제품별 정지·Snapshot·Export 등으로 일관성을 확보하는 별도 Job이다. 실행 중 DB 파일을 그대로 복사하는 기본 동작이 아니다.
+      - Repository 업로드 성공과 실제 복원 검증 성공은 별도로 기록한다.

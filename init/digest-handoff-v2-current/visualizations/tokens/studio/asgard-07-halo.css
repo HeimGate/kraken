@@ -1,0 +1,37 @@
+/* Asgard · Halo / 달무리
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-07-halo.html */
+:root {
+  color-scheme: light;
+  --canvas: #D5E0F1;
+  --surface: #F9FBFF;
+  --raised: #EBF1FB;
+  --sidebar: #EAF0FA;
+  --ink: #28344E;
+  --muted: #53637E;
+  --line: #CCD8EA;
+  --control: #7F92B1;
+  --accent: #526BA5;
+  --soft: #E1E9F8;
+  --cta: #DCE6FB;
+  --on-cta: #344E80;
+  --selection: #E5EDFC;
+  --font-ui: 'Pretendard Variable', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 20px;
+  --radius-control: 9px;
+  --navigation-width: 166px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

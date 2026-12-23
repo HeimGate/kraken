@@ -1,0 +1,37 @@
+/* Asgard · Polar / 극지
+   Proposal derived from the reference study, not another site's official tokens.
+   Layout preview: candidates/asgard-06-polar.html */
+:root {
+  color-scheme: light;
+  --canvas: #FFFFFF;
+  --surface: #FFFFFF;
+  --raised: #F3F5F8;
+  --sidebar: #FBFCFD;
+  --ink: #202936;
+  --muted: #616D80;
+  --line: #E1E5EC;
+  --control: #8A94A5;
+  --accent: #51669D;
+  --soft: #EDF1F9;
+  --cta: #2C3C58;
+  --on-cta: #FFFFFF;
+  --selection: #F0F4FA;
+  --font-ui: 'Pretendard Variable', sans-serif;
+  --font-size-body: 15px;
+  --font-size-secondary: 13px;
+  --font-size-heading: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --radius-panel: 5px;
+  --radius-control: 5px;
+  --navigation-width: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+}

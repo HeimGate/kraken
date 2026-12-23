@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>04-tiered · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/04-tiered.mmd?raw=1" download="04-tiered.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 04-tiered.mmd</div>
+      
+      <div class="document-prose"><h1>04-tiered</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    ADMIN[&quot;관리자&quot;] --&gt; MGMT
+    USER[&quot;서비스 사용자&quot;] --&gt; EDGE
+    subgraph A[&quot;머신 A · ops&quot;]
+        SERVER[&quot;Infra Server · SQLite · 호스트 서비스&quot;]
+        MANAGER[&quot;Docker Engine · Swarm Manager&quot;]
+        MGMT[&quot;.bastion · .mgmt · WireGuard · 관리 앱&quot;]
+        MGMT --&gt;|&quot;관리 API&quot;| SERVER
+        SERVER -.-&gt;|&quot;배포 제어&quot;| MANAGER
+    end
+    subgraph B[&quot;머신 B · platform · Swarm Worker&quot;]
+        EDGE[&quot;.edge · cloudflared · 공개용 Traefik · edge-dp&quot;]
+        CORE[&quot;.auth-secret · .database · 인증 · DB · 저장소&quot;]
+        CONTROL[&quot;.mesh-control · Kuma CP · 전용 PostgreSQL&quot;]
+        OBS[&quot;.agent · .agg · 수집 · 관측 저장소&quot;]
+    end
+    subgraph C[&quot;머신 C · workloads · Swarm Worker&quot;]
+        APPS[&quot;.svc-* · 서비스 App · 영역별 공유 svc-dp&quot;]
+    end
+    MANAGER -.-&gt;|&quot;Swarm 스케줄링&quot;| CORE
+    MANAGER -.-&gt;|&quot;Swarm 스케줄링&quot;| APPS
+    EDGE --&gt;|&quot;서비스 요청&quot;| APPS
+    EDGE --&gt;|&quot;로그인 요청&quot;| CORE
+    EDGE --&gt;|&quot;브라우저 수집 데이터&quot;| OBS
+    APPS --&gt;|&quot;인증 · 데이터 요청&quot;| CORE
+    APPS --&gt;|&quot;로그 · 트레이스&quot;| OBS
+    MGMT --&gt;|&quot;관리 경로&quot;| CORE
+    MGMT --&gt;|&quot;조회&quot;| OBS
+    SERVER -.-&gt;|&quot;Kuma 설정&quot;| CONTROL
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

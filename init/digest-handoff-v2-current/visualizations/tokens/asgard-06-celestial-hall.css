@@ -1,0 +1,58 @@
+/* 우주의 전당 / Celestial Hall */
+:root {
+  color-scheme: dark;
+  --canvas: #05090D;
+  --surface: #0D141D;
+  --surface-raised: #151E29;
+  --ink: #F3F5F8;
+  --ink-muted: #A5AFBD;
+  --line: #263242;
+  --line-control: #65778C;
+  --accent: #DEE9F6;
+  --accent-hover: #FFFFFF;
+  --accent-active: #C4D6EC;
+  --on-accent: #0B1420;
+  --accent-soft: #8AB8DF;
+  --success: #9EC7B3;
+  --warning: #DEBC91;
+  --danger: #E5A5A7;
+  --focus: #AFD2FF;
+  --star-white: #F8FBFF;
+  --star-cold: #8AB8DF;
+  --star-warm: #DDAF8D;
+  --star-opacity: 0.92;
+  --star-opacity-subdued: 0.38;
+  --orbit-duration: 1320s;
+  --font-display: Manrope,system-ui,sans-serif;
+  --font-body: SUIT,system-ui,sans-serif;
+  --weight-display: 400;
+  --weight-heading: 500;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-title: 2rem;
+  --text-display: 7rem;
+  --leading-body: 1.7;
+  --leading-heading: 1.35;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 80px;
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-pill: 999px;
+  --control-height: 44px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --shadow-float: 0 20px 60px rgb(0 0 0 / 0.38);
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-normal: 0ms; }
+}

@@ -1,0 +1,13 @@
+flowchart TD
+    CLI["설치 CLI · SSH"] --> HOST["호스트 준비 · 경로 · 서비스 설치"]
+    HOST --> SERVER["Infra Server · systemd · SQLite"]
+    LOCAL["로컬 CLI · Unix Socket · 복구 접근"] --> SERVER
+    SERVER --> SWARM["Docker Swarm · Manager와 Worker"]
+    SWARM --> CP["Kuma CP · 전용 PostgreSQL"]
+    SWARM --> KC["Keycloak · 전용 PostgreSQL"]
+    CP --> DP["공유 DP · 초기 설정 연결"]
+    DP --> ROUTES[".mgmt · 관리 Traefik · 정상 관리 경로"]
+    KC --> LOGIN["정상 관리 로그인 설정"]
+    ROUTES --> NORMAL["Web Console · 원격 Client"]
+    LOGIN --> NORMAL
+    NORMAL -->|"정상 운영 API"| SERVER

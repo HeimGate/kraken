@@ -1,0 +1,167 @@
+{
+  "title": "Plain — The AI Support Stack Built for B2B",
+  "url": "https://www.plain.com/",
+  "capturedAt": "2026-10-30T07:27:28.374Z",
+  "fonts": [
+    [
+      "sans-serif",
+      1657
+    ],
+    [
+      "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      142
+    ],
+    [
+      "\"ABC Favorit Medium\", \"ABC Favorit Medium Placeholder\", sans-serif",
+      36
+    ],
+    [
+      "\"Geist Mono\", monospace",
+      22
+    ],
+    [
+      "Roboto, \"Open Sans\", Arial, Helvetica",
+      9
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(0, 0, 0)",
+      1578
+    ],
+    [
+      "rgb(0, 0, 238)",
+      96
+    ],
+    [
+      "rgb(23, 178, 103)",
+      67
+    ],
+    [
+      "rgb(10, 36, 20)",
+      66
+    ],
+    [
+      "rgb(243, 251, 233)",
+      28
+    ],
+    [
+      "rgb(26, 211, 121)",
+      19
+    ]
+  ],
+  "backgrounds": [
+    [
+      "rgb(249, 246, 241)",
+      18
+    ],
+    [
+      "rgb(255, 255, 255)",
+      10
+    ],
+    [
+      "rgba(226, 247, 222, 0.2)",
+      8
+    ],
+    [
+      "rgb(243, 251, 233)",
+      5
+    ],
+    [
+      "rgb(26, 211, 121)",
+      3
+    ],
+    [
+      "rgb(10, 36, 20)",
+      3
+    ]
+  ],
+  "headings": [
+    {
+      "text": "Tools add",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "distance.",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Meet a new approach:\nSupport Infrastructure",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "10x with agents",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Automate everything",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Save time",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Learn from customers",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Speed, meet power.",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Take their word for it",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Here’s what you can do in 29 mins and 59 secs",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Engineered with enterprise-level security. Built for everyone.",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "48px"
+    },
+    {
+      "text": "Build support your own way",
+      "font": "\"ABC Favorit Regular\", \"ABC Favorit Regular Placeholder\", sans-serif",
+      "size": "80px"
+    }
+  ],
+  "images": [
+    {
+      "alt": "",
+      "src": "https://framerusercontent.com/images/QaXF64QN6crFyLVhHLt9lxtGk0.png?scale-down-to=512&width=918&height=240",
+      "width": 549,
+      "height": 143
+    },
+    {
+      "alt": "",
+      "src": "https://framerusercontent.com/images/uZAD4PhE4WbVZvu532HyTmG4g.svg?width=1919&height=297",
+      "width": 1938,
+      "height": 300
+    },
+    {
+      "alt": "",
+      "src": "https://framerusercontent.com/images/BIVM0HGeOSVqxdpYX8nYDgpkk.png?scale-down-to=1024&width=1199&height=595",
+      "width": 566,
+      "height": 280
+    },
+    {
+      "alt": "",
+      "src": "https://framerusercontent.com/images/HniGCslQmEkXBEZ62EGDp5rlLV0.png?scale-down-to=2048&width=4261&height=3478",
+      "width": 1224,
+      "height": 999
+    }
+  ]
+}

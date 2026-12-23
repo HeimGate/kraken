@@ -1,0 +1,52 @@
+[
+  {
+    "id": "moonlight",
+    "minimumSecondaryContrast": 4.574712923252234,
+    "buttonContrast": 8.1332621835572
+  },
+  {
+    "id": "orbit",
+    "minimumSecondaryContrast": 5.709292524981852,
+    "buttonContrast": 10.097499619968486
+  },
+  {
+    "id": "glacier",
+    "minimumSecondaryContrast": 4.756838079658524,
+    "buttonContrast": 6.819251483115933
+  },
+  {
+    "id": "amethyst",
+    "minimumSecondaryContrast": 6.020614582421456,
+    "buttonContrast": 7.586051869590739
+  },
+  {
+    "id": "silver",
+    "minimumSecondaryContrast": 4.612793213630685,
+    "buttonContrast": 9.081486158929685
+  },
+  {
+    "id": "polar",
+    "minimumSecondaryContrast": 4.629128467412992,
+    "buttonContrast": 11.08557250970094
+  },
+  {
+    "id": "halo",
+    "minimumSecondaryContrast": 4.563561376663999,
+    "buttonContrast": 6.577056489486773
+  },
+  {
+    "id": "dusk",
+    "minimumSecondaryContrast": 4.6421622734499115,
+    "buttonContrast": 6.791359944692518
+  },
+  {
+    "id": "eclipse",
+    "minimumSecondaryContrast": 6.145908928613789,
+    "buttonContrast": 14.060559456002855
+  },
+  {
+    "id": "bifrost",
+    "minimumSecondaryContrast": 5.588020362591947,
+    "buttonContrast": 8.597290456105197
+  }
+]

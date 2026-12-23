@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>원본 아키텍처와 공통 모델 대조 · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/docs/ARCHITECTURE_CROSSCHECK.md?raw=1" download="ARCHITECTURE_CROSSCHECK.md">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / ARCHITECTURE_CROSSCHECK.md</div>
+      
+      <div class="document-prose"><h1 id="section-1">원본 아키텍처와 공통 모델 대조</h1>
+<p>근거는 <code>../../handoff/docs/PRODUCT_SPEC.md</code>, <code>DIAGRAMS.md</code>, 13개 <code>diagrams/*.mmd</code>다. 원본은 수정하지 않았다. 아래 표는 모델 정합성과 설명 범위이며 실제 인프라 구현의 A-ID 검수가 아니다. 2026-10-28 전체 재검토의 발견 사항·수정·남은 범위는 <a href="ARCHITECTURE_AUDIT.html">ARCHITECTURE_AUDIT.md</a>에 기록한다.</p>
+<div class="document-table" tabindex="0" role="region" aria-label="문서 표"><table>
+<thead>
+<tr>
+<th>그림</th>
+<th>모델/화면에서 확인할 요소</th>
+<th>유지한 제약 / 검증</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D-01</td>
+<td><code>infra-server</code>, <code>cli</code>, 공개 요청 route, S-07</td>
+<td>공통 API와 하나의 서버. 일반 사용자 요청은 서버를 경유하지 않음. 제어 서버 중단 후 요청 독립성 계약 테스트.</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td><code>infra-server.modules</code>, <code>internalStorage</code>, <code>metadata.jobContract</code></td>
+<td>API/Planner/Job/Observer/Scheduler/Registry는 내부 모듈. SQLite 1개. 별도 마이크로서비스/DB/Queue 미추가.</td>
+</tr>
+<tr>
+<td>D-03</td>
+<td>Single Host, <code>groups</code>, S-01</td>
+<td>ops/platform/workloads가 머신 A에 함께 배치. 논리 ID/네트워크 유지. 호스트 프로세스와 Overlay 경계 분리. SSH는 호스트 접속 기능이며 조건부 수집 예시는 기본 미선택.</td>
+</tr>
+<tr>
+<td>D-04</td>
+<td>기본 Tiered 그래프, <code>hosts</code></td>
+<td>A=ops+Manager(active), B=platform Worker, C=workloads Worker. 기본 replica 1, 추가 머신=자동 HA 아님.</td>
+</tr>
+<tr>
+<td>D-05</td>
+<td>Hybrid, <code>bindings</code>, <code>external-*</code>, S-05</td>
+<td>배치와 독립. 서비스 A만 외부 DB로 변경 가능. 외부 Runtime/Storage는 Swarm/DP로 위장하지 않음. 원본 reference 보존.</td>
+</tr>
+<tr>
+<td>D-06</td>
+<td><code>public-request</code>, <code>database-request</code>, <code>login</code>, S-02</td>
+<td>Cloudflare→Tunnel→공개 Traefik→edge DP→svc DP→App. 같은 svc DP의 DB Outbound. 응답은 기존 연결. 공유 Keycloak과 앱 인가 구분.</td>
+</tr>
+<tr>
+<td>D-07</td>
+<td>동적 <code>management</code>, 관리 route, S-03</td>
+<td>Companion은 ops/.mgmt, Embedded는 원본 제품의 UI/API. 마지막 타깃까지 공유 도구 보존. 관리 해제와 DB 삭제 분리.</td>
+</tr>
+<tr>
+<td>D-08</td>
+<td><code>kuma-cp.admin</code>, <code>kuma-cp.xds</code>, DP별 xDS, <code>mesh-data</code>, S-04</td>
+<td>GUI/API/xDS가 같은 CP. xDS는 직접 CP 연결. 관리 HTTPS와 DP mTLS 구분. .mesh-control은 제어와 데이터 겸용. 가상 CP Sidecar 없음.</td>
+</tr>
+<tr>
+<td>D-09</td>
+<td><code>server-*</code>, <code>browser-replay</code>, <code>hyperdx-state</code>, S-06</td>
+<td>OTel/Prometheus/Loki/Tempo/Grafana와 ClickStack 분리. Replay=ClickHouse, HyperDX 상태=MongoDB. 문서에서 생략한 기존 공유 DP를 실행 모델에 명시. 모든 Overlay 소속 검사. 미정 제품별 프로토콜은 adapter-defined로 표시.</td>
+</tr>
+<tr>
+<td>D-10</td>
+<td>Descriptor 등록, Schema 폼, 자원 기반 Binding, capabilities, S-03/S-05</td>
+<td>제품별 UI switch 대신 선언 Registry. Acme 가상 예제는 descriptor-only. 호환 프로토콜을 선언해도 실행 미지원. 실제 실행 어댑터 없음.</td>
+</tr>
+<tr>
+<td>D-11</td>
+<td><code>metadata.jobContract</code>, 내부 Job 모듈, S-07 설명</td>
+<td>실제 서버의 Revision/환경 잠금/체크포인트/REST+SSE 계약을 모델 메타데이터로 보존. 웹 JS가 영구 Job을 실행한다고 주장하지 않음. 실제 Job 엔진은 별도 범위.</td>
+</tr>
+<tr>
+<td>D-12</td>
+<td>호스트 <code>bootstrapAccess</code>, <code>dependencies</code>, host bridge, 가이드</td>
+<td>최초 호스트 서버 접근은 Docker/Keycloak/DP에 의존하지 않음. SSH 접속 기능을 별도 배포 replica로 세지 않음. 정상 관리 경로와 SSH/Socket 복구 구분. 관리 Host bridge는 명시적인 가정.</td>
+</tr>
+<tr>
+<td>D-13</td>
+<td><code>dataOrigins</code>, <code>persistence</code>, <code>retainedDataHosts</code>, UI 전환/S-08</td>
+<td><code>/srv/homeinfra</code>와 원본 host 보존. 직접 UI 전환과 모든 시나리오에서 원하는 배치와 원본 데이터 위치 분리. 미이관 배치의 요청 성공 차단. Export/Upload/Restore 상태 분리. 원본 호스트에서 Export. 저장소와 백업 Repository 분리.</td>
+</tr>
+</tbody></table>
+</div><p>PostgreSQL 세 인스턴스(<code>kuma-postgres</code>, <code>keycloak-postgres</code>, <code>app-postgres</code>)는 별개다. Vault=file 단일 서버. 모든 공유 DP는 자기 영역과 .mesh-control을 사용하고 Envoy를 별도 실행 단위로 세지 않는다. <code>mgmt-traefik</code>과 <code>public-traefik</code>은 역할을 분리한 두 인스턴스이며 HA가 아니다. 네트워크는 특정 머신이나 인터넷 공개 여부를 뜻하지 않는다.</p>
+<p>Kuma 공유 게이트웨이, MeshExternalService, 다중 Listener, 관리 UI/API/기준 URL/WebSocket/TLS, 실제 수집/백업/복원 및 제품별 이미지/라이선스는 실제 통합 미검증이다. 사이트가 이를 성공 상태로 표현하지 않도록 supportStatus/implementationStatus와 simulatedStatus를 구분한다.</p>
+<p>R-11의 역할별 추가 머신과 임의 그룹/호스트 매핑 편집은 현재 resolver/UI에 미구현이다. Single Host 및 기본 A/B/C 대조 결과를 전체 제품 요구사항 완료로 해석하지 않는다.</p>
+</div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

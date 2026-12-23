@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "scenario.schema.json",
+  "title": "Kraken Scenario 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "title",
+    "shortTitle",
+    "learningGoal",
+    "modelVersionRange",
+    "routeIds",
+    "resourceIds",
+    "preconditions",
+    "assumptions",
+    "verificationScope",
+    "parametersSchema",
+    "defaultParameters",
+    "commands",
+    "expectedAssertions",
+    "failureCases",
+    "requirementRefs",
+    "diagramRefs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^S-0[1-8]$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shortTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "learningGoal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersionRange": {
+      "type": "string",
+      "minLength": 1
+    },
+    "routeIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verificationScope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parametersSchema": {
+      "type": "object",
+      "required": [
+        "type",
+        "properties"
+      ]
+    },
+    "defaultParameters": {
+      "type": "object"
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expectedAssertions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failureCases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requirementRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diagramRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

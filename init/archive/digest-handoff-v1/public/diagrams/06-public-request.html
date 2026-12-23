@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>06-public-request · Kraken 문서</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/docs/document.css" />
+</head>
+<body>
+  <a class="skip-link" href="#document-content">본문으로 건너뛰기</a>
+  <header class="document-header">
+    <a class="document-brand" href="/">kraken <span>문서</span></a>
+    <nav aria-label="문서 이동">
+      <a href="/">탐색기로 돌아가기</a>
+      <a href="/docs/index.html">문서 목록</a>
+      <a class="download-source" href="/diagrams/06-public-request.mmd?raw=1" download="06-public-request.mmd">원문 내려받기</a>
+    </nav>
+  </header>
+  <main class="document-layout without-toc">
+    
+    <article id="document-content">
+      <div class="document-location"><a href="/docs/index.html">문서</a> / 06-public-request.mmd</div>
+      
+      <div class="document-prose"><h1>06-public-request</h1><p>Mermaid 다이어그램 원본입니다. <a href="/docs/DIAGRAMS.html">다이어그램 설명</a>과 함께 읽으세요.</p><figure class="diagram-source"><figcaption>Mermaid 원본</figcaption><pre><code>flowchart TD
+    BROWSER[&quot;사용자 브라우저&quot;] --&gt; CF[&quot;Cloudflare&quot;]
+    subgraph EDGE[&quot;.edge&quot;]
+        TUNNEL[&quot;cloudflared&quot;] --&gt; TRAEFIK[&quot;공개용 Traefik&quot;]
+        TRAEFIK --&gt; EDP[&quot;edge-dp · Envoy&quot;]
+    end
+    subgraph SVC[&quot;.svc-a&quot;]
+        SDP[&quot;공유 svc-a-dp · Inbound와 Outbound&quot;]
+        APP[&quot;서비스 App&quot;]
+        SDP --&gt;|&quot;Inbound · 앱 요청&quot;| APP
+        APP --&gt;|&quot;Outbound · DB 요청&quot;| SDP
+    end
+    subgraph DATABASE[&quot;.database&quot;]
+        DDP[&quot;database-dp&quot;] --&gt; DB[&quot;업무 DB&quot;]
+    end
+    subgraph AUTH[&quot;.auth-secret&quot;]
+        ADP[&quot;auth-dp&quot;] --&gt; KC[&quot;Keycloak · 로그인 엔드포인트&quot;]
+    end
+    CF --&gt; TUNNEL
+    EDP --&gt;|&quot;앱 경로&quot;| SDP
+    EDP --&gt;|&quot;로그인 경로&quot;| ADP
+    SDP --&gt;|&quot;DB Outbound 경로&quot;| DDP
+</code></pre></figure></div>
+    </article>
+  </main>
+  <footer class="document-footer">Kraken Architecture Explorer · 문서와 모델 기반 설명</footer>
+</body>
+</html>

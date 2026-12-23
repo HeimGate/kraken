@@ -1,0 +1,23 @@
+flowchart TD
+    ADMIN["관리자 · WireGuard"] --> TRAEFIK
+    subgraph A["머신 A · .mgmt"]
+        TRAEFIK["관리용 Traefik"]
+        MENU["툴 Console · 동적 관리 목록"]
+        TOOL["Companion 관리 앱 · 대상별 또는 공유"]
+        MDP["mgmt-dp"]
+        TRAEFIK --> MENU
+        TRAEFIK --> TOOL
+        TRAEFIK -->|"Embedded UI/API 요청"| MDP
+        TOOL -->|"제품 접속 프로토콜"| MDP
+    end
+    subgraph B["머신 B · 실제 제품"]
+        DDP["database-dp"] --> DB["Redis · PostgreSQL"]
+        DDP --> RUST["RustFS · 내장 Console/API"]
+        AGGDP["agg-dp"] --> MONGO["MongoDB"]
+        AUTHDP["auth-dp"] --> VAULT["Vault · 내장 UI/API"]
+    end
+    MDP --> DDP
+    MDP --> AGGDP
+    MDP --> AUTHDP
+    MENU -->|"External-link"| EXTERNAL["외부 제공자 Console"]
+    REGISTRY["구성 요소 · 관리 어댑터 정의"] -.->|"앱 · 연결 · 경로 · 메뉴 계획"| MENU
